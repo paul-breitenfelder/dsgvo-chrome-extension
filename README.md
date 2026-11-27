@@ -18,6 +18,7 @@ Prüft die aktuell geöffnete Webseite auf typische DSGVO- und TDDDG-Probleme un
 | Pflichtangaben | Impressum-Link (§ 5 DDG), Datenschutzerklärung (Art. 13 DSGVO) |
 | Einwilligung | 20+ Consent-Tools (Borlabs, Usercentrics, Cookiebot, CCM19, Real Cookie Banner, OneTrust …), IAB TCF, sichtbarer Banner, „Ablehnen“ auf erster Ebene, vorab blockierte Skripte |
 | Drittanbieter | ~60 Dienste: Google Analytics/Ads/Tag Manager, Meta Pixel, LinkedIn, TikTok, Hotjar, Clarity, YouTube, Maps, Vimeo, Doctolib, jameda, Calendly, reCAPTCHA, Chat-Widgets, CDNs u. v. m. – jeweils mit Drittland-Hinweis |
+| Cookieloses Tracking | Matomo, etracker, Google Analytics (Consent Mode) u. a. werden als cookielos erkannt, wenn sie keine Cookies oder Speichereinträge setzen; datensparsame Tools wie Plausible, Umami, Fathom, Simple Analytics, Pirsch, Koko oder Burst gelten nicht als einwilligungspflichtig |
 | Google Fonts | Externe Einbindung inkl. Preconnect (LG München I, 3 O 17493/20) |
 | Cookies | Zuordnung zu Diensten und Kategorien (Tracking, notwendig, Einwilligung, unbekannt) |
 | Formulare | HTTP-Ziel, Versand an Drittanbieter, fehlender Datenschutzhinweis |
@@ -35,7 +36,7 @@ Das Ergebnis hängt davon ab, ob der Banner bereits beantwortet wurde. Der Scann
 
 - Standard: nur `activeTab` – die Erweiterung liest eine Seite ausschließlich, wenn du sie anklickst.
 - **Erweiterte Analyse** / **Erstbesuch simulieren** fragen einmalig nach Zugriff auf die Domain der Seite und ihre Drittanbieter-Domains. Erst damit sind HttpOnly- und Drittanbieter-Cookies auslesbar.
-- Es werden keine Daten an externe Server gesendet. Die Analyse läuft vollständig lokal.
+- Es werden keine Daten an externe Server gesendet. Die Analyse läuft vollständig lokal. Details: [DATENSCHUTZ.md](DATENSCHUTZ.md)
 
 ## Spenden-Button einrichten
 

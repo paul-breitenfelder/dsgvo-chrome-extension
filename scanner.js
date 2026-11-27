@@ -65,6 +65,8 @@ export async function scanPage(db) {
     const t = String(s.getAttribute('type') || '').toLowerCase().trim();
     if (JS_TYPES.includes(t) && inline.length < 800000) inline += '\n' + String(s.textContent || '').slice(0, 100000);
   });
+  const consentMode = /gtag\(\s*['"]consent['"]\s*,\s*['"]default['"]/.test(inline);
+  const matomoNoCookies = /disableCookies|requireCookieConsent|requireConsent/.test(inline);
   const blocked = {
     scripts: q('script[type="text/plain"], script[type="text/x-cookie-consent"], script[data-cookieconsent][type]:not([type="text/javascript"])').length,
     iframes: q('iframe[data-src]:not([src]), iframe[data-cmp-src], iframe[data-usercentrics], [data-borlabs-cookie-content], [data-borlabs-cookie-content-blocker-id]').length,
@@ -222,6 +224,8 @@ export async function scanPage(db) {
     tcf,
     banner,
     blocked,
+    consentMode,
+    matomoNoCookies,
     legal,
     forms,
     cookies,

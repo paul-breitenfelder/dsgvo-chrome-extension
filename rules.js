@@ -4,6 +4,8 @@
 // services[].inline:   Teilstrings im Quelltext ausführbarer Inline-Skripte
 // services[].consent:  true = in der Regel einwilligungspflichtig (§ 25 TDDDG / Art. 6 Abs. 1 lit. a DSGVO)
 // services[].anyHost:  true = auch auf der eigenen Domain erkennen (z. B. selbst gehostetes Matomo)
+// services[].cookieless:     true = Dienst kann ohne Cookies betrieben werden; ob er es tut, wird anhand
+//                            von cookieServices (Dienstnamen aus der Cookie-Liste) und storage (localStorage-Muster) geprüft
 
 export const DB = {
   categories: {
@@ -24,6 +26,7 @@ export const DB = {
   services: [
     // --- Google
     { id: 'ga', name: 'Google Analytics', category: 'analytics', country: 'USA', consent: true,
+      cookieless: true, cookieServices: ['Google Analytics'],
       patterns: ['google-analytics.com', 'analytics.google.com', 'googletagmanager.com/gtag/js'],
       inline: ["gtag('config'", 'gtag("config"', "ga('create'", 'ga("create"'] },
     { id: 'gtm', name: 'Google Tag Manager', category: 'tagmanager', country: 'USA', consent: true,
@@ -63,19 +66,43 @@ export const DB = {
 
     // --- Analyse
     { id: 'clarity', name: 'Microsoft Clarity', category: 'analytics', country: 'USA', consent: true,
+      cookieless: true, cookieServices: ['Microsoft Clarity'], storage: ['^_clck', '^_clsk', '^_cltk'],
       patterns: ['clarity.ms'] },
     { id: 'bing', name: 'Microsoft Advertising (Bing UET)', category: 'marketing', country: 'USA', consent: true,
       patterns: ['bat.bing.com', 'bat.bing.net'] },
     { id: 'hotjar', name: 'Hotjar', category: 'analytics', country: 'EU (Malta)', consent: true,
       patterns: ['hotjar.com', 'hotjar.io'], inline: ['_hjSettings'] },
     { id: 'matomocloud', name: 'Matomo Cloud', category: 'analytics', country: 'EU', consent: true,
+      cookieless: true, cookieServices: ['Matomo'],
       patterns: ['matomo.cloud', 'innocraft.cloud'] },
     { id: 'matomo', name: 'Matomo (selbst gehostet)', category: 'analytics', country: 'eigener Server', consent: true, anyHost: true,
+      cookieless: true, cookieServices: ['Matomo'],
       patterns: ['/matomo.js', '/piwik.js', '/matomo.php', '/piwik.php'], inline: ['_paq.push'] },
     { id: 'etracker', name: 'etracker', category: 'analytics', country: 'Deutschland', consent: true,
+      cookieless: true, cookieServices: ['etracker'],
       patterns: ['etracker.com', 'etracker.de', 'etracker.net'] },
     { id: 'plausible', name: 'Plausible Analytics', category: 'analytics', country: 'EU', consent: false,
       patterns: ['plausible.io'] },
+    { id: 'umami', name: 'Umami', category: 'analytics', country: 'EU/USA', consent: false,
+      patterns: ['cloud.umami.is', 'analytics.umami.is', 'eu.umami.is'] },
+    { id: 'fathom', name: 'Fathom Analytics', category: 'analytics', country: 'EU (Kanada/USA)', consent: false,
+      patterns: ['cdn.usefathom.com'] },
+    { id: 'simpleanalytics', name: 'Simple Analytics', category: 'analytics', country: 'EU', consent: false,
+      patterns: ['simpleanalyticscdn.com', 'scripts.simpleanalytics'] },
+    { id: 'pirsch', name: 'Pirsch Analytics', category: 'analytics', country: 'Deutschland', consent: false,
+      patterns: ['api.pirsch.io', 'pirsch.io/pirsch'] },
+    { id: 'goatcounter', name: 'GoatCounter', category: 'analytics', country: 'EU', consent: false,
+      patterns: ['gc.zgo.at', 'goatcounter.com'] },
+    { id: 'counterdev', name: 'Counter.dev', category: 'analytics', country: 'EU', consent: false,
+      patterns: ['cdn.counter.dev', 't.counter.dev'] },
+    { id: 'koko', name: 'Koko Analytics (WordPress)', category: 'analytics', country: 'eigener Server', consent: false, anyHost: true,
+      patterns: ['/koko-analytics/'] },
+    { id: 'burst', name: 'Burst Statistics (WordPress)', category: 'analytics', country: 'eigener Server', consent: false, anyHost: true,
+      patterns: ['/burst-statistics/'] },
+    { id: 'statify', name: 'Statify (WordPress)', category: 'analytics', country: 'eigener Server', consent: false, anyHost: true,
+      patterns: ['/statify/'] },
+    { id: 'independentanalytics', name: 'Independent Analytics (WordPress)', category: 'analytics', country: 'eigener Server', consent: false, anyHost: true,
+      patterns: ['/independent-analytics/'] },
     { id: 'cfinsights', name: 'Cloudflare Web Analytics', category: 'analytics', country: 'USA', consent: false,
       patterns: ['static.cloudflareinsights.com', 'cloudflareinsights.com/cdn-cgi'] },
     { id: 'yandex', name: 'Yandex Metrica', category: 'analytics', country: 'Russland', consent: true,

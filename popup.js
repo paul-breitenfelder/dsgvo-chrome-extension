@@ -113,15 +113,23 @@ function reloadTab() {
   });
 }
 
-async function requestAccess(action) {
+function requestAccess(action) {
   const origins = originsFor(state.raw);
-  // Falls sich das Popup durch den Berechtigungsdialog schließt, beim nächsten Öffnen fortsetzen
-  await chrome.storage.session.set({ pending: { action, tabId: state.tab.id, origins, at: Date.now() } });
-  let granted = false;
-  try { granted = await chrome.permissions.request({ origins }); } catch (e) { console.error(e); }
-  await chrome.storage.session.remove('pending');
-  if (!granted) toast('Berechtigung nicht erteilt – erweiterte Prüfung übersprungen.');
-  return granted;
+  // Falls sich das Popup durch den Berechtigungsdialog schließt, beim nächsten Öffnen fortsetzen.
+  // Bewusst ohne await: permissions.request muss direkt im Klick-Handler laufen.
+  chrome.storage.session.set({ pending: { action, tabId: state.tab.id, origins, at: Date.now() } });
+  return chrome.permissions.request({ origins })
+    .then((granted) => {
+      chrome.storage.session.remove('pending');
+      if (!granted) toast('Berechtigung nicht erteilt – erweiterte Prüfung übersprungen.');
+      return granted;
+    })
+    .catch((e) => {
+      console.error(e);
+      chrome.storage.session.remove('pending');
+      toast('Berechtigung konnte nicht angefragt werden: ' + e.message, 5000);
+      return false;
+    });
 }
 
 async function deepAnalysis() {

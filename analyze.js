@@ -93,6 +93,18 @@ export function analyze(raw, browserCookies = null) {
   const loaded = services.filter((s) => !s.inlineOnly);
   const inlineOnly = services.filter((s) => s.inlineOnly);
 
+  // Cookieloser Betrieb: Dienst lädt, setzt aber keine zugehörigen Cookies / Speichereinträge
+  const lsKeys = (raw.storage && raw.storage.local) || [];
+  const trackingTraces = (s) => {
+    const names = new Set(s.cookieServices || []);
+    return [
+      ...cookies.filter((c) => names.has(c.service)).map((c) => c.name),
+      ...lsKeys.filter((k) => (s.storage || []).some((p) => new RegExp(p).test(k))),
+    ];
+  };
+  const cookieless = loaded.filter((s) => s.consent && s.cookieless && trackingTraces(s).length === 0);
+  const cookielessIds = new Set(cookieless.map((s) => s.id));
+
   // ------------------------------------------------------------ Grundlagen
   if (!raw.isHttps) {
     add({ sev: 'critical', group: 'Grundlagen', title: 'Keine HTTPS-Verschlüsselung',
@@ -128,7 +140,8 @@ export function analyze(raw, browserCookies = null) {
   }
 
   // ------------------------------------------------------------ Einwilligung
-  const needsConsent = loaded.filter((s) => s.consent);
+  // Cookielose EU-Dienste gelten nicht als einwilligungspflichtig, cookielose Drittland-Dienste schon
+  const needsConsent = loaded.filter((s) => s.consent && !(cookielessIds.has(s.id) && !isThirdCountry(s.country)));
   if (raw.cmps.length || raw.tcf) {
     const names = raw.cmps.map((c) => `${c.name} (${c.via.join(', ')})`);
     if (raw.tcf) names.push('IAB-TCF-Schnittstelle (__tcfapi)');
@@ -176,7 +189,7 @@ export function analyze(raw, browserCookies = null) {
 
   const groups = {};
   for (const s of loaded) {
-    if (s.id === 'googlefonts') continue;
+    if (s.id === 'googlefonts' || cookielessIds.has(s.id)) continue;
     (groups[s.category] = groups[s.category] || []).push(s);
   }
   const order = ['analytics', 'marketing', 'social', 'tagmanager', 'embed', 'chat', 'captcha', 'fonts', 'monitoring', 'other', 'cdn', 'payment'];
@@ -222,6 +235,30 @@ export function analyze(raw, browserCookies = null) {
       add({ sev: 'info', group: 'Drittanbieter', title: `${meta.label} (datensparsam): ${freeList.map((s) => s.name).join(', ')}`,
         text: 'Gilt meist als ohne Einwilligung zulässig, wenn keine Cookies gesetzt und keine Profile gebildet werden. Trotzdem in der Datenschutzerklärung aufführen.' + tcNote,
         law: 'Art. 6 Abs. 1 lit. f, Art. 13 DSGVO', items: freeList.map(svcLine) });
+    }
+  }
+
+  if (cookieless.length) {
+    const eu = cookieless.filter((s) => !isThirdCountry(s.country));
+    const tc = cookieless.filter((s) => isThirdCountry(s.country));
+    if (eu.length) {
+      add({ sev: 'info', group: 'Drittanbieter', title: `Cookielose Analyse: ${eu.map((s) => s.name).join(', ')}`,
+        text: 'Der Dienst lädt, setzt aber weder Cookies noch Einträge im Browser-Speicher'
+          + (raw.matomoNoCookies ? ' (Cookies sind im Tracking-Code deaktiviert)' : '')
+          + '. Cookieloses Tracking ist ohne Einwilligung vertretbar, wenn keine Profile oder Fingerprints gebildet werden, IP-Adressen gekürzt werden und die Daten auf eigenen bzw. EU-Servern mit Auftragsverarbeitungsvertrag liegen.',
+        fix: 'Konfiguration prüfen (IP-Kürzung, keine User-ID, kein Fingerprinting) und den Dienst samt Widerspruchsmöglichkeit in der Datenschutzerklärung aufführen.',
+        law: 'Art. 6 Abs. 1 lit. f, Art. 21 DSGVO; § 25 TDDDG',
+        items: eu.map(svcLine) });
+    }
+    if (tc.length) {
+      const ga = tc.some((s) => s.id === 'ga');
+      add({ sev: 'warning', group: 'Drittanbieter', title: `Cookielos, aber Übermittlung in Drittland: ${tc.map((s) => s.name).join(', ')}`,
+        text: 'Es wurden keine Cookies oder Speichereinträge dieses Dienstes gefunden'
+          + (ga && raw.consentMode ? ' – Google Consent Mode ist aktiv und sendet vor der Einwilligung cookielose Pings' : '')
+          + '. Dabei gehen trotzdem IP-Adresse und Geräteinformationen an einen Anbieter außerhalb der EU. Aufsichtsbehörden sehen das ohne Einwilligung kritisch.',
+        fix: ga ? 'Google Analytics erst nach Einwilligung laden (Consent Mode „Basic“ statt „Advanced“) oder auf ein EU-Tool wechseln.' : 'Dienst erst nach Einwilligung laden oder auf ein EU-Tool wechseln.',
+        law: 'Art. 6 Abs. 1, Art. 44 ff. DSGVO; § 25 TDDDG',
+        items: tc.map(svcLine) });
     }
   }
 
