@@ -71,6 +71,9 @@ async function injectScan() {
 
 async function runScan(text = 'Seite wird analysiert …') {
   setLoading(text);
+  const started = Date.now();
+  // Ladeanzeige mindestens CONFIG.minLoading ms zeigen, damit sie nicht nur kurz aufblitzt
+  const holdLoading = () => sleep(Math.max(0, CONFIG.minLoading - (Date.now() - started)));
   try {
     const raw = await injectScan();
     state.raw = raw;
@@ -79,9 +82,11 @@ async function runScan(text = 'Seite wird analysiert …') {
       cookies = (await collectCookies(raw)).map((c) => ({ name: c.name, domain: c.domain, path: c.path, httpOnly: c.httpOnly, secure: c.secure, session: c.session }));
     }
     state.report = analyze(raw, cookies);
+    await holdLoading();
     render(state.report);
   } catch (e) {
     console.error(e);
+    await holdLoading();
     showError('Scan fehlgeschlagen', friendlyError(e));
   } finally {
     setBusy(false);

@@ -9,4 +9,6 @@ export const CONFIG = {
   },
   // Wartezeit nach dem Neuladen, damit nachgeladene Tracker erfasst werden (ms)
   settleDelay: 2500,
+  // Mindestdauer der Ladeanzeige beim Scan (ms)
+  minLoading: 1000,
 };
