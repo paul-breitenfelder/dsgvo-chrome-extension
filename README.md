@@ -1,0 +1,74 @@
+# DSGVO-Scanner – Chrome-Erweiterung
+
+Prüft die aktuell geöffnete Webseite auf typische DSGVO- und TDDDG-Probleme und gibt einen Score mit konkreten Empfehlungen aus.
+
+## Installation (Entwicklermodus)
+
+1. ZIP entpacken.
+2. In Chrome `chrome://extensions` öffnen.
+3. Oben rechts **Entwicklermodus** aktivieren.
+4. **Entpackte Erweiterung laden** → den Ordner `dsgvo-scanner` wählen.
+5. Erweiterung anpinnen (Puzzle-Symbol → Pin) und auf einer beliebigen Webseite anklicken.
+
+## Was geprüft wird
+
+| Bereich | Prüfungen |
+|---|---|
+| Grundlagen | HTTPS, Mixed Content |
+| Pflichtangaben | Impressum-Link (§ 5 DDG), Datenschutzerklärung (Art. 13 DSGVO) |
+| Einwilligung | 20+ Consent-Tools (Borlabs, Usercentrics, Cookiebot, CCM19, Real Cookie Banner, OneTrust …), IAB TCF, sichtbarer Banner, „Ablehnen“ auf erster Ebene, vorab blockierte Skripte |
+| Drittanbieter | ~60 Dienste: Google Analytics/Ads/Tag Manager, Meta Pixel, LinkedIn, TikTok, Hotjar, Clarity, YouTube, Maps, Vimeo, Doctolib, jameda, Calendly, reCAPTCHA, Chat-Widgets, CDNs u. v. m. – jeweils mit Drittland-Hinweis |
+| Google Fonts | Externe Einbindung inkl. Preconnect (LG München I, 3 O 17493/20) |
+| Cookies | Zuordnung zu Diensten und Kategorien (Tracking, notwendig, Einwilligung, unbekannt) |
+| Formulare | HTTP-Ziel, Versand an Drittanbieter, fehlender Datenschutzhinweis |
+| Header | Referrer-Policy, HSTS, X-Powered-By |
+
+### Einwilligungsstatus
+
+Das Ergebnis hängt davon ab, ob der Banner bereits beantwortet wurde. Der Scanner erkennt das selbst:
+
+- **Banner offen**: Alles, was bereits lädt, lädt ohne Einwilligung → kritisch.
+- **Entscheidung gespeichert**: Befunde werden zu Hinweisen abgestuft.
+- **Erstbesuch simulieren**: Löscht Cookies und Speicher der Seite (und der erkannten Drittanbieter), lädt neu und scannt dann. So siehst du den Zustand vor jeder Einwilligung. Achtung: Du wirst auf der Seite dabei ggf. ausgeloggt.
+
+### Berechtigungen
+
+- Standard: nur `activeTab` – die Erweiterung liest eine Seite ausschließlich, wenn du sie anklickst.
+- **Erweiterte Analyse** / **Erstbesuch simulieren** fragen einmalig nach Zugriff auf die Domain der Seite und ihre Drittanbieter-Domains. Erst damit sind HttpOnly- und Drittanbieter-Cookies auslesbar.
+- Es werden keine Daten an externe Server gesendet. Die Analyse läuft vollständig lokal.
+
+## Spenden-Button einrichten
+
+In `config.js`:
+
+```js
+donate: {
+  url: 'https://paypal.me/deinname',   // oder Ko-fi, Buy Me a Coffee, Stripe Payment Link …
+  label: 'Projekt unterstützen',
+  placeholder: false,                  // auf false setzen, damit der Link geöffnet wird
+},
+```
+
+## Dateien
+
+| Datei | Zweck |
+|---|---|
+| `manifest.json` | Manifest V3 |
+| `popup.html / .css / .js` | Oberfläche und Ablaufsteuerung |
+| `scanner.js` | Wird in die Seite injiziert und sammelt die Rohdaten |
+| `analyze.js` | Bewertung, Befunde und Score |
+| `rules.js` | Signatur-Datenbank (Dienste, Consent-Tools, Cookies) – leicht erweiterbar |
+| `report.js` | Export als HTML-Bericht und Markdown-Text |
+| `config.js` | Spenden-Link und Einstellungen |
+
+## Grenzen
+
+- Heuristische Einschätzung, **keine Rechtsberatung**.
+- Geprüft wird nur die aktuell geöffnete Seite – Unterseiten (Kontakt, Anfahrt mit Karte) separat scannen.
+- Inhalte in Iframes und geschlossenen Shadow-DOMs werden nur teilweise erfasst.
+- Ob eine Datenschutzerklärung inhaltlich vollständig ist, kann nicht geprüft werden.
+- Chrome speichert standardmäßig max. 250 Ressourcen-Einträge – bei sehr großen Seiten können nachgeladene Tracker fehlen.
+
+## Für den Chrome Web Store
+
+Vor einer Veröffentlichung: Spenden-Link eintragen, Datenschutzerklärung für die Erweiterung bereitstellen (die Erweiterung verarbeitet lokal Cookies und Seitendaten) und Screenshots (1280×800) anfertigen.

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>DSGVO-Scanner</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2.5 4.5 5.5v5.8c0 4.6 3.1 8.8 7.5 10.2 4.4-1.4 7.5-5.6 7.5-10.2V5.5L12 2.5Z" fill="currentColor"/>
+        <path d="m8.6 12.2 2.4 2.4 4.6-4.8" fill="none" stroke="var(--logo-check)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-text">
+        <h1>DSGVO-Scanner</h1>
+        <p id="site" class="site">–</p>
+      </div>
+    </div>
+    <button id="btn-rescan" class="btn btn-sm btn-icon" title="Erneut scannen" aria-label="Erneut scannen">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Neu scannen</span>
+    </button>
+  </header>
+
+  <main id="main">
+    <section id="view-loading" class="view center">
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="loading-text" class="muted">Seite wird analysiert …</p>
+    </section>
+
+    <section id="view-error" class="view center hidden">
+      <p id="error-title" class="error-title">Scan nicht möglich</p>
+      <p id="error-text" class="muted"></p>
+    </section>
+
+    <section id="view-results" class="view hidden">
+      <div class="box summary">
+        <div class="summary-head">
+          <div class="ring" id="ring">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <circle class="ring-bg" cx="32" cy="32" r="27"/>
+              <circle class="ring-fg" id="ring-fg" cx="32" cy="32" r="27"/>
+            </svg>
+            <div class="ring-num"><span id="score">–</span></div>
+          </div>
+          <div class="summary-text">
+            <p class="eyebrow">DSGVO-Konformität</p>
+            <p id="grade" class="grade">–</p>
+            <p id="grade-text" class="muted small"></p>
+          </div>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+
+      <div class="flash" id="consent-note">
+        <svg class="flash-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.2v3.6M8 5.2v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <div>
+          <p class="flash-title" id="consent-label"></p>
+          <p class="small" id="consent-text"></p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btn-deep" class="btn btn-primary">Erweiterte Analyse</button>
+        <button id="btn-fresh" class="btn">Erstbesuch simulieren</button>
+      </div>
+
+      <nav class="tabs" id="filters" role="tablist" aria-label="Befunde filtern"></nav>
+      <div id="findings"></div>
+
+      <details class="box panel" id="panel-tp">
+        <summary class="box-header">
+          <span>Drittanbieter-Verbindungen</span>
+          <span class="counter" id="tp-count">0</span>
+        </summary>
+        <div class="panel-body" id="tp-list"></div>
+      </details>
+      <details class="box panel" id="panel-cookies">
+        <summary class="box-header">
+          <span>Cookies &amp; Speicher</span>
+          <span class="counter" id="cookie-count">0</span>
+        </summary>
+        <div class="panel-body" id="cookie-list"></div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <div class="export">
+      <button id="btn-export" class="btn btn-sm" disabled>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M5 7l3 3 3-3M3 12.5h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        HTML-Bericht
+      </button>
+      <button id="btn-copy" class="btn btn-sm" title="Bericht als Markdown-Text kopieren" disabled>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 3.5v-.5a1 1 0 0 0-1-1H3.5a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        Kopieren
+      </button>
+      <button id="btn-donate" class="btn btn-sm donate" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z" fill="currentColor"/><path d="M16 9.5h1.5a2.5 2.5 0 0 1 0 5H16" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 15.2s-2.6-1.6-2.6-3.4A1.4 1.4 0 0 1 10 11a1.4 1.4 0 0 1 2.6.8c0 1.8-2.6 3.4-2.6 3.4Z" fill="var(--donate)"/></svg>
+        <span id="donate-label">Kauf mir einen Kaffee</span>
+      </button>
+    </div>
+    <p class="disclaimer">Automatisierte Einschätzung. Keine Rechtsberatung.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
