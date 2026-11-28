@@ -27,11 +27,14 @@ Die Erweiterung wird nur aktiv, wenn Sie auf ihr Symbol klicken oder in der Erwe
 
 Nur wenn Sie die **„Erweiterte Analyse“** nutzen und die Berechtigung erteilen, liest die Erweiterung zusätzlich alle Cookies der geprüften Domain und der erkannten Drittanbieter-Domains aus. Ausgewertet werden dabei Name, Domain, Pfad und Eigenschaften (z. B. HttpOnly, Secure). Cookie-Inhalte (Werte) werden weder ausgewertet noch gespeichert.
 
-Alle diese Daten werden ausschließlich im Arbeitsspeicher Ihres Browsers verarbeitet, um den Prüfbericht zu erstellen. Sie werden beim Schließen des Erweiterungsfensters verworfen.
+Alle diese Daten werden ausschließlich in Ihrem Browser verarbeitet, um den Prüfbericht zu erstellen. Wie lange das Ergebnis vorgehalten wird, steht in Abschnitt 4.
 
 ## 4. Speicherung
 
-Die Erweiterung speichert dauerhaft keine Daten. Damit eine Funktion nach einer Berechtigungsabfrage fortgesetzt werden kann, wird kurzzeitig im Sitzungsspeicher der Erweiterung (`chrome.storage.session`) vermerkt, welche Aktion angefordert wurde, für welchen Tab und welche Domains. Dieser Eintrag wird nach der Abfrage gelöscht, spätestens beim Schließen des Browsers.
+Die Erweiterung speichert dauerhaft keine Daten. Sie nutzt nur den Sitzungsspeicher der Erweiterung (`chrome.storage.session`). Dieser liegt im Arbeitsspeicher Ihres Browsers und wird beim Schließen des Browsers vollständig gelöscht. Dort wird Folgendes abgelegt:
+
+- **Letztes Prüfergebnis je Tab:** Damit beim erneuten Öffnen der Erweiterung nicht noch einmal geprüft werden muss, wird das Ergebnis zwischengespeichert. Dazu gehören die Adresse der geprüften Seite, die Befunde, die erkannten Drittanbieter-Domains sowie Cookie-Namen und Speicher-Schlüssel (keine Cookie-Werte). Lädt die Seite neu oder öffnen Sie eine andere Seite im Tab, wird neu geprüft und das alte Ergebnis überschrieben.
+- **Angeforderte Aktion:** Damit eine Funktion nach einer Berechtigungsabfrage fortgesetzt werden kann, wird kurz vermerkt, welche Aktion für welchen Tab und welche Domains angefordert wurde. Dieser Eintrag wird nach der Abfrage gelöscht.
 
 Ein Prüfbericht wird nur gespeichert, wenn Sie ihn selbst exportieren („HTML-Bericht“, als Download auf Ihrem Gerät) oder kopieren („Kopieren“, in Ihre Zwischenablage).
 
@@ -46,7 +49,7 @@ Wenn Sie diese Funktion bestätigen, löscht die Erweiterung in Ihrem Browser di
 | `activeTab` | Zugriff auf den aktuellen Tab, nur nach Klick auf das Erweiterungssymbol |
 | `scripting` | Ausführen des Prüfskripts in der geprüften Seite |
 | `cookies` | Auslesen der Cookie-Namen und -Eigenschaften sowie Löschen bei „Erstbesuch simulieren“ |
-| `storage` | Kurzzeitiger Vermerk einer angeforderten Aktion (siehe Abschnitt 4) |
+| `storage` | Zwischenspeichern des letzten Prüfergebnisses und einer angeforderten Aktion bis zum Schließen des Browsers (siehe Abschnitt 4) |
 | Optionale Website-Berechtigungen | Werden nur bei „Erweiterte Analyse“ oder „Erstbesuch simulieren“ für die betroffenen Domains angefragt und erst nach Ihrer Zustimmung erteilt. Sie können sie jederzeit in den Erweiterungseinstellungen von Chrome widerrufen. |
 
 ## 7. Weitergabe an Dritte
