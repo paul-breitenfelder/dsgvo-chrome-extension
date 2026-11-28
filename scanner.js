@@ -233,6 +233,7 @@ export async function scanPage(db) {
     storage,
     headers,
     metaReferrer,
+    timeOrigin: performance.timeOrigin, // eindeutig pro Seitenaufruf – erkennt Neuladen/Navigation
     scannedAt: new Date().toISOString(),
   };
 }

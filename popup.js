@@ -82,6 +82,7 @@ async function runScan(text = 'Seite wird analysiert …') {
       cookies = (await collectCookies(raw)).map((c) => ({ name: c.name, domain: c.domain, path: c.path, httpOnly: c.httpOnly, secure: c.secure, session: c.session }));
     }
     state.report = analyze(raw, cookies);
+    saveCache(raw, state.report);
     await holdLoading();
     render(state.report);
   } catch (e) {
@@ -91,6 +92,40 @@ async function runScan(text = 'Seite wird analysiert …') {
   } finally {
     setBusy(false);
   }
+}
+
+// ---------------------------------------------------------------- Ergebnis-Cache pro Tab
+// Wird das Popup erneut geöffnet, ohne dass die Seite neu geladen wurde, wird das letzte
+// Ergebnis sofort gezeigt. Der Cache liegt in chrome.storage.session (nur bis Browser-Ende).
+const cacheKey = (tabId) => 'scan_' + tabId;
+
+function slimRaw(raw) {
+  // Nur was für Erweiterte Analyse / Erstbesuch noch gebraucht wird
+  const bases = Array.from(new Set(raw.resources.filter((r) => r.thirdParty).map((r) => r.base)));
+  return { url: raw.url, host: raw.host, base: raw.base, timeOrigin: raw.timeOrigin, resources: bases.map((base) => ({ base, thirdParty: true })) };
+}
+
+function saveCache(raw, report) {
+  chrome.storage.session.set({ [cacheKey(state.tab.id)]: { url: raw.url, timeOrigin: raw.timeOrigin, raw: slimRaw(raw), report } })
+    .catch((e) => console.warn('Cache nicht gespeichert', e));
+}
+
+async function showCached(tab) {
+  const key = cacheKey(tab.id);
+  const { [key]: c } = await chrome.storage.session.get(key);
+  if (!c || c.url !== tab.url) return false;
+  try {
+    // Gleicher Seitenaufruf? timeOrigin ändert sich bei jedem Neuladen bzw. jeder Navigation.
+    const [res] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, world: 'MAIN', func: () => performance.timeOrigin });
+    if (!res || res.result !== c.timeOrigin) return false;
+  } catch (e) {
+    return false;
+  }
+  state.raw = c.raw;
+  state.report = c.report;
+  render(c.report);
+  setBusy(false);
+  return true;
 }
 
 function friendlyError(e) {
@@ -356,7 +391,9 @@ async function init() {
       state.raw = await injectScan().catch(() => null);
       return doFreshVisit();
     }
+    return runScan('Cookies werden ausgelesen …');
   }
+  if (await showCached(tab)) return;
   runScan();
 }
 
