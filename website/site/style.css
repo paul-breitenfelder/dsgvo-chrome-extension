@@ -141,9 +141,10 @@ h2 { font-size: 32px; font-weight: 650; }
 
 /* CTA */
 .cta { padding: 0 0 88px; background: var(--cta-bg); }
-.cta .box {
-  text-align: center; background: var(--surface); border-radius: var(--radius);
-  padding: 64px 24px; box-shadow: var(--shadow-sm);
+.cta .box { text-align: center; padding: 64px 24px; }
+.cta-img {
+  display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto 40px;
+  border-radius: 15px; box-shadow: 0 2px 8px light-dark(hsl(216 30% 10% / 0.2), hsl(216 30% 3% / 0.6));
 }
 .cta .lead { margin: 12px auto 28px; }
 
@@ -299,4 +300,6 @@ h2 { font-size: 32px; font-weight: 650; }
   h2 { font-size: 26px; }
   .grid { grid-template-columns: 1fr; }
   .cta { padding: 0 0 64px; }
+  .cta .box { padding: 48px 0; }
+  .cta-img { margin-bottom: 32px; border-radius: 10px; }
 }
