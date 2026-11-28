@@ -15,7 +15,7 @@ Prüft die aktuell geöffnete Webseite auf typische DSGVO- und TDDDG-Probleme un
 | Bereich | Prüfungen |
 |---|---|
 | Grundlagen | HTTPS, Mixed Content |
-| Pflichtangaben | Impressum-Link (§ 5 DDG), Datenschutzerklärung (Art. 13 DSGVO) |
+| Pflichtangaben | Link mit dem Text „Impressum“ (§ 5 DDG) und „Datenschutz…“ (Art. 13 DSGVO) – geprüft wird nur der sichtbare Linktext |
 | Einwilligung | 20+ Consent-Tools (Borlabs, Usercentrics, Cookiebot, CCM19, Real Cookie Banner, OneTrust …), IAB TCF, sichtbarer Banner, „Ablehnen“ auf erster Ebene, vorab blockierte Skripte |
 | Drittanbieter | ~60 Dienste: Google Analytics/Ads/Tag Manager, Meta Pixel, LinkedIn, TikTok, Hotjar, Clarity, YouTube, Maps, Vimeo, Doctolib, jameda, Calendly, reCAPTCHA, Chat-Widgets, CDNs u. v. m. – jeweils mit Drittland-Hinweis |
 | Cookieloses Tracking | Matomo, etracker, Google Analytics (Consent Mode) u. a. werden als cookielos erkannt, wenn sie keine Cookies oder Speichereinträge setzen; datensparsame Tools wie Plausible, Umami, Fathom, Simple Analytics, Pirsch, Koko oder Burst gelten nicht als einwilligungspflichtig |

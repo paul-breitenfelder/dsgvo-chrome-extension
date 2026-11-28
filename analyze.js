@@ -123,18 +123,18 @@ export function analyze(raw, browserCookies = null) {
   }
 
   if (raw.legal.impressum) {
-    add({ sev: 'ok', group: 'Pflichtangaben', title: 'Impressum verlinkt', items: [raw.legal.impressum.href] });
+    add({ sev: 'ok', group: 'Pflichtangaben', title: 'Impressum verlinkt', items: [`„${raw.legal.impressum.text}“ → ${raw.legal.impressum.href}`] });
   } else {
     add({ sev: 'critical', group: 'Pflichtangaben', title: 'Kein Impressum-Link gefunden',
-      text: 'Auf der Seite wurde kein Link zu einem Impressum gefunden. Geschäftsmäßige Websites brauchen ein leicht erkennbares, unmittelbar erreichbares Impressum.',
+      text: 'Auf der Seite wurde kein Link mit dem Text „Impressum“ gefunden. Geschäftsmäßige Websites brauchen ein leicht erkennbares, unmittelbar erreichbares Impressum.',
       fix: 'Impressum auf jeder Unterseite verlinken (üblich: Footer).',
       law: '§ 5 DDG (früher § 5 TMG)' });
   }
   if (raw.legal.datenschutz) {
-    add({ sev: 'ok', group: 'Pflichtangaben', title: 'Datenschutzerklärung verlinkt', items: [raw.legal.datenschutz.href] });
+    add({ sev: 'ok', group: 'Pflichtangaben', title: 'Datenschutzerklärung verlinkt', items: [`„${raw.legal.datenschutz.text}“ → ${raw.legal.datenschutz.href}`] });
   } else {
-    add({ sev: 'critical', group: 'Pflichtangaben', title: 'Keine Datenschutzerklärung gefunden',
-      text: 'Es wurde kein Link zu einer Datenschutzerklärung gefunden.',
+    add({ sev: 'critical', group: 'Pflichtangaben', title: 'Kein Datenschutz-Link gefunden',
+      text: 'Auf der Seite wurde kein Link mit dem Text „Datenschutz…“ (z. B. „Datenschutzerklärung“) gefunden.',
       fix: 'Datenschutzerklärung auf jeder Unterseite verlinken und alle eingesetzten Dienste darin aufführen.',
       law: 'Art. 12, 13 DSGVO' });
   }

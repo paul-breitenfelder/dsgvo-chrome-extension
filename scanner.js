@@ -150,14 +150,15 @@ export async function scanPage(db) {
   }
 
   // ---------------------------------------------------------------- Pflichtangaben
+  // Nur der sichtbare Linktext zählt (bzw. aria-label bei reinen Icon-Links), nicht die URL
   const anchors = q('a[href]');
   const findLink = (re) => {
-    const a = anchors.find((x) => re.test(clean(x.textContent)) || re.test(x.getAttribute('href') || '') || re.test(x.title || ''));
-    return a ? { text: clean(a.textContent).slice(0, 80) || a.getAttribute('href'), href: a.href } : null;
+    const a = anchors.find((x) => re.test(clean(x.textContent) || clean(x.getAttribute('aria-label'))));
+    return a ? { text: (clean(a.textContent) || clean(a.getAttribute('aria-label'))).slice(0, 80), href: a.href } : null;
   };
   const legal = {
-    impressum: findLink(/impressum|imprint|legal[\s_-]?notice|anbieterkennzeichnung|site[\s_-]?notice/i),
-    datenschutz: findLink(/datenschutz|privacy|data[\s_-]?protection|privacidad|confidentialit/i),
+    impressum: findLink(/impressum/i),
+    datenschutz: findLink(/datenschutz/i),
   };
 
   // ---------------------------------------------------------------- Formulare
