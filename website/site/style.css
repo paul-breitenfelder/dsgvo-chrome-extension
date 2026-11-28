@@ -110,7 +110,8 @@ h2 { font-size: 32px; font-weight: 650; }
 .lead { font-size: 18px; color: var(--muted); margin-top: 16px; }
 
 /* Hero */
-.hero { padding: 50px 0 65px; }
+/* Mindestens Bildschirmhöhe minus Header (60 px + 1 px Linie); svh vermeidet Sprünge durch die mobile Adressleiste */
+.hero { padding: 50px 0 65px; min-height: calc(100svh - 61px); display: flex; align-items: center; }
 .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
 .hero h1 { font-size: 52px; font-weight: 700; letter-spacing: -0.025em; }
 .hero .lead { max-width: 34ch; }
@@ -303,3 +304,31 @@ h2 { font-size: 32px; font-weight: 650; }
   .cta .box { padding: 48px 0; }
   .cta-img { margin-bottom: 32px; border-radius: 10px; }
 }
+
+/* Bewegung: nur CSS, nur opacity und transform. Wer reduzierte Bewegung eingestellt hat, sieht keine Animation. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+  @keyframes pop { from { opacity: 0; transform: scale(0.98); } }
+  @keyframes ring-fill { from { stroke-dasharray: 0 169.646; } }
+
+  /* Hero beim Laden, versetzt um je 80 ms */
+  .hero .eyebrow, .hero h1, .hero .lead, .hero .actions { animation: rise 500ms cubic-bezier(.2, .7, .2, 1) both; }
+  .hero h1 { animation-delay: 80ms; }
+  .hero .lead { animation-delay: 160ms; }
+  .hero .actions { animation-delay: 240ms; }
+  .hero .shot { animation: pop 600ms cubic-bezier(.2, .7, .2, 1) 80ms both; }
+  .hero .pv-ring-fg { animation: ring-fill 900ms cubic-bezier(.3, .7, .2, 1) 700ms both; }
+
+  /* Beim Scrollen: nur wo der Browser scroll-gesteuerte Animationen kann, sonst sofort sichtbar */
+  @supports (animation-timeline: view()) {
+    @keyframes reveal { from { opacity: 0; transform: translateY(16px); } }
+    .grid .card, .cta-img {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .grid .card:nth-child(2) { animation-range: entry 8% entry 63%; }
+    .grid .card:nth-child(3) { animation-range: entry 16% entry 71%; }
+  }
+}
+
