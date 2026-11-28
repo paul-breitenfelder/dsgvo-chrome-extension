@@ -5,10 +5,10 @@ Stand: November 2026
 ## 1. Verantwortlicher
 
 Paul Breitenfelder
-[Straße und Hausnummer]
-[PLZ] Heidelberg
+Rudolf-Hell-Str. 3
+69126 Heidelberg
 Deutschland
-E-Mail: [E-Mail-Adresse]
+E-Mail: j.paul.breitenfelder@icloud.com
 
 ## 2. Kurzfassung
 
