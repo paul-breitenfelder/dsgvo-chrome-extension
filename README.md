@@ -38,15 +38,15 @@ Das Ergebnis hängt davon ab, ob der Banner bereits beantwortet wurde. Der Scann
 - **Erweiterte Analyse** / **Erstbesuch simulieren** fragen einmalig nach Zugriff auf die Domain der Seite und ihre Drittanbieter-Domains. Erst damit sind HttpOnly- und Drittanbieter-Cookies auslesbar.
 - Es werden keine Daten an externe Server gesendet. Die Analyse läuft vollständig lokal. Details: [DATENSCHUTZ.md](DATENSCHUTZ.md)
 
-## Spenden-Button einrichten
+## Spenden-Button
 
-In `config.js`:
+„Tool unterstützen“ lädt das Ko-fi-Spendenformular im Popup. Vorher wird nichts von Ko-fi geladen. Einstellungen in `config.js`:
 
 ```js
 donate: {
-  url: 'https://paypal.me/deinname',   // oder Ko-fi, Buy Me a Coffee, Stripe Payment Link …
-  label: 'Projekt unterstützen',
-  placeholder: false,                  // auf false setzen, damit der Link geöffnet wird
+  embed: 'https://ko-fi.com/<name>/?hidefeed=true&widget=true&embed=true&preview=true', // eingebettetes Formular
+  url: 'https://ko-fi.com/<name>',  // Link „Im Browser öffnen“
+  label: 'Tool unterstützen',
 },
 ```
 

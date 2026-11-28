@@ -104,6 +104,20 @@
     <p class="disclaimer">Automatisierte Einschätzung. Keine Rechtsberatung.</p>
   </footer>
 
+  <section id="donate-view" class="donate-view hidden" aria-label="Tool unterstützen">
+    <header class="top">
+      <button id="btn-donate-back" class="btn btn-sm btn-icon" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Zurück</span>
+      </button>
+      <a id="donate-open" class="btn btn-sm btn-icon" target="_blank" rel="noopener" href="#">
+        <span>Im Browser öffnen</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </header>
+    <div id="donate-frame" class="donate-frame"></div>
+  </section>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script type="module" src="popup.js"></script>
 </body>

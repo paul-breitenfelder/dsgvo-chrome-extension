@@ -323,18 +323,27 @@ async function copyText() {
   }
 }
 
-// ---------------------------------------------------------------- Spenden-Button (Platzhalter)
+// ---------------------------------------------------------------- Spenden: Ko-fi-Formular im Popup
+// Das Formular wird erst nach dem Klick geladen. Vorher gehen keine Daten an Ko-fi.
 function initDonate() {
-  const btn = $('#btn-donate');
+  const view = $('#donate-view');
   $('#donate-label').textContent = CONFIG.donate.label;
-  btn.title = CONFIG.donate.placeholder ? 'Platzhalter – Spenden-Link in config.js eintragen' : CONFIG.donate.url;
-  btn.addEventListener('click', () => {
-    if (CONFIG.donate.placeholder) {
-      toast('Platzhalter: Spenden-Link in config.js eintragen und „placeholder“ auf false setzen.', 4200);
-      return;
+  $('#donate-open').href = CONFIG.donate.url;
+  const close = () => { view.classList.add('hidden'); $('#btn-donate').focus(); };
+  $('#btn-donate').addEventListener('click', () => {
+    if (!$('#kofiframe')) {
+      const f = document.createElement('iframe');
+      f.id = 'kofiframe';
+      f.src = CONFIG.donate.embed;
+      f.title = 'Ko-fi: ' + CONFIG.donate.label;
+      f.allow = 'payment';
+      $('#donate-frame').append(f);
     }
-    chrome.tabs.create({ url: CONFIG.donate.url });
+    view.classList.remove('hidden');
+    $('#btn-donate-back').focus();
   });
+  $('#btn-donate-back').addEventListener('click', close);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !view.classList.contains('hidden')) close(); });
 }
 
 // ---------------------------------------------------------------- Init

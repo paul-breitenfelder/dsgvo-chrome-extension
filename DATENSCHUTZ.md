@@ -56,7 +56,7 @@ Wenn Sie diese Funktion bestätigen, löscht die Erweiterung in Ihrem Browser di
 
 Die Erweiterung gibt keine Daten an Dritte weiter und verkauft keine Daten.
 
-- **Spenden über Ko-fi:** Ein Klick auf „Tool unterstützen“ öffnet die Seite des Zahlungsdienstes Ko-fi (Ko-fi Labs Limited, Vereinigtes Königreich) in einem neuen Tab. Erst dann werden Daten an Ko-fi übertragen. Es gilt die Datenschutzerklärung von Ko-fi: https://more.ko-fi.com/privacy
+- **Spenden über Ko-fi:** Ein Klick auf „Tool unterstützen“ lädt das Spendenformular des Zahlungsdienstes Ko-fi (Ko-fi Labs Limited, Vereinigtes Königreich) im Fenster der Erweiterung. Erst dann werden Daten an Ko-fi übertragen, zum Beispiel die IP-Adresse. Ko-fi kann dabei Cookies setzen. Es gilt die Datenschutzerklärung von Ko-fi: https://more.ko-fi.com/privacy
   Wenn Sie spenden, erhalte ich als Empfänger die Angaben, die Sie dabei machen (z. B. Anzeigename, E-Mail-Adresse, Nachricht und Betrag). Die Zahlung selbst wird über PayPal oder Stripe abgewickelt. Ich verwende diese Angaben nur zur Abwicklung und Dokumentation der Spende und bewahre sie so lange auf, wie es steuerrechtlich vorgeschrieben ist (Art. 6 Abs. 1 lit. b und c DSGVO).
 - **Chrome Web Store:** Installation und Aktualisierung der Erweiterung erfolgen über den Chrome Web Store von Google. Dafür gilt die Datenschutzerklärung von Google: https://policies.google.com/privacy. Der Entwickler erhält von Google lediglich zusammengefasste Statistiken, etwa die Zahl der Installationen, und keine Daten über einzelne Nutzer.
 
