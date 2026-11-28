@@ -1,0 +1,28 @@
+# Sveltia CMS: Anmeldung mit GitHub-Token („Sign In with Token“)
+backend:
+  name: github
+  repo: paul-breitenfelder/dsgvo-chrome-extension
+  branch: main
+  commit_messages:
+    update: "Website: {{collection}} „{{slug}}“ aktualisiert"
+
+media_folder: website/site/img
+public_folder: /img
+
+collections:
+  - name: rechtliches
+    label: Rechtliches
+    files:
+      - name: impressum
+        label: Anbieter (Impressum und Datenschutz)
+        file: website/content/impressum.json
+        format: json
+        fields:
+          - { name: firma, label: "Unternehmen", widget: string, required: false, hint: "z. B. Webwing.agency. Leer lassen, wenn nicht gewünscht." }
+          - { name: inhaber, label: "Inhaber (voller Name)", widget: string }
+          - { name: strasse, label: "Straße und Hausnummer", widget: string }
+          - { name: plz_ort, label: "PLZ und Ort", widget: string }
+          - { name: land, label: "Land", widget: string, default: "Deutschland" }
+          - { name: email, label: "E-Mail", widget: string }
+          - { name: telefon, label: "Telefon", widget: string, required: false }
+          - { name: ust_id, label: "USt-IdNr. (§ 27a UStG)", widget: string, required: false, hint: "Leer lassen, wenn keine vorhanden." }
