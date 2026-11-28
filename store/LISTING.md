@@ -62,7 +62,7 @@ https://github.com/paul-breitenfelder/dsgvo-chrome-extension
 |---|---|
 | Kleine Werbekachel (440×280, Pflicht) | `kachel-440x280.png` |
 | Screenshots (1280×800, in dieser Reihenfolge) | `1-praxis-foto.png`, `2-uebersicht.png`, `3-befunde.png`, `4-drittanbieter.png`, `5-datenschutz.png` |
-| Store-Symbol (128×128) | `../icons/icon128.png` |
+| Store-Symbol / Händlersymbol (128×128) | `haendlersymbol-128.png` |
 
 **Zusätzliche Felder**
 
