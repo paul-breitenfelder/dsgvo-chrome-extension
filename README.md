@@ -73,7 +73,15 @@ donate: {
 
 ## Für den Chrome Web Store
 
-Vor einer Veröffentlichung: Spenden-Link eintragen, Datenschutzerklärung für die Erweiterung bereitstellen (die Erweiterung verarbeitet lokal Cookies und Seitendaten) und Screenshots (1280×800) anfertigen.
+Paket bauen:
+
+```bash
+./scripts/package.sh
+```
+
+Das erzeugt `build/dsgvo-scanner-<version>.zip` mit genau den Dateien, die die Erweiterung zur Laufzeit braucht (`manifest.json` im ZIP-Stamm). Dieses ZIP im [Developer Dashboard](https://chrome.google.com/webstore/devconsole) hochladen. Für jedes Update vorher `version` in `manifest.json` erhöhen.
+
+Datenschutz-URL für den Store-Eintrag: https://dsgvo-scanner-erweiterung.vercel.app/datenschutz
 
 ## Website
 
