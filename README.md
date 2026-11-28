@@ -61,6 +61,7 @@ donate: {
 | `rules.js` | Signatur-Datenbank (Dienste, Consent-Tools, Cookies) – leicht erweiterbar |
 | `report.js` | Export als HTML-Bericht und Markdown-Text |
 | `config.js` | Spenden-Link und Einstellungen |
+| `website/` | Landingpage mit Impressum und Datenschutzerklärung (statisch, auf Vercel) |
 
 ## Grenzen
 
@@ -73,3 +74,28 @@ donate: {
 ## Für den Chrome Web Store
 
 Vor einer Veröffentlichung: Spenden-Link eintragen, Datenschutzerklärung für die Erweiterung bereitstellen (die Erweiterung verarbeitet lokal Cookies und Seitendaten) und Screenshots (1280×800) anfertigen.
+
+## Website
+
+Der Ordner `website/` enthält die Landingpage (https://dsgvo-scanner-erweiterung.vercel.app). Sie ist statisch: kein JavaScript, keine Cookies, kein Tracking.
+
+- `site/`: HTML und CSS
+- `vercel.json`: Build und Sicherheits-Header
+- `package.json`: lädt nur die Schrift Roboto, die beim Build nach `dist/fonts/` kopiert wird
+
+Lokal ansehen:
+
+```bash
+cd website
+npm install
+rm -rf dist && cp -r site dist && mkdir -p dist/fonts && cp node_modules/@fontsource-variable/roboto/files/roboto-latin-*wght-normal.woff2 dist/fonts/
+python3 -m http.server 8000 --directory dist
+```
+
+Wird das Vercel-Projekt mit diesem Repository verbunden, muss dort als Root Directory `website` eingetragen sein.
+
+## Lizenz
+
+GNU General Public License v3.0, siehe [LICENSE](LICENSE).
+
+Die mitgelieferten Schriften Roboto und Roboto Mono stehen unter der SIL Open Font License 1.1 (`fonts/`).

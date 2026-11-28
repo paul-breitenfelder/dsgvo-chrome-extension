@@ -1,0 +1,8 @@
+{
+  "name": "dsgvo-scanner-site",
+  "private": true,
+  "description": "Landingpage DSGVO-Scanner (statisch)",
+  "devDependencies": {
+    "@fontsource-variable/roboto": "5.3.0"
+  }
+}
