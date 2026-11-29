@@ -122,14 +122,16 @@ export async function scan(target) {
 // ------------------------------------------------------------ Handler
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  if (req.method !== 'POST') {
+  // Nur in Vorschau-Deployments: GET /api/scan?url=… zum schnellen Testen
+  const previewGet = req.method === 'GET' && process.env.VERCEL_ENV === 'preview' && req.query && req.query.url;
+  if (req.method !== 'POST' && !previewGet) {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Nur POST.' });
   }
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
   if (rateLimited(ip)) return res.status(429).json({ error: 'Zu viele Scans. Bitte versuche es in einer Stunde erneut.' });
 
-  let body = req.body;
+  let body = previewGet ? { url: req.query.url } : req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
   const target = normalizeUrl(body && body.url);
   if (!target) return res.status(400).json({ error: 'Bitte gib eine gültige Website-Adresse ein, z. B. deine-website.de.' });
