@@ -27,6 +27,7 @@ collections:
       - { name: datum, label: "Veröffentlicht", widget: datetime, time_format: false, format: "YYYY-MM-DD" }
       - { name: aktualisiert, label: "Aktualisiert", widget: datetime, time_format: false, format: "YYYY-MM-DD", required: false }
       - { name: dienste, label: "Dienst-IDs aus rules.js", widget: list, required: false, hint: "z. B. googlefonts. Verknüpft den Artikel mit passenden Befunden im Scanner." }
+      - { name: bild, label: "Vorschaubild", widget: image, required: false, hint: "Querformat 16:9, erscheint auf den Blog-Karten." }
       - { name: kurz, label: "Kurz gesagt", widget: text }
       - name: faq
         label: FAQ
@@ -70,6 +71,8 @@ collections:
         format: json
         fields:
           - { name: store_url, label: "Link zum Chrome Web Store", widget: string, hint: "Gilt für alle Buttons „Chrome-Erweiterung holen“ und die Bewertungsbitte. Nach der Freischaltung durch die Store-Seite ersetzen (…/detail/…)." }
+          - { name: firefox_url, label: "Link zu Firefox Add-ons", widget: string, required: false, hint: "Leer lassen, solange es keine Firefox-Version gibt." }
+          - { name: edge_url, label: "Link zu Edge Add-ons", widget: string, required: false, hint: "Leer lassen, solange es keine Edge-Version gibt." }
           - { name: plausible_domain, label: "Plausible-Domain", widget: string, required: false, hint: "Leer lassen schaltet die Reichweitenmessung ab." }
           - { name: github_url, label: "GitHub-Repository", widget: string }
           - { name: webwing_url, label: "Webwing-Link", widget: string }

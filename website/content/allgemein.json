@@ -4,5 +4,7 @@
   "github_url": "https://github.com/paul-breitenfelder/dsgvo-chrome-extension",
   "webwing_url": "https://webwing.agency",
   "plausible_domain": "dsgvo-scanner.online",
-  "portrait": ""
+  "portrait": "",
+  "firefox_url": "",
+  "edge_url": ""
 }

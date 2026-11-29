@@ -21,7 +21,7 @@
     "seo_description": "Comprueba gratis si tu web cumple el RGPD: rastreadores, cookies, Google Fonts, banners de cookies y textos legales en menos de 30 segundos. Sin registro.",
     "eyebrow": "Comprobación online gratuita",
     "title": "¿Tu web cumple el RGPD?",
-    "lead": "Rastreadores, cookies, Google Fonts, banners de cookies y textos legales. Comprobados en menos de 30 segundos.",
+    "lead": "Comprueba en menos de 30 segundos si tu web cumple el RGPD. Rastreadores, cookies, Google Fonts, banners de cookies y textos legales: todo. Para cada problema, la base legal y una propuesta de solución.",
     "field_label": "Dirección de la web",
     "button": "Comprobar",
     "note": "Gratis. Sin registro. Evaluación automatizada, no es asesoramiento jurídico.",
@@ -48,7 +48,7 @@
       }
     ],
     "ext_eyebrow": "Extensión de Chrome",
-    "ext_title": "Comprueba cada página, directamente en el navegador.",
+    "ext_title": "Comprueba cualquier web. Directamente en tu navegador.",
     "ext_text": "Simula una primera visita, comprueba subpáginas y zonas con acceso, exporta un informe HTML. Todo se ejecuta en local.",
     "ext_img_alt": "Portátil con el DSGVO-Scanner abierto en la web de un artesano",
     "blog_title": "Del blog",

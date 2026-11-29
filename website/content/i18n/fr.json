@@ -21,7 +21,7 @@
     "seo_description": "Vérifiez gratuitement la conformité RGPD de votre site : traceurs, cookies, Google Fonts, bannières de cookies et mentions obligatoires en moins de 30 secondes. Sans inscription.",
     "eyebrow": "Vérification en ligne gratuite",
     "title": "Votre site est-il conforme au RGPD ?",
-    "lead": "Traceurs, cookies, Google Fonts, bannières de cookies et mentions obligatoires. Vérifiés en moins de 30 secondes.",
+    "lead": "Vérifiez la conformité RGPD de votre site en moins de 30 secondes. Traceurs, cookies, Google Fonts, bannières de cookies et mentions obligatoires – tout y passe. Pour chaque problème, la base juridique et une solution proposée.",
     "field_label": "Adresse du site",
     "button": "Vérifier",
     "note": "Gratuit. Sans inscription. Évaluation automatisée, pas un conseil juridique.",
@@ -48,7 +48,7 @@
       }
     ],
     "ext_eyebrow": "Extension Chrome",
-    "ext_title": "Vérifiez chaque page, directement dans le navigateur.",
+    "ext_title": "Vérifiez n’importe quel site. Directement dans votre navigateur.",
     "ext_text": "Simuler une première visite, vérifier les sous-pages et les espaces connectés, exporter un rapport HTML. Tout se fait localement.",
     "ext_img_alt": "Ordinateur portable affichant le DSGVO-Scanner sur le site d’un artisan",
     "blog_title": "Sur le blog",

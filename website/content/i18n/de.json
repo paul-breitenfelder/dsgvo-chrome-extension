@@ -21,7 +21,7 @@
     "seo_description": "Prüfe deine Website kostenlos auf DSGVO-Konformität: Tracker, Cookies, Google Fonts, Cookie-Banner und Pflichtangaben in unter 30 Sekunden. Ohne Anmeldung.",
     "eyebrow": "Kostenloser Online-Check",
     "title": "Ist deine Website DSGVO-konform?",
-    "lead": "Tracker, Cookies, Google Fonts, Cookie-Banner und Pflichtangaben. Geprüft in unter 30 Sekunden.",
+    "lead": "Prüfe die DSGVO-Konformität deiner Website in unter 30 Sekunden. Tracker, Cookies, Google Fonts, Cookie-Banner und Pflichtangaben – you name it. Erhalte zu jedem Problem die Rechtsgrundlage sowie einen Lösungsvorschlag.",
     "field_label": "Website-Adresse",
     "button": "Jetzt prüfen",
     "note": "Kostenlos. Ohne Anmeldung. Automatisierte Einschätzung, keine Rechtsberatung.",
@@ -48,7 +48,7 @@
       }
     ],
     "ext_eyebrow": "Chrome-Erweiterung",
-    "ext_title": "Jede Seite prüfen, direkt im Browser.",
+    "ext_title": "Jede Website prüfen. Direkt in deinem Browser.",
     "ext_text": "Erstbesuch simulieren, Unterseiten und Logins prüfen, HTML-Bericht exportieren. Die Prüfung läuft komplett lokal.",
     "ext_img_alt": "Laptop mit geöffnetem DSGVO-Scanner auf einer Handwerker-Website",
     "blog_title": "Aus dem Blog",

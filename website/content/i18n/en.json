@@ -21,7 +21,7 @@
     "seo_description": "Check your website for GDPR compliance for free: trackers, cookies, Google Fonts, cookie banners and legal pages in under 30 seconds. No sign-up.",
     "eyebrow": "Free online check",
     "title": "Is your website GDPR compliant?",
-    "lead": "Trackers, cookies, Google Fonts, cookie banners and legal pages. Checked in under 30 seconds.",
+    "lead": "Check your website’s GDPR compliance in under 30 seconds. Trackers, cookies, Google Fonts, cookie banners and legal pages – you name it. Get the legal basis and a suggested fix for every issue.",
     "field_label": "Website address",
     "button": "Check now",
     "note": "Free. No sign-up. Automated assessment, not legal advice.",
@@ -48,7 +48,7 @@
       }
     ],
     "ext_eyebrow": "Chrome extension",
-    "ext_title": "Check every page, right in your browser.",
+    "ext_title": "Check any website. Right in your browser.",
     "ext_text": "Simulate a first visit, check subpages and logged-in areas, export an HTML report. Everything runs locally.",
     "ext_img_alt": "Laptop showing the GDPR Scanner on a craftsman’s website",
     "blog_title": "From the blog",

@@ -146,7 +146,7 @@ const scanForm = (t, cls = '') => `<form class="scanform ${cls}" action="${page.
           <button class="btn btn-lg" type="submit">${ICON.search}<span>${esc(t.home.button)}</span></button>
         </form>`;
 
-const card = (p, t) => `<a class="postcard" href="${postUrl(p)}" hreflang="${p.lang}">
+const card = (p, t) => `<a class="postcard" href="${postUrl(p)}" hreflang="${p.lang}">${p.bild ? `<img src="${esc(p.bild)}" alt="" width="640" height="360" loading="lazy" decoding="async">` : ''}
           <span class="kat">${esc(p.kategorie)}</span>
           <span class="pt">${esc(p.titel)}</span>
           <span class="pd">${esc(p.beschreibung)}</span>
