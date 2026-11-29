@@ -4,6 +4,7 @@ beschreibung: Viele Websites laden Bibliotheken und Icon-Schriften von fremden S
 kategorie: Schriftarten
 datum: 2026-11-19
 dienste: [fontawesome, jsdelivr, cdnjs, unpkg, bootstrapcdn, jquerycdn, gajax, adobefonts]
+bild_suche: server network cables
 kurz: Wer jQuery, Bootstrap oder Font Awesome von einem CDN lädt, überträgt die IP-Adresse jedes Besuchers an den CDN-Betreiber. Lade die Dateien von deinem eigenen Server, dann ist das Problem gelöst.
 faq:
   - frage: Ist ein CDN nicht technisch notwendig?

@@ -4,6 +4,7 @@ beschreibung: Wann Google Analytics 4 erlaubt ist, warum es nie vor der Einwilli
 kategorie: Analyse
 datum: 2026-11-28
 dienste: [ga]
+bild_suche: analytics dashboard laptop
 kurz: Google Analytics 4 setzt Cookies und überträgt Nutzungsdaten an Google. Das Tool darf erst laden, wenn Besucher aktiv eingewilligt haben. Wer ohne Banner auskommen will, wechselt auf eine cookielose Alternative.
 faq:
   - frage: Anonymisiert GA4 die IP-Adresse nicht automatisch?

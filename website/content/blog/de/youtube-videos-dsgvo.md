@@ -4,6 +4,7 @@ beschreibung: Zwei-Klick-Lösung, youtube-nocookie.com und Selbsthosten. Was dav
 kategorie: Einbettungen
 datum: 2026-11-27
 dienste: [youtube]
+bild_suche: video camera filming
 kurz: Ein eingebettetes YouTube-Video lädt schon beim Seitenaufruf Daten von Google. Der „erweiterte Datenschutzmodus“ reicht allein nicht. Zeige zuerst ein Vorschaubild und lade das Video erst nach einem Klick.
 faq:
   - frage: Reicht youtube-nocookie.com?

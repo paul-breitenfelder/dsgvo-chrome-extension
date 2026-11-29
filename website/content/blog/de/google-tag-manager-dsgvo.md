@@ -4,6 +4,7 @@ beschreibung: Der Tag Manager setzt selbst keine Cookies, lädt aber von Google-
 kategorie: Analyse
 datum: 2026-11-23
 dienste: [gtm]
+bild_suche: code on screen
 kurz: Der Google Tag Manager lädt von Google-Servern und überträgt dabei die IP-Adresse. Viele Datenschützer halten ihn deshalb für einwilligungspflichtig. Lade ihn erst nach Zustimmung oder ersetze ihn.
 faq:
   - frage: Der Tag Manager setzt doch keine Cookies?

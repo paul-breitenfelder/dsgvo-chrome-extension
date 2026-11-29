@@ -4,6 +4,7 @@ beschreibung: Cookielose Webanalyse misst Besucherzahlen ohne Einwilligung. Welc
 kategorie: Analyse
 datum: 2026-11-20
 dienste: [plausible, matomo, matomocloud, umami, pirsch, simpleanalytics, fathom]
+bild_suche: charts minimal desk
 kurz: Cookielose Tools wie Plausible, Pirsch oder Matomo ohne Cookies messen Besuche, ohne etwas auf dem Gerät zu speichern. Eine Einwilligung ist dann in der Regel nicht nötig. Die Datenschutzerklärung musst du trotzdem ergänzen.
 faq:
   - frage: Warum ist für cookielose Analyse keine Einwilligung nötig?

@@ -27,7 +27,11 @@ collections:
       - { name: datum, label: "Veröffentlicht", widget: datetime, time_format: false, format: "YYYY-MM-DD" }
       - { name: aktualisiert, label: "Aktualisiert", widget: datetime, time_format: false, format: "YYYY-MM-DD", required: false }
       - { name: dienste, label: "Dienst-IDs aus rules.js", widget: list, required: false, hint: "z. B. googlefonts. Verknüpft den Artikel mit passenden Befunden im Scanner." }
-      - { name: bild, label: "Vorschaubild", widget: image, required: false, hint: "Querformat 16:9, erscheint auf den Blog-Karten." }
+      - { name: bild, label: "Titelbild (Unsplash)", widget: image, required: false, media_folder: /website/site/img/blog, public_folder: /img/blog, hint: "Immer ein Unsplash-Foto, Querformat 16:9, mind. 1600 px breit. Über „Stock-Fotos“ im Bildauswahl-Dialog suchen; das Bild wird ins Repository geladen und selbst gehostet." }
+      - { name: bild_alt, label: "Bildbeschreibung (Alt-Text)", widget: string, required: false }
+      - { name: bild_credit, label: "Bildnachweis", widget: string, required: false, hint: "z. B. Foto: Vorname Nachname auf Unsplash" }
+      - { name: bild_quelle, label: "Link zum Foto auf Unsplash", widget: string, required: false }
+      - { name: bild_suche, label: "Suchbegriff für das Foto", widget: string, required: false, hint: "Vorschlag für die Unsplash-Suche, wird nicht angezeigt." }
       - { name: kurz, label: "Kurz gesagt", widget: text }
       - name: faq
         label: FAQ

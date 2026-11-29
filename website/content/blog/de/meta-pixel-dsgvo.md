@@ -4,6 +4,7 @@ beschreibung: Der Meta Pixel misst Werbeerfolg und baut Zielgruppen auf. Warum e
 kategorie: Marketing
 datum: 2026-11-24
 dienste: [metapixel, fbplugin]
+bild_suche: social media marketing phone
 kurz: Der Meta Pixel überträgt Besuchsdaten an Meta und setzt Cookies. Er darf nur nach ausdrücklicher Einwilligung laden. Als Websitebetreiber bist du dabei mitverantwortlich.
 faq:
   - frage: Bin ich für die Daten verantwortlich, die Meta sammelt?

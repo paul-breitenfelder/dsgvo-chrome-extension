@@ -4,6 +4,7 @@ beschreibung: Warum das Laden von Google Fonts über Googles Server abgemahnt wi
 kategorie: Schriftarten
 datum: 2026-11-29
 dienste: [googlefonts]
+bild_suche: typography letters
 kurz: Werden Google Fonts von Googles Servern geladen, erhält Google die IP-Adresse jedes Besuchers. Ohne Einwilligung ist das unzulässig. Hoste die Schriften auf deinem eigenen Server, dann entfällt das Problem vollständig.
 faq:
   - frage: Reicht ein Hinweis in der Datenschutzerklärung?

@@ -4,6 +4,7 @@ beschreibung: Online-Terminbuchung mit Calendly spart Zeit. So bindest du den US
 kategorie: Einbettungen
 datum: 2026-11-21
 dienste: [calendly, typeform]
+bild_suche: calendar planning desk
 kurz: Das eingebettete Calendly-Widget lädt schon beim Seitenaufruf Daten vom US-Anbieter. Verlinke stattdessen auf deine Buchungsseite oder lade das Widget erst nach einem Klick.
 faq:
   - frage: Ist Calendly unter dem Data Privacy Framework zertifiziert?

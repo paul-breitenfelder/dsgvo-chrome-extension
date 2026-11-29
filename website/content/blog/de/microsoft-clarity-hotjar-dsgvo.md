@@ -4,6 +4,7 @@ beschreibung: Session Recordings und Heatmaps zeigen, wie Besucher deine Seite n
 kategorie: Analyse
 datum: 2026-11-22
 dienste: [clarity, hotjar]
+bild_suche: mouse cursor screen
 kurz: Clarity und Hotjar zeichnen Mausbewegungen, Klicks und Scrollen auf. Das ist umfassendes Tracking und braucht immer eine Einwilligung. Masking für Formulare und sensible Inhalte ist Pflicht.
 faq:
   - frage: Braucht Microsoft Clarity eine Einwilligung?

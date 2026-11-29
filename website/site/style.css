@@ -197,6 +197,10 @@ h2 { font-size: 32px; font-weight: 650; }
 .crumbs a { text-decoration: none; }
 .article h1 { font-size: 44px; line-height: 1.12; font-weight: 700; letter-spacing: -0.025em; }
 .meta { margin: 16px 0 32px; font-size: 14px; color: var(--muted); }
+.hero-img { margin: 0 0 32px; }
+.hero-img img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; background: var(--surface-subtle); }
+.hero-img figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.hero-img figcaption a { color: inherit; }
 .tldr { background: var(--accent-subtle); border: 1px solid var(--accent-border); border-radius: 10px; padding: 20px 22px; margin-bottom: 36px; color: var(--heading); }
 .tldr-label { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-bottom: 6px; }
 .prose { font-size: 17px; line-height: 1.7; }

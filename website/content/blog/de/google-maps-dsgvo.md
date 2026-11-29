@@ -4,6 +4,7 @@ beschreibung: Eine eingebettete Google-Maps-Karte überträgt Daten an Google, b
 kategorie: Einbettungen
 datum: 2026-11-26
 dienste: [gmaps, osm]
+bild_suche: city map navigation
 kurz: Eine eingebettete Google-Maps-Karte lädt beim Seitenaufruf Daten von Google. Zeige stattdessen ein statisches Kartenbild mit Link oder lade die Karte erst nach einem Klick.
 faq:
   - frage: Ist die Anfahrtskarte nicht ein berechtigtes Interesse?

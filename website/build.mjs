@@ -81,7 +81,7 @@ function plausible() {
 }
 
 // alternates: { de: '/de/…', en: '/en/…' } für hreflang
-function layout({ l, title, description, path, active, body, alternates = null, noindex = false, jsonld = [], scripts = '' }) {
+function layout({ l, title, description, path, active, body, alternates = null, noindex = false, jsonld = [], scripts = '', image = '/img/laptop-mockup.jpg' }) {
   const t = T[l];
   const alt = alternates || Object.fromEntries(LANGS.map((x) => [x, path.replace(`/${l}`, `/${x}`)]));
   const hreflang = Object.entries(alt).map(([x, p]) => `  <link rel="alternate" hreflang="${x}" href="${SITE}${p}">`).join('\n')
@@ -101,7 +101,7 @@ ${noindex ? '' : hreflang}
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${SITE}${path}">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="${SITE}/img/laptop-mockup.jpg">
+  <meta property="og:image" content="${SITE}${image}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/roboto-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">${plausible()}${scripts}
@@ -147,7 +147,7 @@ const scanForm = (t, cls = '') => `<form class="scanform ${cls}" action="${page.
           <button class="btn btn-lg" type="submit">${ICON.search}<span>${esc(t.home.button)}</span></button>
         </form>`;
 
-const card = (p, t) => `<a class="postcard" href="${postUrl(p)}" hreflang="${p.lang}">${p.bild ? `<img src="${esc(p.bild)}" alt="" width="640" height="360" loading="lazy" decoding="async">` : ''}
+const card = (p, t) => `<a class="postcard" href="${postUrl(p)}" hreflang="${p.lang}">${p.bild ? `<img src="${esc(p.bild)}" alt="${esc(p.bild_alt || '')}" width="640" height="360" loading="lazy" decoding="async">` : ''}
           <span class="kat">${esc(p.kategorie)}</span>
           <span class="pt">${esc(p.titel)}</span>
           <span class="pd">${esc(p.beschreibung)}</span>
@@ -409,12 +409,13 @@ ${ctaPanel(t)}`,
     ];
     if (p.faq.length) jsonld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map((q) => ({ '@type': 'Question', name: q.frage, acceptedAnswer: { '@type': 'Answer', text: String(q.antwort) } })) });
     write(`dist${postUrl(p)}.html`, layout({
-      l, title: `${p.titel} · DSGVO-Scanner`, description: p.beschreibung, path: postUrl(p), active: 'blog', alternates: alts, jsonld,
+      l, title: `${p.titel} · DSGVO-Scanner`, description: p.beschreibung, path: postUrl(p), active: 'blog', alternates: alts, jsonld, image: p.bild || undefined,
       body: `  <article class="article">
     <div class="wrap narrow">
       <nav class="crumbs" aria-label="${esc(b.breadcrumb)}"><a href="${page.blog(l)}">Blog</a> / ${esc(p.kategorie)}</nav>
       <h1>${esc(p.titel)}</h1>
       <p class="meta">Paul Breitenfelder · <time datetime="${p.datum}">${esc(date)}</time> · ${fmt(b.min, { n: p.min })}</p>
+      ${p.bild ? `<figure class="hero-img"><img src="${esc(p.bild)}" alt="${esc(p.bild_alt || '')}" width="1600" height="900" fetchpriority="high" decoding="async">${p.bild_credit ? `<figcaption>${p.bild_quelle ? `<a href="${esc(p.bild_quelle)}" rel="noopener">${esc(p.bild_credit)}</a>` : esc(p.bild_credit)}</figcaption>` : ''}</figure>` : ''}
       ${p.kurz ? `<div class="tldr"><p class="tldr-label">${esc(b.tldr)}</p><p>${esc(p.kurz)}</p></div>` : ''}
       <div class="prose">
 ${marked.parse(p.body, { gfm: true })}
@@ -461,4 +462,6 @@ ${sitemap.map(urlXml).join('\n')}
 `);
 write('dist/robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
+const ohneBild = LANGS.flatMap((l) => posts[l].filter((p) => !p.bild).map((p) => `${l}/${p.slug}`));
+if (ohneBild.length) console.warn(`Hinweis: ${ohneBild.length} Artikel ohne Unsplash-Bild (Feld bild): ${ohneBild.join(', ')}`);
 console.log(`dist/ gebaut: ${LANGS.length} Sprachen, ${LANGS.map((l) => `${l}: ${posts[l].length} Artikel`).join(', ')}, ${sitemap.reduce((n, s) => n + Object.keys(s.alternates).length, 0)} URLs in der Sitemap`);

@@ -4,6 +4,7 @@ beschreibung: reCAPTCHA wertet das Verhalten von Besuchern aus und schickt die D
 kategorie: Formulare
 datum: 2026-11-25
 dienste: [recaptcha]
+bild_suche: contact form laptop
 kurz: reCAPTCHA sammelt Geräte- und Verhaltensdaten und sendet sie an Google. Das braucht eine Einwilligung. Datenschutzfreundliche Alternativen wie Friendly Captcha oder ein Honeypot-Feld schützen Formulare ohne diese Hürde.
 faq:
   - frage: Ist Spamschutz kein berechtigtes Interesse?
