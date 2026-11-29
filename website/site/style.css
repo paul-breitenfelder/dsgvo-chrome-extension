@@ -191,7 +191,8 @@ h2 { font-size: 32px; font-weight: 650; }
 
 /* Artikel */
 .article { padding: 56px 0 32px; }
-.article .wrap { max-width: 808px; }
+.article .wrap { max-width: 968px; }
+.ctapanel-narrow .wrap { max-width: 968px; }
 .crumbs { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
 .crumbs a { text-decoration: none; }
 .article h1 { font-size: 44px; line-height: 1.12; font-weight: 700; letter-spacing: -0.025em; }

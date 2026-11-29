@@ -168,7 +168,7 @@ const exampleWidget = (t) => `<div class="example" aria-hidden="true">
           <ul class="ex-list">${t.blog.example_items.map((x, i) => `<li><span class="dot ${i === 2 ? 'warning' : 'ok'}"></span>${esc(x)}</li>`).join('')}</ul>
         </div>`;
 
-const ctaPanel = (t) => `<section class="ctapanel-wrap">
+const ctaPanel = (t, narrow = false) => `<section class="ctapanel-wrap${narrow ? ' ctapanel-narrow' : ''}">
     <div class="wrap">
       <div class="ctapanel mesh">
         <div class="cp-text">
@@ -380,7 +380,7 @@ ${marked.parse(p.body, { gfm: true })}
       <p class="disclaimer">${esc(b.disclaimer)}</p>
     </div>
   </article>
-${ctaPanel(t)}`,
+${ctaPanel(t, true)}`,
     }));
     addMap(alts, p.aktualisiert || p.datum);
   }
