@@ -343,12 +343,19 @@ details[open] > summary svg { transform: rotate(180deg); }
 .v-host { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .v-grade { font-size: 19px; font-weight: 700; color: var(--warning); }
 .v-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: var(--surface-subtle); font-size: 14px; color: var(--heading); }
-.v-send { position: absolute; left: 40px; top: 226px; gap: 8px; height: 48px; border-radius: 10px; }
-.v-plane { position: absolute; left: 0; top: 0; width: 30px; height: 30px; color: var(--accent); offset-path: path("M 150 250 C 230 120, 280 330, 360 190 S 440 100, 440 110"); offset-rotate: auto; offset-distance: 100%; opacity: 0; }
-.v-team { position: absolute; right: 36px; top: 58px; display: grid; grid-template-columns: repeat(2, 56px); gap: 10px; }
-.v-team span { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: hsl(0 0% 95%); border: 3px solid var(--surface); }
-.v-team span:nth-child(1) { background: hsl(246 50% 52%); } .v-team span:nth-child(2) { background: hsl(200 55% 38%); } .v-team span:nth-child(3) { background: hsl(330 45% 46%); } .v-team span:nth-child(4) { background: hsl(160 40% 32%); }
-.v-teamlabel { position: absolute; right: 36px; top: 196px; width: 122px; text-align: center; font-size: 13px; font-weight: 600; color: var(--heading); }
+.scene-3 .v-send { position: absolute; left: 50%; top: 50%; translate: -50% -50%; gap: 10px; height: 52px; padding: 0 22px; border-radius: 12px; box-shadow: 0 12px 30px hsl(242 50% 30% / 0.32); white-space: nowrap; }
+.v-send svg { width: 18px; height: 18px; }
+.v-cursor { position: absolute; left: 300px; top: 228px; width: 26px; height: 26px; opacity: 0; filter: drop-shadow(0 2px 3px hsl(216 30% 10% / .3)); }
+.v-plane { position: absolute; left: 0; top: 0; width: 44px; height: 44px; offset-path: path("M 330 196 C 410 170, 392 118, 300 116 C 196 114, 112 150, 120 214 C 128 280, 246 304, 336 282 C 404 266, 436 214, 470 150 C 492 106, 512 76, 560 36"); offset-rotate: auto; offset-distance: 0%; opacity: 0; filter: drop-shadow(0 6px 10px hsl(242 50% 20% / .35)); }
+.v-teamart { position: absolute; left: 100px; top: 96px; width: 320px; height: 210px; overflow: visible; }
+.t-ground { fill: var(--accent); opacity: .14; }
+.t-p, .t-wave, .t-head1, .t-spark > * { transform-box: fill-box; }
+.t-p { transform-origin: 50% 100%; }
+.t-wave { transform-origin: 0% 100%; }
+.t-head1 { transform-origin: 50% 100%; }
+.t-check { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.v-teamlabel { position: absolute; left: 0; right: 0; top: 318px; text-align: center; font-size: 13px; font-weight: 600; color: var(--heading); }
+.scene-3 .v-teamart, .scene-3 .v-teamlabel { opacity: 0; }
 .how-dots { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; gap: 8px; }
 .how-dots span { width: 8px; height: 8px; border-radius: 4px; background: var(--accent-border); transition: width .3s, background-color .3s; }
 .how-dots span.is-active { width: 22px; background: var(--accent); }
@@ -358,19 +365,33 @@ details[open] > summary svg { transform: rotate(180deg); }
   @keyframes bar { 0%, 40% { width: 0; } 90%, 100% { width: 100%; } }
   @keyframes v-rise { from { opacity: 0; transform: translateY(10px); } }
   @keyframes v-ring { from { stroke-dasharray: 0 169.6; } }
-  @keyframes fly { 0%, 15% { offset-distance: 0%; opacity: 0; } 22% { opacity: 1; } 85% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
-  @keyframes pop { 0%, 70% { transform: scale(.6); opacity: .35; } 85% { transform: scale(1.12); opacity: 1; } }
-  @keyframes press { 0%, 15% { transform: none; } 20% { transform: scale(.94); } 26% { transform: none; } }
+  @keyframes t-cursor { 0% { opacity: 0; transform: translate(60px, 50px); } 15% { opacity: 1; transform: none; } 20% { transform: scale(.85); } 25% { transform: none; opacity: 1; } 38%, 100% { opacity: 0; } }
+  @keyframes t-press { 0%, 18% { scale: 1; } 22% { scale: .93; } 28% { scale: 1; } }
+  @keyframes t-hide { to { scale: .5; opacity: 0; } }
+  @keyframes t-fly { 0% { offset-distance: 0%; opacity: 0; } 6% { opacity: 1; } 88% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+  @keyframes t-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes t-pop { 0% { transform: translateY(24px) scale(.7); opacity: 0; } 70% { transform: translateY(-4px) scale(1.04); opacity: 1; } 100% { transform: none; opacity: 1; } }
+  @keyframes t-wave { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(10deg); } }
+  @keyframes t-bob { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-5deg); } }
+  @keyframes t-draw { from { stroke-dashoffset: 1; } }
+  @keyframes t-spark { 0%, 100% { transform: scale(.6); opacity: .3; } 50% { transform: scale(1.15); opacity: 1; } }
+  .scene-3.is-active .v-cursor { animation: t-cursor 2.4s ease both; }
+  .scene-3.is-active .v-send { animation: t-press 2.4s ease both, t-hide .4s cubic-bezier(.5, 0, .7, .4) 2s both; }
+  .scene-3.is-active .v-plane { animation: t-fly 2.1s cubic-bezier(.45, .05, .35, 1) .7s both; }
+  .scene-3.is-active .v-teamart, .scene-3.is-active .v-teamlabel { animation: t-in .3s ease 2.3s both; }
+  .scene-3.is-active .t-p { animation: t-pop .7s cubic-bezier(.2, .8, .2, 1) both; }
+  .scene-3.is-active .t-p1 { animation-delay: 2.35s; } .scene-3.is-active .t-p2 { animation-delay: 2.5s; } .scene-3.is-active .t-p3 { animation-delay: 2.65s; }
+  .scene-3.is-active .t-wave { animation: t-wave 1.1s ease-in-out 3.3s infinite; }
+  .scene-3.is-active .t-head1 { animation: t-bob 2.6s ease-in-out 3.2s infinite; }
+  .scene-3.is-active .t-check { animation: t-draw .6s ease 3.1s both; }
+  .scene-3.is-active .t-spark > * { animation: t-spark 1.8s ease-in-out 3.2s infinite both; }
+  .scene-3.is-active .t-spark > :nth-child(2) { animation-delay: 3.6s; } .scene-3.is-active .t-spark > :nth-child(3) { animation-delay: 4s; }
   .scene-1.is-active .typing { animation: type 1.6s steps(16) .3s both; }
   .scene-1.is-active .caret { animation: blink 1s step-end infinite; }
   .scene-1.is-active .v-bar span { animation: bar 3.2s ease-in-out both; }
   .scene-2.is-active .v-ring { animation: v-ring 1.2s cubic-bezier(.3, .7, .2, 1) .2s both; }
   .scene-2.is-active .v-row { animation: v-rise .5s cubic-bezier(.2, .7, .2, 1) both; }
   .scene-2.is-active .v-row:nth-of-type(2) { animation-delay: .5s; } .scene-2.is-active .v-row:nth-of-type(3) { animation-delay: .75s; } .scene-2.is-active .v-row:nth-of-type(4) { animation-delay: 1s; } .scene-2.is-active .v-row:nth-of-type(5) { animation-delay: 1.25s; }
-  .scene-3.is-active .v-send { animation: press 3.2s ease both; }
-  .scene-3.is-active .v-plane { animation: fly 2.6s cubic-bezier(.45, 0, .3, 1) .4s both; }
-  .scene-3.is-active .v-team span { animation: pop 3.2s cubic-bezier(.2, .7, .2, 1) both; }
-  .scene-3.is-active .v-team span:nth-child(2) { animation-delay: .08s; } .scene-3.is-active .v-team span:nth-child(3) { animation-delay: .16s; } .scene-3.is-active .v-team span:nth-child(4) { animation-delay: .24s; }
 }
 
 /* Footer */
@@ -444,5 +465,5 @@ details[open] > summary svg { transform: rotate(180deg); }
   .results .panel { animation: rise 400ms cubic-bezier(.2, .7, .2, 1) both; }
   .results .ring-fg { animation: ring-fill 900ms cubic-bezier(.3, .7, .2, 1) 200ms both; }
 }
-@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } .scene-3 .v-teamart, .scene-3 .v-teamlabel { opacity: 1; } .scene-3 .v-send, .v-plane, .v-cursor { display: none; } }
 .ring-88 { stroke-dasharray: 149.3 169.6; }

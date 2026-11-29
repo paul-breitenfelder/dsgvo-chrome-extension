@@ -68,6 +68,7 @@ const ICON = {
   chev: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   mail: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m2.5 4.5 5.5 4 5.5-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
   bug: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.8v3.6M8 10.8v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  send: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.8 7.6 14.2 2.3l-3.3 11.5-3.6-4-3.3 2.4.9-3.7Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
   chat: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5V4a1.5 1.5 0 0 1 1.5-1.5h8A1.5 1.5 0 0 1 13.5 4v6A1.5 1.5 0 0 1 12 11.5H5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
   sun: '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
   moon: '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
@@ -248,9 +249,51 @@ for (const l of LANGS) {
               </div>
             </div>
             <div class="scene scene-3">
-              <span class="v-send">${esc(h.visual_share)}</span>
-              <svg class="v-plane" viewBox="0 0 24 24"><path d="M2.5 11.2 21 3.5l-4.6 17-5.2-6.1-4.9 3.6 1.1-5.5Z" fill="currentColor"/><path d="m11.2 14.4 9.8-10.9" stroke="var(--surface)" stroke-width="1.2"/></svg>
-              <div class="v-team">${['AK', 'MS', 'JL', 'TB'].map((n) => `<span>${n}</span>`).join('')}</div>
+              <span class="v-send">${ICON.send}${esc(h.visual_share)}</span>
+              <svg class="v-cursor" viewBox="0 0 24 24"><path d="M5 3 L19 13 L12.5 14 L16 21 L13 22.5 L9.5 15.5 L5 20 Z" fill="var(--heading)" stroke="var(--surface)" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              <svg class="v-plane" viewBox="0 0 40 40"><path d="M4 19 L35 6 L27 34 L18.5 24.5 L10.5 30 L12.5 21.5 Z" fill="var(--accent)" stroke="hsl(0 0% 95%)" stroke-width="2.5" stroke-linejoin="round"/><path d="M18.5 24.5 L35 6" stroke="hsl(0 0% 95%)" stroke-width="2" stroke-linecap="round"/></svg>
+              <svg class="v-teamart" viewBox="0 0 320 210" aria-hidden="true">
+                <ellipse class="t-ground" cx="160" cy="204" rx="150" ry="7"/>
+                <g transform="translate(6 48)"><g class="t-p t-p1">
+                  <path d="M8 158 C8 112 28 96 58 96 C88 96 108 112 108 158 Z" fill="hsl(222 72% 50%)"/>
+                  <circle cx="44" cy="124" r="4.5" fill="hsl(0 0% 95%)"/><circle cx="62" cy="124" r="4.5" fill="hsl(0 0% 95%)"/>
+                  <rect x="50" y="80" width="16" height="20" rx="6" fill="hsl(350 78% 80%)"/>
+                  <g class="t-head1"><circle cx="58" cy="62" r="25" fill="hsl(350 78% 80%)"/>
+                  <path d="M30 64 C26 42 40 30 58 30 C76 30 90 40 87 60 C82 50 72 46 58 46 C44 46 36 52 30 64 Z" fill="hsl(18 82% 55%)"/>
+                  <path d="M32 46 C38 30 76 26 86 44 L100 46 C102 50 98 52 92 52 L36 52 Z" fill="hsl(46 92% 58%)"/>
+                  <circle cx="49" cy="64" r="2.6" fill="hsl(220 25% 12%)"/><circle cx="67" cy="64" r="2.6" fill="hsl(220 25% 12%)"/>
+                  <path d="M51 73 Q58 79 65 73" fill="none" stroke="hsl(220 25% 12%)" stroke-width="2.6" stroke-linecap="round"/></g>
+                  <path d="M92 114 C108 106 114 92 112 80" fill="none" stroke="hsl(222 72% 50%)" stroke-width="16" stroke-linecap="round"/>
+                  <circle cx="112" cy="74" r="9" fill="hsl(350 78% 80%)"/>
+                  <rect x="102" y="48" width="20" height="24" rx="3" fill="hsl(18 82% 55%)"/><rect x="99" y="44" width="26" height="7" rx="3" fill="hsl(0 0% 95%)"/>
+                  <rect x="102" y="58" width="20" height="7" fill="hsl(220 25% 12%)"/>
+                </g></g>
+                <g transform="translate(98 14)"><g class="t-p t-p2">
+                  <path d="M6 192 C6 126 30 108 66 108 C102 108 126 126 126 192 Z" fill="hsl(46 92% 58%)"/>
+                  <path d="M40 150 L92 150 L98 192 L34 192 Z" fill="hsl(40 86% 50%)"/>
+                  <rect x="58" y="88" width="16" height="22" rx="6" fill="hsl(350 78% 80%)"/>
+                  <circle cx="66" cy="70" r="27" fill="hsl(350 78% 80%)"/>
+                  <circle cx="66" cy="30" r="12" fill="hsl(220 25% 14%)"/>
+                  <path d="M38 72 C36 46 50 38 66 38 C84 38 96 48 94 72 C88 60 78 55 66 55 C54 55 44 60 38 72 Z" fill="hsl(220 25% 14%)"/>
+                  <circle cx="57" cy="73" r="2.6" fill="hsl(220 25% 12%)"/><circle cx="75" cy="73" r="2.6" fill="hsl(220 25% 12%)"/>
+                  <path d="M58 83 Q66 90 74 83" fill="none" stroke="hsl(220 25% 12%)" stroke-width="2.6" stroke-linecap="round"/>
+                  <rect x="34" y="120" width="64" height="44" rx="7" fill="hsl(220 25% 14%)"/>
+                  <rect x="39" y="125" width="54" height="34" rx="4" fill="hsl(222 72% 50%)"/>
+                  <path class="t-check" d="M54 142 l8 8 l16 -17" fill="none" stroke="hsl(0 0% 95%)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+                  <circle cx="34" cy="146" r="8" fill="hsl(350 78% 80%)"/><circle cx="98" cy="146" r="8" fill="hsl(350 78% 80%)"/>
+                </g></g>
+                <g transform="translate(206 52)"><g class="t-p t-p3">
+                  <path d="M8 154 C8 110 26 94 54 94 C82 94 100 110 100 154 Z" fill="hsl(18 82% 55%)"/>
+                  <rect x="46" y="78" width="16" height="20" rx="6" fill="hsl(350 78% 80%)"/>
+                  <circle cx="54" cy="62" r="24" fill="hsl(350 78% 80%)"/>
+                  <path d="M30 60 C28 38 42 32 56 32 C72 32 82 40 79 58 L70 50 L56 54 L42 50 Z" fill="hsl(220 25% 14%)"/>
+                  <circle cx="46" cy="64" r="2.6" fill="hsl(220 25% 12%)"/><circle cx="62" cy="64" r="2.6" fill="hsl(220 25% 12%)"/>
+                  <path d="M47 73 Q54 80 61 73" fill="none" stroke="hsl(220 25% 12%)" stroke-width="2.6" stroke-linecap="round"/>
+                  <g class="t-wave"><path d="M86 108 C100 96 106 80 102 62" fill="none" stroke="hsl(18 82% 55%)" stroke-width="15" stroke-linecap="round"/>
+                  <circle cx="102" cy="55" r="9" fill="hsl(350 78% 80%)"/></g>
+                </g></g>
+                <g class="t-spark"><path d="M24 40 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 Z" fill="hsl(46 92% 58%)"/><path d="M292 28 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 Z" fill="hsl(222 72% 50%)"/><circle cx="22" cy="120" r="4" fill="hsl(350 78% 80%)"/></g>
+              </svg>
               <p class="v-teamlabel">${esc(h.visual_team)}</p>
             </div>
           </div>
