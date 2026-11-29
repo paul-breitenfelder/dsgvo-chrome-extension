@@ -27,6 +27,13 @@ collections:
               - { name: text, label: "Text", widget: text }
               - { name: button, label: "Button-Text", widget: string, hint: "Gilt auch für den Button im Header." }
               - { name: hinweis, label: "Hinweis unter dem Button", widget: string, required: false }
+          - name: video
+            label: Demo-Video
+            widget: object
+            hint: "Das Video selbst liegt unter website/site/video/ und wird dort ausgetauscht."
+            fields:
+              - { name: eyebrow, label: "Zeile über der Überschrift", widget: string }
+              - { name: titel, label: "Überschrift", widget: string }
           - name: nutzen
             label: Nutzen
             widget: object

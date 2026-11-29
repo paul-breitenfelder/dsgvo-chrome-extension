@@ -4,7 +4,7 @@ stand: November 2026
 
 ## 2. Kurzfassung
 
-Diese Website setzt keine Cookies. Es gibt kein Tracking und keine Analyse-Tools. Schriften und Bilder liegen auf dem eigenen Server.
+Diese Website setzt keine Cookies. Es gibt kein Tracking und keine Analyse-Tools. Schriften, Bilder und das Demo-Video liegen auf dem eigenen Server.
 
 Die Erweiterung prüft Websites lokal in Ihrem Browser. Die Prüfergebnisse gehen weder an mich noch an Analyse- oder Werbedienste. Ich habe keinen Zugriff darauf.
 

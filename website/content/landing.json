@@ -10,6 +10,10 @@
     "button": "Jetzt ausprobieren",
     "hinweis": "Kostenlos. Ohne Tracking."
   },
+  "video": {
+    "eyebrow": "Demo",
+    "titel": "In unter einer Minute erklärt."
+  },
   "nutzen": {
     "eyebrow": "Warum DSGVO-Scanner?",
     "titel": "Weniger Risiko. Mehr Klarheit.",

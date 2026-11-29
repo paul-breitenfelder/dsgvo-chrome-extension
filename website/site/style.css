@@ -140,6 +140,13 @@ h2 { font-size: 32px; font-weight: 650; }
 .card h3 { font-size: 17px; font-weight: 600; }
 .card p { margin-top: 8px; color: var(--muted); font-size: 15px; }
 
+/* Demo-Video, selbst gehostet */
+.video-frame {
+  margin-top: 40px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+  box-shadow: var(--shadow-lg); background: hsl(216 30% 10%);
+}
+.video-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+
 /* CTA */
 .cta { padding: 0 0 88px; background: var(--cta-bg); }
 .cta .box { text-align: center; padding: 64px 24px; }
@@ -322,7 +329,7 @@ h2 { font-size: 32px; font-weight: 650; }
   /* Beim Scrollen: nur wo der Browser scroll-gesteuerte Animationen kann, sonst sofort sichtbar */
   @supports (animation-timeline: view()) {
     @keyframes reveal { from { opacity: 0; transform: translateY(16px); } }
-    .grid .card, .cta-img {
+    .grid .card, .cta-img, .video-frame {
       animation: reveal linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 55%;
