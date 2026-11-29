@@ -1,35 +1,70 @@
-// Baut die statische Seite nach dist/: kopiert site/, Schriften und Sveltia CMS
-// und setzt die Anbieterdaten aus content/impressum.json in Impressum und Datenschutz ein.
+// Baut die statische Seite nach dist/. Inhalte kommen aus content/ und werden im CMS unter /admin gepflegt.
 import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import matter from 'gray-matter';
+import { marked } from 'marked';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const d = JSON.parse(readFileSync('content/impressum.json', 'utf8'));
-for (const k of ['inhaber', 'strasse', 'plz_ort', 'email']) if (!d[k]) throw new Error(`Impressum: Feld "${k}" fehlt`);
+const json = (f) => JSON.parse(readFileSync(f, 'utf8'));
+const need = (obj, keys, where) => { for (const k of keys) if (!String(k.split('.').reduce((o, p) => o?.[p], obj) ?? '').trim()) throw new Error(`${where}: Feld "${k}" fehlt`); };
+
+const anbieter = json('content/impressum.json');
+const allgemein = json('content/allgemein.json');
+const landing = json('content/landing.json');
+const ds = matter(readFileSync('content/datenschutz.md', 'utf8'));
+need(anbieter, ['inhaber', 'strasse', 'plz_ort', 'email'], 'Anbieter');
+need(allgemein, ['store_url', 'copyright'], 'Allgemein');
+need(landing, ['hero.titel', 'hero.button', 'nutzen.titel', 'funktionen.titel', 'cta.titel', 'cta.bild', 'cta.bild_alt'], 'Landingpage');
+if (!/^https:\/\//.test(allgemein.store_url)) throw new Error('Allgemein: Store-Link muss mit https:// beginnen');
 
 rmSync('dist', { recursive: true, force: true });
 cpSync('site', 'dist', { recursive: true });
 mkdirSync('dist/fonts', { recursive: true });
-const fs = 'node_modules/@fontsource-variable/roboto/files/';
-for (const f of ['roboto-latin-wght-normal.woff2', 'roboto-latin-ext-wght-normal.woff2']) cpSync(fs + f, 'dist/fonts/' + f);
+const fontDir = 'node_modules/@fontsource-variable/roboto/files/';
+for (const f of ['roboto-latin-wght-normal.woff2', 'roboto-latin-ext-wght-normal.woff2']) cpSync(fontDir + f, 'dist/fonts/' + f);
 const sv = 'node_modules/@sveltia/cms/dist/';
 cpSync(sv + 'sveltia-cms.js', 'dist/admin/sveltia-cms.js');
 cpSync(sv + 'chunks', 'dist/admin/chunks', { recursive: true, filter: (p) => !p.endsWith('.map') });
 
-const lines = [d.firma, d.firma ? `Inhaber: ${d.inhaber}` : d.inhaber, d.strasse, d.plz_ort, d.land].filter(Boolean).map(esc);
-const mail = `<a href="mailto:${esc(d.email)}">${esc(d.email)}</a>`;
-const anschrift = `<address>\n        ${lines.join('<br>\n        ')}\n      </address>`;
-const kontakt = [`<p>E-Mail: ${mail}</p>`, d.telefon && `<p>Telefon: ${esc(d.telefon)}</p>`].filter(Boolean).join('\n      ');
-const ust = d.ust_id ? `<h2>Umsatzsteuer-ID</h2>\n      <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: ${esc(d.ust_id)}</p>` : '';
-const verantwortlich = `<address>\n        ${[...lines, `E-Mail: ${mail}`].join('<br>\n        ')}\n      </address>`;
+// Symbole der Karten, in fester Reihenfolge
+const ICONS = {
+  nutzen: ["<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><circle cx=\"8\" cy=\"8\" r=\"2\" fill=\"currentColor\"/></svg>", "<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5 2.5 3.7v4c0 3.2 2.2 6 5.5 6.8 3.3-.8 5.5-3.6 5.5-6.8v-4L8 1.5Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg>", "<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"3\" y=\"7\" width=\"10\" height=\"7\" rx=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M5.5 7V5a2.5 2.5 0 0 1 5 0v2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg>"],
+  funktionen: ["<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"9\" width=\"13\" height=\"5\" rx=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M4 11.5h4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M1.5 4.5h13M1.5 2h9\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>", "<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2.5v7.5M5 7l3 3 3-3M3 12.5h10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"],
+};
+const karten = (key) => (landing[key].karten || []).map((k, i) => `          <div class="card">
+            <div class="icon">${ICONS[key][i % ICONS[key].length]}</div>
+            <h3>${esc(k.titel)}</h3>
+            <p>${esc(k.text)}</p>
+          </div>`).join('\n');
 
-const fill = (file, map) => {
+// Anbieterdaten
+const lines = [anbieter.firma, anbieter.firma ? `Inhaber: ${anbieter.inhaber}` : anbieter.inhaber, anbieter.strasse, anbieter.plz_ort, anbieter.land].filter(Boolean).map(esc);
+const mail = `<a href="mailto:${esc(anbieter.email)}">${esc(anbieter.email)}</a>`;
+
+const data = { ...allgemein, ...landing, stand: ds.data.stand ?? '' };
+const lookup = (path) => path.split('.').reduce((o, p) => o?.[p], data);
+
+const fill = (file, blocks = {}) => {
   let s = readFileSync(file, 'utf8');
-  for (const [k, v] of Object.entries(map)) {
+  for (const [k, v] of Object.entries(blocks)) {
     if (!s.includes(`<!--${k}-->`)) throw new Error(`${file}: Platzhalter ${k} fehlt`);
     s = s.replace(`<!--${k}-->`, v);
   }
+  s = s.replace(/\{\{([a-z_.]+)\}\}/g, (_, p) => {
+    const v = lookup(p);
+    if (v === undefined) throw new Error(`${file}: Wert für {{${p}}} fehlt`);
+    return esc(v);
+  });
   writeFileSync(file, s);
 };
-fill('dist/impressum.html', { ANSCHRIFT: anschrift, KONTAKT: kontakt, UST: ust });
-fill('dist/datenschutz.html', { VERANTWORTLICHER: verantwortlich });
+
+fill('dist/index.html', { NUTZEN_KARTEN: karten('nutzen'), FUNKTIONEN_KARTEN: karten('funktionen') });
+fill('dist/impressum.html', {
+  ANSCHRIFT: `<address>\n        ${lines.join('<br>\n        ')}\n      </address>`,
+  KONTAKT: [`<p>E-Mail: ${mail}</p>`, anbieter.telefon && `<p>Telefon: ${esc(anbieter.telefon)}</p>`].filter(Boolean).join('\n      '),
+  UST: anbieter.ust_id ? `<h2>Umsatzsteuer-ID</h2>\n      <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: ${esc(anbieter.ust_id)}</p>` : '',
+});
+fill('dist/datenschutz.html', {
+  VERANTWORTLICHER: `<address>\n        ${[...lines, `E-Mail: ${mail}`].join('<br>\n        ')}\n      </address>`,
+  INHALT: marked.parse(ds.content, { gfm: true }),
+});
 console.log('dist/ gebaut:', readdirSync('dist').join(', '));

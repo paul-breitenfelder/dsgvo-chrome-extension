@@ -1,19 +1,91 @@
-# Sveltia CMS: Anmeldung mit GitHub-Token („Sign In with Token“)
+# Sveltia CMS: Anmeldung mit GitHub-Token („Mit Zugriffstoken anmelden“)
 backend:
   name: github
   repo: paul-breitenfelder/dsgvo-chrome-extension
   branch: main
   commit_messages:
-    update: "Website: {{collection}} „{{slug}}“ aktualisiert"
+    update: "Website: „{{slug}}“ im CMS aktualisiert"
 
 media_folder: website/site/img
 public_folder: /img
 
 collections:
-  - name: rechtliches
-    label: Rechtliches
+  - name: seiten
+    label: Seiten
     files:
-      - name: impressum
+      - name: landingpage
+        label: Landingpage
+        file: website/content/landing.json
+        format: json
+        fields:
+          - name: hero
+            label: Hero (oben)
+            widget: object
+            fields:
+              - { name: eyebrow, label: "Zeile über der Überschrift", widget: string }
+              - { name: titel, label: "Überschrift", widget: string }
+              - { name: text, label: "Text", widget: text }
+              - { name: button, label: "Button-Text", widget: string, hint: "Gilt auch für den Button im Header." }
+              - { name: hinweis, label: "Hinweis unter dem Button", widget: string, required: false }
+          - name: nutzen
+            label: Nutzen
+            widget: object
+            fields:
+              - { name: eyebrow, label: "Zeile über der Überschrift", widget: string }
+              - { name: titel, label: "Überschrift", widget: string }
+              - name: karten
+                label: Karten
+                widget: list
+                min: 3
+                max: 3
+                hint: "Genau drei Karten. Die Symbole bleiben in dieser Reihenfolge: Auge, Schild, Schloss."
+                fields:
+                  - { name: titel, label: "Titel", widget: string }
+                  - { name: text, label: "Text", widget: text }
+          - name: funktionen
+            label: Funktionen
+            widget: object
+            fields:
+              - { name: eyebrow, label: "Zeile über der Überschrift", widget: string }
+              - { name: titel, label: "Überschrift", widget: string }
+              - name: karten
+                label: Karten
+                widget: list
+                min: 3
+                max: 3
+                hint: "Genau drei Karten. Die Symbole bleiben in dieser Reihenfolge: Neu laden, Banner, Download."
+                fields:
+                  - { name: titel, label: "Titel", widget: string }
+                  - { name: text, label: "Text", widget: text }
+          - name: cta
+            label: Abschluss (CTA)
+            widget: object
+            fields:
+              - { name: bild, label: "Bild", widget: image, hint: "Querformat, mindestens 1600 px breit." }
+              - { name: bild_alt, label: "Bildbeschreibung (Alt-Text)", widget: string }
+              - { name: titel, label: "Überschrift", widget: string }
+              - { name: text, label: "Text", widget: string }
+              - { name: button, label: "Button-Text", widget: string }
+          - name: seo
+            label: Suchmaschinen
+            widget: object
+            collapsed: true
+            fields:
+              - { name: titel, label: "Seitentitel", widget: string }
+              - { name: beschreibung, label: "Beschreibung", widget: text, hint: "Etwa 150 Zeichen." }
+
+      - name: datenschutz
+        label: Datenschutzerklärung
+        file: website/content/datenschutz.md
+        format: frontmatter
+        fields:
+          - { name: stand, label: "Stand", widget: string, hint: "z. B. November 2026" }
+          - { name: body, label: "Text ab Abschnitt 2", widget: markdown, hint: "Abschnitt 1 (Verantwortlicher) kommt automatisch aus den Anbieterdaten." }
+
+  - name: einstellungen
+    label: Einstellungen
+    files:
+      - name: anbieter
         label: Anbieter (Impressum und Datenschutz)
         file: website/content/impressum.json
         format: json
@@ -26,3 +98,10 @@ collections:
           - { name: email, label: "E-Mail", widget: string }
           - { name: telefon, label: "Telefon", widget: string, required: false }
           - { name: ust_id, label: "USt-IdNr. (§ 27a UStG)", widget: string, required: false, hint: "Leer lassen, wenn keine vorhanden." }
+      - name: allgemein
+        label: Allgemein
+        file: website/content/allgemein.json
+        format: json
+        fields:
+          - { name: store_url, label: "Link zum Chrome Web Store", widget: string, hint: "Gilt für alle „Jetzt ausprobieren“-Buttons. Nach der Freischaltung durch die Store-Seite ersetzen." }
+          - { name: copyright, label: "Copyright im Footer", widget: string }

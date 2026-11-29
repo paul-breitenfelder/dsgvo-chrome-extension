@@ -4,9 +4,12 @@
   "description": "Landingpage DSGVO-Scanner (statisch)",
   "devDependencies": {
     "@fontsource-variable/roboto": "5.3.0",
-    "@sveltia/cms": "5.0.3"
+    "@sveltia/cms": "5.0.3",
+    "marked": "18.3.0",
+    "gray-matter": "^4.0.3"
   },
   "scripts": {
     "build": "node build.mjs"
-  }
+  },
+  "type": "module"
 }

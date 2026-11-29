@@ -102,6 +102,17 @@ python3 -m http.server 8000 --directory dist
 
 Wird das Vercel-Projekt mit diesem Repository verbunden, muss dort als Root Directory `website` eingetragen sein.
 
+## Inhalte bearbeiten (Sveltia CMS)
+
+Alle Texte der Website liegen in `website/content/` und lassen sich unter `/admin` bearbeiten:
+
+- `landing.json`: Texte der Landingpage, CTA-Bild, Seitentitel
+- `datenschutz.md`: Datenschutzerklärung ab Abschnitt 2 (Markdown)
+- `impressum.json`: Anbieterdaten für Impressum und „Verantwortlicher“
+- `allgemein.json`: Store-Link für alle Buttons, Copyright
+
+Anmeldung mit „Mit Zugriffstoken anmelden“ und einem GitHub Fine-grained Token (nur dieses Repository, Contents: Read and write). Jede Änderung ist ein Commit auf `main`. `website/build.mjs` setzt die Inhalte beim Build in die Seiten ein.
+
 ## Lizenz
 
 GNU General Public License v3.0, siehe [LICENSE](LICENSE).
