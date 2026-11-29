@@ -1,8 +1,21 @@
 {
   "name": "English",
   "skip": "Skip to content",
-  "nav": { "label": "Main navigation", "home": "Home", "about": "About", "blog": "Blog", "contact": "Contact", "cta": "Get the Chrome extension" },
-  "footer": { "theme": "Toggle colour scheme", "language": "Language", "legal": "Legal", "imprint": "Legal notice", "privacy": "Privacy" },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "about": "About",
+    "blog": "Blog",
+    "contact": "Contact",
+    "cta": "Get the Chrome extension"
+  },
+  "footer": {
+    "theme": "Toggle colour scheme",
+    "language": "Language",
+    "legal": "Legal",
+    "imprint": "Legal notice",
+    "privacy": "Privacy"
+  },
   "home": {
     "seo_title": "GDPR Check for Your Website · Free Online Scanner",
     "seo_description": "Check your website for GDPR compliance for free: trackers, cookies, Google Fonts, cookie banners and legal pages in under 30 seconds. No sign-up.",
@@ -12,45 +25,102 @@
     "field_label": "Website address",
     "button": "Check now",
     "note": "Free. No sign-up. Automated assessment, not legal advice.",
-    "chips": ["70+ services", "20+ consent tools", "Legal notice and privacy policy", "HTTPS and security headers"],
+    "chips": [
+      "70+ services",
+      "20+ consent tools",
+      "Legal notice and privacy policy",
+      "HTTPS and security headers"
+    ],
     "steps_eyebrow": "How it works",
     "steps_title": "Three steps to your result.",
     "steps": [
-      { "title": "Enter the address", "text": "We open your site in a fresh browser, just like a visitor on their first visit." },
-      { "title": "Read the findings", "text": "Score, findings by severity, a recommendation and the legal basis for each point." },
-      { "title": "Share the report", "text": "One link is all it takes. Send the result to your agency or your team." }
+      {
+        "title": "Enter the address",
+        "text": "We open your site in a fresh browser, just like a visitor on their first visit."
+      },
+      {
+        "title": "Read the findings",
+        "text": "Score, findings by severity, a recommendation and the legal basis for each point."
+      },
+      {
+        "title": "Share the report",
+        "text": "One link is all it takes. Send the result to your agency or your team."
+      }
     ],
     "ext_eyebrow": "Chrome extension",
     "ext_title": "Check every page, right in your browser.",
     "ext_text": "Simulate a first visit, check subpages and logged-in areas, export an HTML report. Everything runs locally.",
     "ext_img_alt": "Laptop showing the GDPR Scanner on a craftsman’s website",
     "blog_title": "From the blog",
-    "blog_all": "All articles"
+    "blog_all": "All articles",
+    "step_label": "Step {n}",
+    "visual_loading": "Opening the site in a fresh browser …",
+    "visual_button": "Check now",
+    "visual_grade": "Poor · 34",
+    "visual_rows": [
+      "Google Fonts loaded externally",
+      "Analytics before consent",
+      "Banner without “Reject”",
+      "Legal notice linked"
+    ],
+    "visual_share": "Share report",
+    "visual_team": "Your team"
   },
   "scan": {
     "noscript": "The online scanner needs JavaScript. Alternatively, the Chrome extension checks any page right in your browser.",
     "loading": "Checking your site …",
-    "loading_steps": ["Opening the site in a fresh browser", "Recording loaded services", "Checking cookies and banner", "Rating the findings"],
+    "loading_steps": [
+      "Opening the site in a fresh browser",
+      "Recording loaded services",
+      "Checking cookies and banner",
+      "Rating the findings"
+    ],
     "error_title": "Check failed",
     "error_generic": "The site could not be checked. Please try again in a moment.",
     "error_empty": "Please enter a website address, e.g. your-website.com.",
     "score_label": "GDPR compliance",
     "checked_at": "Checked on {date}.",
     "grades": {
-      "good": { "label": "Good", "text": "No serious problems found." },
-      "mid": { "label": "Needs work", "text": "Some points should be fixed." },
-      "bad": { "label": "Critical", "text": "Clear risk of warning letters or fines." }
+      "good": {
+        "label": "Good",
+        "text": "No serious problems found."
+      },
+      "mid": {
+        "label": "Needs work",
+        "text": "Some points should be fixed."
+      },
+      "bad": {
+        "label": "Critical",
+        "text": "Clear risk of warning letters or fines."
+      }
     },
-    "counts": { "critical": "Critical", "warning": "Warnings", "info": "Notes", "ok": "OK" },
+    "counts": {
+      "critical": "Critical",
+      "warning": "Warnings",
+      "info": "Notes",
+      "ok": "OK"
+    },
     "filter_label": "Filter findings",
     "all": "All",
     "recommendation": "Recommendation",
     "law": "Legal basis",
     "consent": {
-      "pending": { "label": "No consent given yet", "text": "The banner was visible. Everything found here loaded before any consent." },
-      "stored": { "label": "Decision already stored", "text": "A consent decision was already stored." },
-      "unknown": { "label": "Status unclear", "text": "A consent tool is installed, but no open banner was detected." },
-      "none": { "label": "No consent tool found", "text": "No consent banner was found." }
+      "pending": {
+        "label": "No consent given yet",
+        "text": "The banner was visible. Everything found here loaded before any consent."
+      },
+      "stored": {
+        "label": "Decision already stored",
+        "text": "A consent decision was already stored."
+      },
+      "unknown": {
+        "label": "Status unclear",
+        "text": "A consent tool is installed, but no open banner was detected."
+      },
+      "none": {
+        "label": "No consent tool found",
+        "text": "No consent banner was found."
+      }
     },
     "lang_note": "Detailed findings are currently shown in German. Translations are on the way.",
     "disclaimer": "Automated assessment of the home page. Not legal advice. The Chrome extension checks subpages, logged-in areas and behaviour after consent.",
@@ -83,9 +153,18 @@
     ],
     "photo_alt": "Paul Breitenfelder",
     "cards": [
-      { "title": "Open source", "text": "The code is on GitHub under GPL-3.0. Anyone can verify what is checked." },
-      { "title": "No tracking", "text": "No cookies, no profiles. We only count page views anonymously and without cookies." },
-      { "title": "From Heidelberg", "text": "Built by Paul Breitenfelder, web designer and founder of Webwing.agency." }
+      {
+        "title": "Open source",
+        "text": "The code is on GitHub under GPL-3.0. Anyone can verify what is checked."
+      },
+      {
+        "title": "No tracking",
+        "text": "No cookies, no profiles. We only count page views anonymously and without cookies."
+      },
+      {
+        "title": "From Heidelberg",
+        "text": "Built by Paul Breitenfelder, web designer and founder of Webwing.agency."
+      }
     ],
     "cta_title": "Want your website done right?",
     "cta_text": "Webwing.agency builds privacy-compliant websites for medical practices.",
@@ -97,9 +176,20 @@
     "eyebrow": "Contact",
     "title": "How can we help?",
     "lead": "We usually reply within two working days. Unfortunately, we cannot give legal advice.",
-    "email": { "title": "Email", "text": "Questions, feedback, partnerships and press." },
-    "bug": { "title": "Report a bug", "text": "Wrong finding or a missing service? GitHub is the fastest way.", "link": "Open an issue on GitHub →" },
-    "project": { "title": "Website project", "text": "Want the issues fixed? Webwing.agency can do it for you.", "link": "Go to Webwing.agency →" }
+    "email": {
+      "title": "Email",
+      "text": "Questions, feedback, partnerships and press."
+    },
+    "bug": {
+      "title": "Report a bug",
+      "text": "Wrong finding or a missing service? GitHub is the fastest way.",
+      "link": "Open an issue on GitHub →"
+    },
+    "project": {
+      "title": "Website project",
+      "text": "Want the issues fixed? Webwing.agency can do it for you.",
+      "link": "Go to Webwing.agency →"
+    }
   },
   "blog": {
     "seo_title": "Blog: Using Services GDPR-Compliantly · DSGVO-Scanner",
@@ -119,6 +209,10 @@
     "cta_text": "Google Fonts, trackers, cookie banners and legal pages in under 30 seconds.",
     "cta_note": "Free and automated. The result is a technical assessment and not legal advice. For a binding assessment, consult a lawyer or your data protection officer.",
     "example": "Example",
-    "example_items": ["Google Fonts hosted locally", "Legal notice and privacy policy linked", "Cookie banner without a “Reject” button"]
+    "example_items": [
+      "Google Fonts hosted locally",
+      "Legal notice and privacy policy linked",
+      "Cookie banner without a “Reject” button"
+    ]
   }
 }

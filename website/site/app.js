@@ -51,9 +51,9 @@ const slim = (r) => ({
 // ------------------------------------------------------------ Darstellung
 function summary(r) {
   const grade = S.grades[r.grade.key] || S.grades.mid;
-  const ring = h('div', { class: `ring ${r.grade.key}` },
-    svg(`<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring-bg" cx="32" cy="32" r="27"/><circle class="ring-fg" cx="32" cy="32" r="27" style="stroke-dasharray: ${(RING * r.score) / 100} ${RING}"/></svg>`),
-    h('span', {}, r.score));
+  const ringSvg = svg('<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring-bg" cx="32" cy="32" r="27"/><circle class="ring-fg" cx="32" cy="32" r="27"/></svg>');
+  ringSvg.querySelector('.ring-fg').style.strokeDasharray = `${(RING * Number(r.score || 0)) / 100} ${RING}`; // per CSSOM, CSP-konform
+  const ring = h('div', { class: `ring ${r.grade.key}` }, ringSvg, h('span', {}, r.score));
   const consent = S.consent[r.consentState];
   return h('div', { class: 'panel summary' },
     h('div', { class: 'sum-head' }, ring,
@@ -209,3 +209,31 @@ async function openShared() {
   try { await render(await unpack(m[1]), { shared: true }); track('Geteilter Report geöffnet'); } catch (e) { showError(S.error_generic); }
 }
 window.addEventListener('hashchange', openShared);
+
+// ------------------------------------------------------------ „So funktioniert’s“: Schritte und Animation
+const how = document.querySelector('[data-how]');
+if (how) {
+  how.classList.add('js');
+  const steps = Array.from(how.querySelectorAll('.how-step'));
+  const scenes = Array.from(how.querySelectorAll('.scene'));
+  const dots = Array.from(how.querySelectorAll('.how-dots span'));
+  const stage = how.querySelector('.stage');
+  const visual = how.querySelector('.how-visual');
+  let current = -1;
+  const activate = (i) => {
+    if (i === current) return;
+    current = i;
+    steps.forEach((s, k) => { s.classList.toggle('is-active', k === i); s.classList.toggle('is-done', k < i); });
+    dots.forEach((d, k) => d.classList.toggle('is-active', k === i));
+    scenes.forEach((s, k) => { s.classList.remove('is-active'); if (k === i) { void s.offsetWidth; s.classList.add('is-active'); } });
+  };
+  const fit = () => { stage.style.setProperty('--s', Math.min(1, visual.clientWidth / 520, visual.clientHeight / 420)); };
+  new ResizeObserver(fit).observe(visual);
+  fit();
+  const io = new IntersectionObserver((entries) => {
+    entries.filter((e) => e.isIntersecting).forEach((e) => activate(Number(e.target.dataset.step)));
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach((s) => io.observe(s));
+  how.querySelectorAll('[data-step-btn]').forEach((b) => b.addEventListener('click', () => activate(Number(b.dataset.stepBtn))));
+  activate(0);
+}

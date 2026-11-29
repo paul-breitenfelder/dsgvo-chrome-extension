@@ -156,7 +156,7 @@ const card = (p, t) => `<a class="postcard" href="${postUrl(p)}" hreflang="${p.l
 // Beispiel-Ergebnis fürs CTA-Panel (rein dekorativ)
 const exampleWidget = (t) => `<div class="example" aria-hidden="true">
           <div class="ex-head">
-            <div class="ring ring-sm good"><svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="27"/><circle class="ring-fg" cx="32" cy="32" r="27" style="stroke-dasharray: 149.3 169.6"/></svg><span>88</span></div>
+            <div class="ring ring-sm good"><svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="27"/><circle class="ring-fg ring-88" cx="32" cy="32" r="27"/></svg><span>88</span></div>
             <div><p class="ex-eyebrow">${esc(t.blog.example)} · deine-website.de</p><p class="ex-grade">${esc(t.scan.grades.good.label)}</p></div>
           </div>
           <div class="stats stats-sm">
@@ -219,11 +219,44 @@ for (const l of LANGS) {
   <section class="results" data-results hidden aria-live="polite"></section>
   <script type="application/json" id="i18n">${JSON.stringify(i18nData).replace(/</g, '\\u003c')}</script>
 
-  <section data-info>
+  <section class="howto" data-info data-how>
     <div class="wrap">
       <p class="eyebrow center">${esc(h.steps_eyebrow)}</p>
       <h2 class="center">${esc(h.steps_title)}</h2>
-      <ol class="grid steps">${h.steps.map((s, i) => `<li class="card"><span class="num">${i + 1}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join('')}</ol>
+      <div class="how">
+        <ol class="how-steps">${h.steps.map((s, i) => `
+          <li class="how-step${i === 0 ? ' is-active' : ''}" data-step="${i}">
+            <button type="button" class="how-card" data-step-btn="${i}">
+              <span class="eyebrow">${esc(fmt(h.step_label, { n: i + 1 }))}</span>
+              <span class="how-title">${esc(s.title)}</span>
+              <span class="how-text">${esc(s.text)}</span>
+            </button>${i < h.steps.length - 1 ? `
+            <svg class="how-line" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M20 0 C 20 30, 20 30, 20 50 S 20 70, 20 100"/></svg>` : ''}
+          </li>`).join('')}
+        </ol>
+        <div class="how-visual mesh" aria-hidden="true">
+          <div class="stage">
+            <div class="scene scene-1 is-active">
+              <div class="v-search">${ICON.globe}<span class="v-type"><span class="typing">deine-website.de</span><span class="caret"></span></span><span class="v-btn">${esc(h.visual_button)}</span></div>
+              <div class="v-bar"><span></span></div>
+              <p class="v-note">${esc(h.visual_loading)}</p>
+            </div>
+            <div class="scene scene-2">
+              <div class="v-report">
+                <div class="v-head"><svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="27"/><circle class="v-ring" cx="32" cy="32" r="27"/></svg><div><p class="v-host">deine-website.de</p><p class="v-grade">${esc(h.visual_grade)}</p></div></div>
+                ${h.visual_rows.map((r, i) => `<p class="v-row"><span class="dot ${['critical', 'critical', 'warning', 'ok'][i]}"></span>${esc(r)}</p>`).join('')}
+              </div>
+            </div>
+            <div class="scene scene-3">
+              <span class="v-send">${esc(h.visual_share)}</span>
+              <svg class="v-plane" viewBox="0 0 24 24"><path d="M2.5 11.2 21 3.5l-4.6 17-5.2-6.1-4.9 3.6 1.1-5.5Z" fill="currentColor"/><path d="m11.2 14.4 9.8-10.9" stroke="var(--surface)" stroke-width="1.2"/></svg>
+              <div class="v-team">${['AK', 'MS', 'JL', 'TB'].map((n) => `<span>${n}</span>`).join('')}</div>
+              <p class="v-teamlabel">${esc(h.visual_team)}</p>
+            </div>
+          </div>
+          <div class="how-dots">${h.steps.map((_, i) => `<span${i === 0 ? ' class="is-active"' : ''}></span>`).join('')}</div>
+        </div>
+      </div>
     </div>
   </section>
 

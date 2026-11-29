@@ -1,8 +1,21 @@
 {
   "name": "Español",
   "skip": "Ir al contenido",
-  "nav": { "label": "Navegación principal", "home": "Inicio", "about": "Sobre nosotros", "blog": "Blog", "contact": "Contacto", "cta": "Obtener la extensión de Chrome" },
-  "footer": { "theme": "Cambiar el tema", "language": "Idioma", "legal": "Información legal", "imprint": "Aviso legal", "privacy": "Privacidad" },
+  "nav": {
+    "label": "Navegación principal",
+    "home": "Inicio",
+    "about": "Sobre nosotros",
+    "blog": "Blog",
+    "contact": "Contacto",
+    "cta": "Obtener la extensión de Chrome"
+  },
+  "footer": {
+    "theme": "Cambiar el tema",
+    "language": "Idioma",
+    "legal": "Información legal",
+    "imprint": "Aviso legal",
+    "privacy": "Privacidad"
+  },
   "home": {
     "seo_title": "Comprobación RGPD de tu web · Escáner online gratuito",
     "seo_description": "Comprueba gratis si tu web cumple el RGPD: rastreadores, cookies, Google Fonts, banners de cookies y textos legales en menos de 30 segundos. Sin registro.",
@@ -12,45 +25,102 @@
     "field_label": "Dirección de la web",
     "button": "Comprobar",
     "note": "Gratis. Sin registro. Evaluación automatizada, no es asesoramiento jurídico.",
-    "chips": ["Más de 70 servicios", "Más de 20 herramientas de consentimiento", "Aviso legal y privacidad", "HTTPS y cabeceras de seguridad"],
+    "chips": [
+      "Más de 70 servicios",
+      "Más de 20 herramientas de consentimiento",
+      "Aviso legal y privacidad",
+      "HTTPS y cabeceras de seguridad"
+    ],
     "steps_eyebrow": "Cómo funciona",
     "steps_title": "Tres pasos hasta el resultado.",
     "steps": [
-      { "title": "Introduce la dirección", "text": "Abrimos tu web en un navegador limpio, como un visitante en su primera visita." },
-      { "title": "Lee los hallazgos", "text": "Puntuación, hallazgos por gravedad, recomendación y base legal de cada punto." },
-      { "title": "Comparte el informe", "text": "Basta un enlace. Envía el resultado a tu agencia o a tu equipo." }
+      {
+        "title": "Introduce la dirección",
+        "text": "Abrimos tu web en un navegador limpio, como un visitante en su primera visita."
+      },
+      {
+        "title": "Lee los hallazgos",
+        "text": "Puntuación, hallazgos por gravedad, recomendación y base legal de cada punto."
+      },
+      {
+        "title": "Comparte el informe",
+        "text": "Basta un enlace. Envía el resultado a tu agencia o a tu equipo."
+      }
     ],
     "ext_eyebrow": "Extensión de Chrome",
     "ext_title": "Comprueba cada página, directamente en el navegador.",
     "ext_text": "Simula una primera visita, comprueba subpáginas y zonas con acceso, exporta un informe HTML. Todo se ejecuta en local.",
     "ext_img_alt": "Portátil con el DSGVO-Scanner abierto en la web de un artesano",
     "blog_title": "Del blog",
-    "blog_all": "Todos los artículos"
+    "blog_all": "Todos los artículos",
+    "step_label": "Paso {n}",
+    "visual_loading": "Abriendo la web en un navegador limpio …",
+    "visual_button": "Comprobar",
+    "visual_grade": "Deficiente · 34",
+    "visual_rows": [
+      "Google Fonts cargadas desde fuera",
+      "Analytics antes del consentimiento",
+      "Banner sin «Rechazar»",
+      "Aviso legal enlazado"
+    ],
+    "visual_share": "Compartir informe",
+    "visual_team": "Tu equipo"
   },
   "scan": {
     "noscript": "El escáner online necesita JavaScript. La extensión de Chrome también comprueba cualquier página en tu navegador.",
     "loading": "Comprobando tu web …",
-    "loading_steps": ["Abriendo la web en un navegador limpio", "Registrando los servicios cargados", "Comprobando cookies y banner", "Evaluando los hallazgos"],
+    "loading_steps": [
+      "Abriendo la web en un navegador limpio",
+      "Registrando los servicios cargados",
+      "Comprobando cookies y banner",
+      "Evaluando los hallazgos"
+    ],
     "error_title": "La comprobación ha fallado",
     "error_generic": "No se ha podido comprobar la web. Inténtalo de nuevo en un momento.",
     "error_empty": "Introduce una dirección web, p. ej. tu-web.es.",
     "score_label": "Cumplimiento del RGPD",
     "checked_at": "Comprobado el {date}.",
     "grades": {
-      "good": { "label": "Bien", "text": "No se han detectado problemas graves." },
-      "mid": { "label": "Mejorable", "text": "Conviene corregir algunos puntos." },
-      "bad": { "label": "Crítico", "text": "Riesgo claro de reclamaciones o multas." }
+      "good": {
+        "label": "Bien",
+        "text": "No se han detectado problemas graves."
+      },
+      "mid": {
+        "label": "Mejorable",
+        "text": "Conviene corregir algunos puntos."
+      },
+      "bad": {
+        "label": "Crítico",
+        "text": "Riesgo claro de reclamaciones o multas."
+      }
     },
-    "counts": { "critical": "Críticos", "warning": "Avisos", "info": "Notas", "ok": "OK" },
+    "counts": {
+      "critical": "Críticos",
+      "warning": "Avisos",
+      "info": "Notas",
+      "ok": "OK"
+    },
     "filter_label": "Filtrar hallazgos",
     "all": "Todos",
     "recommendation": "Recomendación",
     "law": "Base legal",
     "consent": {
-      "pending": { "label": "Todavía sin consentimiento", "text": "El banner era visible. Todo lo encontrado aquí se cargó antes de cualquier consentimiento." },
-      "stored": { "label": "Decisión ya guardada", "text": "Ya había una decisión de consentimiento guardada." },
-      "unknown": { "label": "Estado incierto", "text": "Hay una herramienta de consentimiento, pero no se detectó ningún banner abierto." },
-      "none": { "label": "Sin herramienta de consentimiento", "text": "No se encontró ningún banner de consentimiento." }
+      "pending": {
+        "label": "Todavía sin consentimiento",
+        "text": "El banner era visible. Todo lo encontrado aquí se cargó antes de cualquier consentimiento."
+      },
+      "stored": {
+        "label": "Decisión ya guardada",
+        "text": "Ya había una decisión de consentimiento guardada."
+      },
+      "unknown": {
+        "label": "Estado incierto",
+        "text": "Hay una herramienta de consentimiento, pero no se detectó ningún banner abierto."
+      },
+      "none": {
+        "label": "Sin herramienta de consentimiento",
+        "text": "No se encontró ningún banner de consentimiento."
+      }
     },
     "lang_note": "Los hallazgos detallados se muestran por ahora en alemán. Las traducciones llegarán pronto.",
     "disclaimer": "Evaluación automatizada de la página de inicio. No es asesoramiento jurídico. La extensión de Chrome comprueba subpáginas, zonas con acceso y el comportamiento tras el consentimiento.",
@@ -83,9 +153,18 @@
     ],
     "photo_alt": "Paul Breitenfelder",
     "cards": [
-      { "title": "Código abierto", "text": "El código está en GitHub con licencia GPL-3.0. Cualquiera puede comprobar qué se revisa." },
-      { "title": "Sin seguimiento", "text": "Sin cookies ni perfiles. Solo contamos visitas de forma anónima y sin cookies." },
-      { "title": "Desde Heidelberg", "text": "Desarrollado por Paul Breitenfelder, diseñador web y fundador de Webwing.agency." }
+      {
+        "title": "Código abierto",
+        "text": "El código está en GitHub con licencia GPL-3.0. Cualquiera puede comprobar qué se revisa."
+      },
+      {
+        "title": "Sin seguimiento",
+        "text": "Sin cookies ni perfiles. Solo contamos visitas de forma anónima y sin cookies."
+      },
+      {
+        "title": "Desde Heidelberg",
+        "text": "Desarrollado por Paul Breitenfelder, diseñador web y fundador de Webwing.agency."
+      }
     ],
     "cta_title": "¿Quieres que tu web lo haga bien?",
     "cta_text": "Webwing.agency crea webs que cumplen la protección de datos para consultas médicas.",
@@ -97,9 +176,20 @@
     "eyebrow": "Contacto",
     "title": "¿Cómo podemos ayudarte?",
     "lead": "Solemos responder en dos días laborables. Lamentablemente no podemos ofrecer asesoramiento jurídico.",
-    "email": { "title": "Correo electrónico", "text": "Preguntas, comentarios, colaboraciones y prensa." },
-    "bug": { "title": "Informar de un error", "text": "¿Un hallazgo erróneo o falta un servicio? Lo más rápido es GitHub.", "link": "Abrir una incidencia en GitHub →" },
-    "project": { "title": "Proyecto web", "text": "¿Quieres corregir los fallos? Webwing.agency se encarga.", "link": "Ir a Webwing.agency →" }
+    "email": {
+      "title": "Correo electrónico",
+      "text": "Preguntas, comentarios, colaboraciones y prensa."
+    },
+    "bug": {
+      "title": "Informar de un error",
+      "text": "¿Un hallazgo erróneo o falta un servicio? Lo más rápido es GitHub.",
+      "link": "Abrir una incidencia en GitHub →"
+    },
+    "project": {
+      "title": "Proyecto web",
+      "text": "¿Quieres corregir los fallos? Webwing.agency se encarga.",
+      "link": "Ir a Webwing.agency →"
+    }
   },
   "blog": {
     "seo_title": "Blog: usar servicios conforme al RGPD · DSGVO-Scanner",
@@ -119,6 +209,10 @@
     "cta_text": "Google Fonts, rastreadores, banners de cookies y textos legales en menos de 30 segundos.",
     "cta_note": "Gratis y automatizado. El resultado es una evaluación técnica y no asesoramiento jurídico. Para una evaluación vinculante, consulta a un abogado o a tu delegado de protección de datos.",
     "example": "Ejemplo",
-    "example_items": ["Google Fonts alojadas en local", "Aviso legal y privacidad enlazados", "Banner de cookies sin botón «Rechazar»"]
+    "example_items": [
+      "Google Fonts alojadas en local",
+      "Aviso legal y privacidad enlazados",
+      "Banner de cookies sin botón «Rechazar»"
+    ]
   }
 }
