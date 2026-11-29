@@ -4,7 +4,9 @@ stand: November 2026
 
 ## 2. Kurzfassung
 
-Diese Website setzt keine Cookies. Es gibt kein Tracking und keine Analyse-Tools. Schriften, Bilder und das Demo-Video liegen auf dem eigenen Server.
+Diese Website setzt keine Cookies und speichert nichts in Ihrem Browser. Seitenaufrufe zähle ich anonym und cookielos mit Plausible. Schriften, Bilder und das Demo-Video liegen auf dem eigenen Server.
+
+Der Online-Scanner ruft die Website, deren Adresse Sie eingeben, von einem Server in Frankfurt aus auf. Das Ergebnis wird nicht gespeichert.
 
 Die Erweiterung prüft Websites lokal in Ihrem Browser. Die Prüfergebnisse gehen weder an mich noch an Analyse- oder Werbedienste. Ich habe keinen Zugriff darauf.
 
@@ -22,13 +24,27 @@ Vercel verarbeitet diese Daten als mein Auftragsverarbeiter auf Grundlage eines 
 
 Ich selbst speichere keine Zugriffsprotokolle und werte keine aus. Vercel löscht die Verbindungsdaten, sobald sie für Auslieferung und Sicherheit nicht mehr nötig sind. Die genauen Fristen legt Vercel fest.
 
-### Cookies und Tracking
+### Cookies und Speicher im Browser
 
-Die Website setzt keine Cookies und speichert nichts in Ihrem Browser. Es gibt keine Analyse-Tools, keine Werbung und keine eingebetteten Inhalte von Dritten. Ein Zugriff auf Ihr Endgerät im Sinne von § 25 TDDDG findet nicht statt.
+Die Website setzt keine Cookies und legt nichts im Speicher Ihres Browsers ab, auch nicht der Online-Scanner. Ein Zugriff auf Ihr Endgerät im Sinne von § 25 TDDDG findet nicht statt. Der Hell-/Dunkel-Schalter funktioniert ohne Speicherung.
+
+### Reichweitenmessung mit Plausible
+
+Um zu sehen, welche Seiten gelesen werden, nutze ich Plausible Analytics der Plausible Insights OÜ, Estland. Plausible setzt keine Cookies und speichert nichts auf Ihrem Gerät. Aus IP-Adresse und Browserangaben wird ein täglich wechselnder, nicht umkehrbarer Hash gebildet; die IP-Adresse selbst wird nicht gespeichert. Erfasst werden die aufgerufene Seite, die verweisende Seite, Browser, Betriebssystem, Gerätetyp und das Land. Außerdem zähle ich anonym, wie oft der Scanner genutzt und ein Report geteilt wird. Personenbezogene Profile entstehen nicht. Die Daten liegen auf Servern in der EU.
+
+Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist, die Website nach den Bedürfnissen der Besucher zu verbessern. Plausible verarbeitet die Daten als mein Auftragsverarbeiter (Art. 28 DSGVO). Sie können der Verarbeitung jederzeit widersprechen (Art. 21 DSGVO), zum Beispiel mit einem Werbe- oder Skriptblocker.
+
+### Online-Scanner
+
+Wenn Sie eine Adresse in den Online-Scanner eingeben, sendet Ihr Browser diese Adresse an meinen Server bei Vercel (Region Frankfurt). Der Server öffnet die Seite in einem frischen Browser ohne gespeicherte Daten, prüft sie mit denselben Regeln wie die Erweiterung und schickt das Ergebnis an Ihren Browser zurück. Die geprüfte Website erhält dabei die Verbindungsdaten des Servers, nicht Ihre eigenen.
+
+Ich speichere weder die eingegebene Adresse noch das Ergebnis. Zum Schutz vor Missbrauch wird Ihre IP-Adresse höchstens eine Stunde lang im Arbeitsspeicher des Servers gehalten, um die Zahl der Scans pro Stunde zu begrenzen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung des von Ihnen angeforderten Scans) sowie lit. f für den Missbrauchsschutz.
+
+Ein geteilter Report-Link enthält das Ergebnis im Teil hinter dem Zeichen „#“. Dieser Teil wird von Browsern nicht an Server übertragen. Wer den Link erhält, kann das Ergebnis lesen. Geben Sie den Link daher nur an Personen weiter, die es sehen sollen.
 
 ### Links zum Chrome Web Store
 
-Die Schaltflächen „Jetzt ausprobieren“ führen zum Chrome Web Store von Google. Erst nach dem Klick werden Daten an Google übertragen. Ab dann ist Google verantwortlich. Es gilt die Datenschutzerklärung von Google: [policies.google.com/privacy](https://policies.google.com/privacy).
+Die Schaltflächen „Chrome-Erweiterung holen“ und „Jetzt bewerten“ führen zum Chrome Web Store von Google. Erst nach dem Klick werden Daten an Google übertragen. Ab dann ist Google verantwortlich. Es gilt die Datenschutzerklärung von Google: [policies.google.com/privacy](https://policies.google.com/privacy).
 
 ## 4. Die Erweiterung
 
@@ -112,7 +128,9 @@ Wenn Sie spenden, übermittelt Ko-fi mir Ihren Anzeigenamen, den Betrag und, fal
 
 | Empfänger | Wann | Rolle |
 | --- | --- | --- |
-| Vercel Inc., USA | beim Aufruf dieser Website | Auftragsverarbeiter |
+| Vercel Inc., USA | beim Aufruf dieser Website und bei Nutzung des Online-Scanners | Auftragsverarbeiter |
+| Plausible Insights OÜ, Estland | beim Aufruf dieser Website | Auftragsverarbeiter |
+| Betreiber der im Online-Scanner eingegebenen Website | bei einem Online-Scan (Verbindungsdaten des Servers, nicht Ihre) | eigener Verantwortlicher |
 | Google Ireland Ltd. / Google LLC | bei Klick auf „Jetzt ausprobieren“ und bei Installation und Updates | eigener Verantwortlicher |
 | Ko-fi Labs Ltd., Vereinigtes Königreich | bei Klick auf „Tool unterstützen“ | eigener Verantwortlicher |
 | Betreiber der geprüften Website | beim erneuten Abruf für die Header-Prüfung und bei „Erstbesuch simulieren“ | eigener Verantwortlicher |

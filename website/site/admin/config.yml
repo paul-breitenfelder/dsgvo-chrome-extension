@@ -10,77 +10,36 @@ media_folder: website/site/img
 public_folder: /img
 
 collections:
+  - name: blog
+    label: Blog (Deutsch)
+    label_singular: Artikel
+    folder: website/content/blog/de
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{titel}} · {{kategorie}}"
+    sortable_fields: [datum, titel]
+    fields:
+      - { name: titel, label: "Titel", widget: string }
+      - { name: beschreibung, label: "Beschreibung (Google)", widget: text, hint: "Etwa 150 Zeichen." }
+      - { name: kategorie, label: "Kategorie", widget: select, options: [Analyse, Schriftarten, Einbettungen, Marketing, Formulare, Consent, Social Media, Chat, Zahlung, Sicherheit] }
+      - { name: datum, label: "Veröffentlicht", widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+      - { name: aktualisiert, label: "Aktualisiert", widget: datetime, time_format: false, format: "YYYY-MM-DD", required: false }
+      - { name: dienste, label: "Dienst-IDs aus rules.js", widget: list, required: false, hint: "z. B. googlefonts. Verknüpft den Artikel mit passenden Befunden im Scanner." }
+      - { name: kurz, label: "Kurz gesagt", widget: text }
+      - name: faq
+        label: FAQ
+        widget: list
+        fields:
+          - { name: frage, label: "Frage", widget: string }
+          - { name: antwort, label: "Antwort", widget: text }
+      - { name: entwurf, label: "Entwurf (nicht veröffentlichen)", widget: boolean, required: false, default: false }
+      - { name: body, label: "Text", widget: markdown }
+
   - name: seiten
     label: Seiten
     files:
-      - name: landingpage
-        label: Landingpage
-        file: website/content/landing.json
-        format: json
-        fields:
-          - name: hero
-            label: Hero (oben)
-            widget: object
-            fields:
-              - { name: eyebrow, label: "Zeile über der Überschrift", widget: string }
-              - { name: titel, label: "Überschrift", widget: string }
-              - { name: text, label: "Text", widget: text }
-              - { name: button, label: "Button-Text", widget: string, hint: "Gilt auch für den Button im Header." }
-              - { name: hinweis, label: "Hinweis unter dem Button", widget: string, required: false }
-          - name: video
-            label: Demo-Video
-            widget: object
-            hint: "Das Video selbst liegt unter website/site/video/ und wird dort ausgetauscht."
-            fields:
-              - { name: eyebrow, label: "Zeile über der Überschrift", widget: string }
-              - { name: titel, label: "Überschrift", widget: string }
-          - name: nutzen
-            label: Nutzen
-            widget: object
-            fields:
-              - { name: eyebrow, label: "Zeile über der Überschrift", widget: string }
-              - { name: titel, label: "Überschrift", widget: string }
-              - name: karten
-                label: Karten
-                widget: list
-                min: 3
-                max: 3
-                hint: "Genau drei Karten. Die Symbole bleiben in dieser Reihenfolge: Auge, Schild, Schloss."
-                fields:
-                  - { name: titel, label: "Titel", widget: string }
-                  - { name: text, label: "Text", widget: text }
-          - name: funktionen
-            label: Funktionen
-            widget: object
-            fields:
-              - { name: eyebrow, label: "Zeile über der Überschrift", widget: string }
-              - { name: titel, label: "Überschrift", widget: string }
-              - name: karten
-                label: Karten
-                widget: list
-                min: 3
-                max: 3
-                hint: "Genau drei Karten. Die Symbole bleiben in dieser Reihenfolge: Neu laden, Banner, Download."
-                fields:
-                  - { name: titel, label: "Titel", widget: string }
-                  - { name: text, label: "Text", widget: text }
-          - name: cta
-            label: Abschluss (CTA)
-            widget: object
-            fields:
-              - { name: bild, label: "Bild", widget: image, hint: "Querformat, mindestens 1600 px breit." }
-              - { name: bild_alt, label: "Bildbeschreibung (Alt-Text)", widget: string }
-              - { name: titel, label: "Überschrift", widget: string }
-              - { name: text, label: "Text", widget: string }
-              - { name: button, label: "Button-Text", widget: string }
-          - name: seo
-            label: Suchmaschinen
-            widget: object
-            collapsed: true
-            fields:
-              - { name: titel, label: "Seitentitel", widget: string }
-              - { name: beschreibung, label: "Beschreibung", widget: text, hint: "Etwa 150 Zeichen." }
-
       - name: datenschutz
         label: Datenschutzerklärung
         file: website/content/datenschutz.md
@@ -110,5 +69,9 @@ collections:
         file: website/content/allgemein.json
         format: json
         fields:
-          - { name: store_url, label: "Link zum Chrome Web Store", widget: string, hint: "Gilt für alle „Jetzt ausprobieren“-Buttons. Nach der Freischaltung durch die Store-Seite ersetzen." }
+          - { name: store_url, label: "Link zum Chrome Web Store", widget: string, hint: "Gilt für alle Buttons „Chrome-Erweiterung holen“ und die Bewertungsbitte. Nach der Freischaltung durch die Store-Seite ersetzen (…/detail/…)." }
+          - { name: plausible_domain, label: "Plausible-Domain", widget: string, required: false, hint: "Leer lassen schaltet die Reichweitenmessung ab." }
+          - { name: github_url, label: "GitHub-Repository", widget: string }
+          - { name: webwing_url, label: "Webwing-Link", widget: string }
+          - { name: portrait, label: "Porträtfoto (Über uns)", widget: image, required: false }
           - { name: copyright, label: "Copyright im Footer", widget: string }

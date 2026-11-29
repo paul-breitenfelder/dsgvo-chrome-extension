@@ -1,4 +1,8 @@
 {
   "store_url": "https://chromewebstore.google.com/",
-  "copyright": "© 2026 Paul Breitenfelder"
+  "copyright": "© 2026 Paul Breitenfelder",
+  "github_url": "https://github.com/paul-breitenfelder/dsgvo-chrome-extension",
+  "webwing_url": "https://webwing.agency",
+  "plausible_domain": "dsgvo-scanner.online",
+  "portrait": ""
 }
