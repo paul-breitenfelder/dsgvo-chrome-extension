@@ -114,7 +114,14 @@ Optional. Wird nur für „Erweiterte Analyse“ und „Erstbesuch simulieren“
 
 **Remote-Code:** Nein, ich verwende keinen Remote-Code.
 
-**Datennutzung:** Keine Kategorie ankreuzen. Die Erweiterung verarbeitet Seiteninhalte nur lokal und überträgt nichts. Die drei Bestätigungen unten ankreuzen.
+**Datennutzung:** Google verlangt die Angabe auch bei rein lokaler Verarbeitung. Ankreuzen:
+
+- Personenidentifizierbare Informationen (nur bei Spenden über das Ko-fi-Formular im Popup)
+- Finanz- und Zahlungsinformationen (nur bei Spenden über das Ko-fi-Formular im Popup)
+- Websiteinhalte (Prüfung liest Ressourcen, Banner, Links und Formularaufbau der geöffneten Seite)
+- Webprotokoll (Adresse und Titel der geprüften Seite, je Tab bis zum Beenden des Browsers)
+
+Nicht ankreuzen: Authentifizierungsinformationen, Gesundheit, persönliche Kommunikation, Standort, Nutzeraktivität. Die drei Bestätigungen darunter ankreuzen.
 
 **Datenschutzerklärung**
 
