@@ -1,0 +1,218 @@
+{
+  "name": "Français",
+  "skip": "Aller au contenu",
+  "nav": {
+    "label": "Navigation principale",
+    "home": "Accueil",
+    "about": "À propos",
+    "blog": "Blog",
+    "contact": "Contact",
+    "cta": "Obtenir l’extension Chrome"
+  },
+  "footer": {
+    "theme": "Changer de thème",
+    "language": "Langue",
+    "legal": "Mentions légales",
+    "imprint": "Mentions légales",
+    "privacy": "Confidentialité"
+  },
+  "home": {
+    "seo_title": "Vérification RGPD de votre site · Scanner en ligne gratuit",
+    "seo_description": "Vérifiez gratuitement la conformité RGPD de votre site : traceurs, cookies, Google Fonts, bannières de cookies et mentions obligatoires en moins de 30 secondes. Sans inscription.",
+    "eyebrow": "Vérification en ligne gratuite",
+    "title": "Votre site est-il conforme au RGPD ?",
+    "lead": "Traceurs, cookies, Google Fonts, bannières de cookies et mentions obligatoires. Vérifiés en moins de 30 secondes.",
+    "field_label": "Adresse du site",
+    "button": "Vérifier",
+    "note": "Gratuit. Sans inscription. Évaluation automatisée, pas un conseil juridique.",
+    "chips": [
+      "Plus de 70 services",
+      "Plus de 20 outils de consentement",
+      "Mentions légales et confidentialité",
+      "HTTPS et en-têtes de sécurité"
+    ],
+    "steps_eyebrow": "Comment ça marche",
+    "steps_title": "Trois étapes jusqu’au résultat.",
+    "steps": [
+      {
+        "title": "Saisir l’adresse",
+        "text": "Nous ouvrons votre site dans un navigateur vierge, comme un visiteur lors de sa première visite."
+      },
+      {
+        "title": "Lire les constats",
+        "text": "Score, constats par gravité, recommandation et base juridique pour chaque point."
+      },
+      {
+        "title": "Partager le rapport",
+        "text": "Un lien suffit. Envoyez le résultat à votre agence ou à votre équipe."
+      }
+    ],
+    "ext_eyebrow": "Extension Chrome",
+    "ext_title": "Vérifiez chaque page, directement dans le navigateur.",
+    "ext_text": "Simuler une première visite, vérifier les sous-pages et les espaces connectés, exporter un rapport HTML. Tout se fait localement.",
+    "ext_img_alt": "Ordinateur portable affichant le DSGVO-Scanner sur le site d’un artisan",
+    "blog_title": "Sur le blog",
+    "blog_all": "Tous les articles",
+    "step_label": "Étape {n}",
+    "visual_loading": "Ouverture du site dans un navigateur vierge …",
+    "visual_button": "Vérifier",
+    "visual_grade": "Insuffisant · 34",
+    "visual_rows": [
+      "Google Fonts chargées en externe",
+      "Analytics avant consentement",
+      "Bannière sans « Refuser »",
+      "Mentions légales liées"
+    ],
+    "visual_share": "Partager le rapport",
+    "visual_team": "Votre équipe"
+  },
+  "scan": {
+    "noscript": "Le scanner en ligne nécessite JavaScript. L’extension Chrome vérifie aussi chaque page directement dans le navigateur.",
+    "loading": "Vérification de votre site …",
+    "loading_steps": [
+      "Ouverture du site dans un navigateur vierge",
+      "Relevé des services chargés",
+      "Vérification des cookies et de la bannière",
+      "Évaluation des constats"
+    ],
+    "error_title": "Échec de la vérification",
+    "error_generic": "Le site n’a pas pu être vérifié. Veuillez réessayer dans un instant.",
+    "error_empty": "Veuillez saisir une adresse, par ex. votre-site.fr.",
+    "score_label": "Conformité RGPD",
+    "checked_at": "Vérifié le {date}.",
+    "grades": {
+      "good": {
+        "label": "Bon",
+        "text": "Aucun problème grave détecté."
+      },
+      "mid": {
+        "label": "À améliorer",
+        "text": "Certains points devraient être corrigés."
+      },
+      "bad": {
+        "label": "Critique",
+        "text": "Risque élevé de mises en demeure ou d’amendes."
+      }
+    },
+    "counts": {
+      "critical": "Critiques",
+      "warning": "Avertissements",
+      "info": "Remarques",
+      "ok": "OK"
+    },
+    "filter_label": "Filtrer les constats",
+    "all": "Tous",
+    "recommendation": "Recommandation",
+    "law": "Base juridique",
+    "consent": {
+      "pending": {
+        "label": "Aucun consentement donné",
+        "text": "La bannière était visible. Tout ce qui figure ici a été chargé avant tout consentement."
+      },
+      "stored": {
+        "label": "Décision déjà enregistrée",
+        "text": "Une décision de consentement était déjà enregistrée."
+      },
+      "unknown": {
+        "label": "Statut incertain",
+        "text": "Un outil de consentement est intégré, mais aucune bannière ouverte n’a été détectée."
+      },
+      "none": {
+        "label": "Aucun outil de consentement",
+        "text": "Aucune bannière de consentement n’a été trouvée."
+      }
+    },
+    "lang_note": "Les constats détaillés s’affichent pour l’instant en allemand. Les traductions arrivent bientôt.",
+    "disclaimer": "Évaluation automatisée de la page d’accueil. Pas un conseil juridique. L’extension Chrome vérifie les sous-pages, les espaces connectés et le comportement après consentement.",
+    "share_title": "Partager le rapport",
+    "share_text": "Le lien contient le résultat. Rien n’est enregistré sur un serveur.",
+    "copy": "Copier",
+    "copied": "Copié",
+    "share_badge": "Analysé avec DSGVO-Scanner",
+    "shared_banner": "Rapport partagé du {date} · Analysé avec DSGVO-Scanner",
+    "shared_hint": "Un lien partagé peut avoir été modifié. Vérifiez le site vous-même pour un résultat à jour.",
+    "rescan": "Vérifier moi-même",
+    "review_title": "Le scanner vous aide-t-il ?",
+    "review_text": "Vous utilisez l’extension ? Une note sur le Chrome Web Store aide d’autres personnes à la trouver.",
+    "review_button": "Noter",
+    "review_later": "Plus tard",
+    "ext_title": "Vérifiez plus avec l’extension",
+    "ext_text": "Simuler une première visite, analyser les sous-pages, exporter un rapport HTML.",
+    "ext_link": "Obtenir l’extension Chrome",
+    "related": "Articles liés",
+    "again": "Vérifier à nouveau"
+  },
+  "about": {
+    "seo_title": "À propos · DSGVO-Scanner",
+    "seo_description": "Le DSGVO-Scanner est un outil gratuit et open source créé par Paul Breitenfelder à Heidelberg. Sans cookies, sans suivi.",
+    "eyebrow": "À propos",
+    "title": "Vérifier la confidentialité ne devrait rien coûter.",
+    "text": [
+      "Le DSGVO-Scanner est né du travail quotidien sur des sites web. Presque chaque nouveau site client avait les mêmes erreurs : polices chargées depuis l’extérieur, traceurs avant le consentement, liens obligatoires manquants.",
+      "J’ai donc créé un outil qui montre ces erreurs en quelques secondes. Gratuit, open source et sans suivi."
+    ],
+    "photo_alt": "Paul Breitenfelder",
+    "cards": [
+      {
+        "title": "Open source",
+        "text": "Le code est sur GitHub sous licence GPL-3.0. Chacun peut vérifier ce qui est contrôlé."
+      },
+      {
+        "title": "Sans suivi",
+        "text": "Pas de cookies, pas de profils. Nous comptons les pages vues de façon anonyme et sans cookies."
+      },
+      {
+        "title": "Depuis Heidelberg",
+        "text": "Développé par Paul Breitenfelder, webdesigner et fondateur de Webwing.agency."
+      }
+    ],
+    "cta_title": "Votre site doit bien faire les choses ?",
+    "cta_text": "Webwing.agency crée des sites conformes à la protection des données pour les cabinets médicaux.",
+    "cta_button": "Visiter Webwing.agency"
+  },
+  "contact": {
+    "seo_title": "Contact · DSGVO-Scanner",
+    "seo_description": "Questions, retours ou constat erroné ? Voici comment joindre l’équipe du DSGVO-Scanner.",
+    "eyebrow": "Contact",
+    "title": "Comment pouvons-nous aider ?",
+    "lead": "Nous répondons généralement sous deux jours ouvrés. Nous ne pouvons malheureusement pas fournir de conseil juridique.",
+    "email": {
+      "title": "E-mail",
+      "text": "Questions, retours, partenariats et presse."
+    },
+    "bug": {
+      "title": "Signaler un bug",
+      "text": "Constat erroné ou service manquant ? Le plus rapide est GitHub.",
+      "link": "Ouvrir un ticket sur GitHub →"
+    },
+    "project": {
+      "title": "Projet de site",
+      "text": "Vous voulez corriger les défauts ? Webwing.agency s’en occupe.",
+      "link": "Vers Webwing.agency →"
+    }
+  },
+  "blog": {
+    "seo_title": "Blog : utiliser les services conformément au RGPD · DSGVO-Scanner",
+    "seo_description": "Google Fonts, YouTube, Analytics, Maps et plus : ce que transmet chaque service, ce qui compte juridiquement et comment l’intégrer correctement.",
+    "eyebrow": "Blog",
+    "title": "Utiliser les services conformément au RGPD",
+    "lead": "De Google Fonts à Calendly : ce que transmet chaque service, ce qui compte juridiquement et comment l’intégrer correctement.",
+    "only_german": "Nos articles paraissent d’abord en allemand. Les traductions françaises arrivent bientôt.",
+    "categories": "Catégories",
+    "all": "Tous",
+    "min": "{n} min de lecture",
+    "faq_title": "Questions fréquentes",
+    "breadcrumb": "Fil d’Ariane",
+    "tldr": "En bref",
+    "disclaimer": "Cet article est une information générale et non un conseil juridique. Pour votre cas précis, adressez-vous à un avocat ou à votre délégué à la protection des données.",
+    "cta_title": "Vérifiez maintenant la conformité RGPD de votre site",
+    "cta_text": "Google Fonts, traceurs, bannières de cookies et mentions obligatoires en moins de 30 secondes.",
+    "cta_note": "Gratuit et automatisé. Le résultat est une évaluation technique et non un conseil juridique. Pour une évaluation contraignante, adressez-vous à un avocat ou à votre délégué à la protection des données.",
+    "example": "Exemple",
+    "example_items": [
+      "Google Fonts hébergées localement",
+      "Mentions légales et confidentialité liées",
+      "Bannière de cookies sans bouton « Refuser »"
+    ]
+  }
+}

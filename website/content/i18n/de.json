@@ -1,0 +1,218 @@
+{
+  "name": "Deutsch",
+  "skip": "Zum Inhalt springen",
+  "nav": {
+    "label": "Hauptnavigation",
+    "home": "Home",
+    "about": "Über uns",
+    "blog": "Blog",
+    "contact": "Kontakt",
+    "cta": "Chrome-Erweiterung holen"
+  },
+  "footer": {
+    "theme": "Farbschema umschalten",
+    "language": "Sprache",
+    "legal": "Rechtliches",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz"
+  },
+  "home": {
+    "seo_title": "DSGVO-Check für deine Website · Kostenloser Online-Scanner",
+    "seo_description": "Prüfe deine Website kostenlos auf DSGVO-Konformität: Tracker, Cookies, Google Fonts, Cookie-Banner und Pflichtangaben in unter 30 Sekunden. Ohne Anmeldung.",
+    "eyebrow": "Kostenloser Online-Check",
+    "title": "Ist deine Website DSGVO-konform?",
+    "lead": "Tracker, Cookies, Google Fonts, Cookie-Banner und Pflichtangaben. Geprüft in unter 30 Sekunden.",
+    "field_label": "Website-Adresse",
+    "button": "Jetzt prüfen",
+    "note": "Kostenlos. Ohne Anmeldung. Automatisierte Einschätzung, keine Rechtsberatung.",
+    "chips": [
+      "Über 70 Dienste",
+      "Über 20 Consent-Tools",
+      "Impressum und Datenschutz",
+      "HTTPS und Sicherheits-Header"
+    ],
+    "steps_eyebrow": "So funktioniert’s",
+    "steps_title": "Drei Schritte zum Ergebnis.",
+    "steps": [
+      {
+        "title": "Adresse eingeben",
+        "text": "Wir öffnen deine Seite in einem frischen Browser, wie ein Besucher beim ersten Aufruf."
+      },
+      {
+        "title": "Befunde lesen",
+        "text": "Score, Befunde nach Schwere, Empfehlung und Rechtsgrundlage zu jedem Punkt."
+      },
+      {
+        "title": "Report teilen",
+        "text": "Ein Link genügt. Schick das Ergebnis an deine Agentur oder dein Team."
+      }
+    ],
+    "ext_eyebrow": "Chrome-Erweiterung",
+    "ext_title": "Jede Seite prüfen, direkt im Browser.",
+    "ext_text": "Erstbesuch simulieren, Unterseiten und Logins prüfen, HTML-Bericht exportieren. Die Prüfung läuft komplett lokal.",
+    "ext_img_alt": "Laptop mit geöffnetem DSGVO-Scanner auf einer Handwerker-Website",
+    "blog_title": "Aus dem Blog",
+    "blog_all": "Alle Artikel",
+    "step_label": "Schritt {n}",
+    "visual_loading": "Seite wird im frischen Browser geöffnet …",
+    "visual_button": "Jetzt prüfen",
+    "visual_grade": "Mangelhaft · 34",
+    "visual_rows": [
+      "Google Fonts extern geladen",
+      "Analytics vor Einwilligung",
+      "Banner ohne „Ablehnen“",
+      "Impressum verlinkt"
+    ],
+    "visual_share": "Report teilen",
+    "visual_team": "Dein Team"
+  },
+  "scan": {
+    "noscript": "Der Online-Scanner braucht JavaScript. Alternativ prüft die Chrome-Erweiterung jede Seite direkt im Browser.",
+    "loading": "Deine Seite wird geprüft …",
+    "loading_steps": [
+      "Seite wird im frischen Browser geöffnet",
+      "Geladene Dienste werden erfasst",
+      "Cookies und Banner werden geprüft",
+      "Befunde werden bewertet"
+    ],
+    "error_title": "Prüfung fehlgeschlagen",
+    "error_generic": "Die Seite konnte nicht geprüft werden. Bitte versuche es gleich noch einmal.",
+    "error_empty": "Bitte gib eine Website-Adresse ein, z. B. deine-website.de.",
+    "score_label": "DSGVO-Konformität",
+    "checked_at": "Geprüft am {date}.",
+    "grades": {
+      "good": {
+        "label": "Gut",
+        "text": "Keine gravierenden Probleme erkannt."
+      },
+      "mid": {
+        "label": "Verbesserungswürdig",
+        "text": "Einige Punkte sollten angepasst werden."
+      },
+      "bad": {
+        "label": "Kritisch",
+        "text": "Deutliche Risiken für Abmahnungen oder Bußgelder."
+      }
+    },
+    "counts": {
+      "critical": "Kritisch",
+      "warning": "Warnungen",
+      "info": "Hinweise",
+      "ok": "OK"
+    },
+    "filter_label": "Befunde filtern",
+    "all": "Alle",
+    "recommendation": "Empfehlung",
+    "law": "Grundlage",
+    "consent": {
+      "pending": {
+        "label": "Noch keine Einwilligung vorhanden",
+        "text": "Der Banner war sichtbar. Alles hier Gefundene lud vor jeder Einwilligung."
+      },
+      "stored": {
+        "label": "Entscheidung bereits gespeichert",
+        "text": "Es war bereits eine Einwilligungsentscheidung gespeichert."
+      },
+      "unknown": {
+        "label": "Status unklar",
+        "text": "Ein Consent-Tool ist eingebunden, aber kein offener Banner wurde erkannt."
+      },
+      "none": {
+        "label": "Kein Consent-Tool erkannt",
+        "text": "Es wurde kein Einwilligungsbanner gefunden."
+      }
+    },
+    "lang_note": "",
+    "disclaimer": "Automatisierte Einschätzung anhand der Startseite. Keine Rechtsberatung. Unterseiten, Bereiche hinter Logins und das Verhalten nach der Einwilligung prüft die Chrome-Erweiterung.",
+    "share_title": "Report teilen",
+    "share_text": "Der Link enthält das Ergebnis. Wir speichern nichts auf einem Server.",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "share_badge": "Gescannt mit DSGVO-Scanner",
+    "shared_banner": "Geteilter Report vom {date} · Gescannt mit DSGVO-Scanner",
+    "shared_hint": "Geteilte Links können verändert worden sein. Prüfe die Seite für ein aktuelles Ergebnis selbst.",
+    "rescan": "Jetzt selbst prüfen",
+    "review_title": "Hilft dir der DSGVO-Scanner?",
+    "review_text": "Nutzt du die Erweiterung? Eine Bewertung im Chrome Web Store hilft anderen, das Tool zu finden.",
+    "review_button": "Jetzt bewerten",
+    "review_later": "Später",
+    "ext_title": "Mehr prüfen mit der Erweiterung",
+    "ext_text": "Erstbesuch simulieren, Unterseiten scannen, HTML-Bericht exportieren.",
+    "ext_link": "Chrome-Erweiterung holen",
+    "related": "Passende Artikel",
+    "again": "Erneut prüfen"
+  },
+  "about": {
+    "seo_title": "Über uns · DSGVO-Scanner",
+    "seo_description": "Der DSGVO-Scanner ist ein kostenloses, quelloffenes Werkzeug von Paul Breitenfelder aus Heidelberg. Ohne Cookies, ohne Tracking.",
+    "eyebrow": "Über uns",
+    "title": "Datenschutz prüfen sollte nichts kosten.",
+    "text": [
+      "Der DSGVO-Scanner entstand aus der täglichen Arbeit an Websites. Fast jede neue Kundenseite hatte dieselben Fehler: extern geladene Schriften, Tracker vor der Einwilligung, fehlende Pflichtlinks.",
+      "Also habe ich ein Werkzeug gebaut, das diese Fehler in Sekunden zeigt. Kostenlos, quelloffen und ohne Tracking."
+    ],
+    "photo_alt": "Paul Breitenfelder",
+    "cards": [
+      {
+        "title": "Open Source",
+        "text": "Der Code steht unter GPL-3.0 auf GitHub. Jeder kann nachprüfen, was geprüft wird."
+      },
+      {
+        "title": "Ohne Tracking",
+        "text": "Keine Cookies, keine Profile. Wir zählen Seitenaufrufe nur anonym und cookielos."
+      },
+      {
+        "title": "Aus Heidelberg",
+        "text": "Entwickelt von Paul Breitenfelder, Webdesigner und Gründer von Webwing.agency."
+      }
+    ],
+    "cta_title": "Deine Website soll es besser machen?",
+    "cta_text": "Webwing.agency baut datenschutzkonforme Websites für Arztpraxen.",
+    "cta_button": "Webwing.agency besuchen"
+  },
+  "contact": {
+    "seo_title": "Kontakt · DSGVO-Scanner",
+    "seo_description": "Fragen, Feedback oder ein falscher Befund? So erreichst du das Team hinter dem DSGVO-Scanner.",
+    "eyebrow": "Kontakt",
+    "title": "Wie können wir helfen?",
+    "lead": "Wir antworten in der Regel innerhalb von zwei Werktagen. Rechtsberatung können wir leider nicht leisten.",
+    "email": {
+      "title": "E-Mail",
+      "text": "Fragen, Feedback, Kooperationen und Presse."
+    },
+    "bug": {
+      "title": "Fehler melden",
+      "text": "Falscher Befund oder ein Dienst fehlt? Am schnellsten über GitHub.",
+      "link": "Issue auf GitHub öffnen →"
+    },
+    "project": {
+      "title": "Website-Projekt",
+      "text": "Du willst die Mängel beheben lassen? Webwing.agency übernimmt das.",
+      "link": "Zu Webwing.agency →"
+    }
+  },
+  "blog": {
+    "seo_title": "Blog: Dienste DSGVO-konform einsetzen · DSGVO-Scanner",
+    "seo_description": "Google Fonts, YouTube, Analytics, Maps und mehr: Was jeder Dienst überträgt, worauf es rechtlich ankommt und wie du ihn sauber einbindest.",
+    "eyebrow": "Blog",
+    "title": "Dienste DSGVO-konform einsetzen",
+    "lead": "Von Google Fonts bis Calendly: Was jeder Dienst überträgt, worauf es rechtlich ankommt und wie du ihn sauber einbindest.",
+    "only_german": "",
+    "categories": "Kategorien",
+    "all": "Alle",
+    "min": "{n} Min. Lesezeit",
+    "faq_title": "Häufige Fragen",
+    "breadcrumb": "Brotkrumen",
+    "tldr": "Kurz gesagt",
+    "disclaimer": "Dieser Artikel ist eine allgemeine Information und keine Rechtsberatung. Für deinen konkreten Fall wende dich an eine Anwältin, einen Anwalt oder deinen Datenschutzbeauftragten.",
+    "cta_title": "Prüfe jetzt deine Website auf DSGVO-Konformität",
+    "cta_text": "Google Fonts, Tracker, Cookie-Banner und Pflichtangaben in unter 30 Sekunden.",
+    "cta_note": "Kostenlos und automatisiert. Das Ergebnis ist eine technische Einschätzung und keine Rechtsberatung. Für eine verbindliche Bewertung wende dich an eine Anwältin, einen Anwalt oder deinen Datenschutzbeauftragten.",
+    "example": "Beispiel",
+    "example_items": [
+      "Google Fonts lokal gehostet",
+      "Impressum und Datenschutz verlinkt",
+      "Cookie-Banner ohne „Ablehnen“-Button"
+    ]
+  }
+}
