@@ -1,8 +1,4 @@
 {
-  "seo": {
-    "titel": "DSGVO-Scanner · Chrome-Erweiterung",
-    "beschreibung": "Prüfe jede Website auf DSGVO-Konformität. Finde mit einem Klick Tracker, Cookies und fehlende Pflichtangaben. Kostenlos. Ohne Tracking."
-  },
   "hero": {
     "eyebrow": "DSGVO-Scanner Chrome-Erweiterung",
     "titel": "Prüfe jede Website auf DSGVO-Konformität.",
@@ -56,5 +52,9 @@
     "titel": "Bereit für den ersten Scan?",
     "text": "Installieren. Klicken. Fertig.",
     "button": "Jetzt ausprobieren"
+  },
+  "seo": {
+    "titel": "DSGVO-Scanner Online-Tool | Überprüfe jede Website auf Datenschutz-Konformität | Kostenlos und Schnell",
+    "beschreibung": "Prüfe jede Website auf DSGVO-Konformität. Finde mit einem Klick Tracker, Cookies und fehlende Pflichtangaben. Kostenlos. Ohne Tracking."
   }
 }
