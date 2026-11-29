@@ -141,6 +141,7 @@ h2 { font-size: 32px; font-weight: 650; }
 .card p { margin-top: 8px; color: var(--muted); font-size: 15px; }
 
 /* Demo-Video, selbst gehostet */
+.video-section { text-align: center; }
 .video-frame {
   margin-top: 40px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
   box-shadow: var(--shadow-lg); background: hsl(216 30% 10%);
