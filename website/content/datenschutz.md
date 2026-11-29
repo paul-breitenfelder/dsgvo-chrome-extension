@@ -6,88 +6,137 @@ stand: November 2026
 
 Diese Website setzt keine Cookies. Es gibt kein Tracking und keine Analyse-Tools. Schriften und Bilder liegen auf dem eigenen Server.
 
-Die Erweiterung arbeitet vollständig lokal in Ihrem Browser. Sie überträgt keine Daten an mich oder an Dritte.
+Die Erweiterung prüft Websites lokal in Ihrem Browser. Die Prüfergebnisse gehen weder an mich noch an Analyse- oder Werbedienste. Ich habe keinen Zugriff darauf.
+
+Einige Funktionen stellen trotzdem Verbindungen zu anderen Servern her. Das sind die geprüfte Website selbst, beim Spenden Ko-fi und bei der Installation Google. Details stehen unten.
 
 ## 3. Diese Website
 
 ### Hosting
 
-Die Website wird bei Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA gehostet. Beim Aufruf verarbeitet Vercel technisch notwendige Daten. Dazu gehören Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Seite, der Browser und die zuvor besuchte Seite. Diese Daten dienen der Auslieferung und der Sicherheit der Website.
+Die Website wird bei Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA gehostet. Bei jedem Aufruf verarbeitet Vercel technisch notwendige Verbindungsdaten. Dazu gehören Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Seite, Ihr Browser und gegebenenfalls die zuvor besuchte Seite. Diese Daten dienen der Auslieferung und der Sicherheit der Website, etwa der Abwehr von Angriffen.
 
-Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist ein sicherer und stabiler Betrieb. Mit Vercel besteht ein Vertrag zur Auftragsverarbeitung. Vercel ist unter dem EU-US Data Privacy Framework zertifiziert. Für die Übermittlung in die USA gilt damit der Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO).
+Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist ein sicherer und stabiler Betrieb der Website.
+
+Vercel verarbeitet diese Daten als mein Auftragsverarbeiter auf Grundlage eines Vertrags zur Auftragsverarbeitung (Art. 28 DSGVO). Vercel Inc. ist unter dem EU-US Data Privacy Framework zertifiziert. Für die Übermittlung in die USA gilt damit der Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Der Vertrag enthält zusätzlich die EU-Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO).
+
+Ich selbst speichere keine Zugriffsprotokolle und werte keine aus. Vercel löscht die Verbindungsdaten, sobald sie für Auslieferung und Sicherheit nicht mehr nötig sind. Die genauen Fristen legt Vercel fest.
 
 ### Cookies und Tracking
 
-Die Website setzt keine Cookies und speichert nichts in Ihrem Browser. Es gibt keine Analyse-Tools, keine Werbung und keine eingebetteten Inhalte von Dritten.
+Die Website setzt keine Cookies und speichert nichts in Ihrem Browser. Es gibt keine Analyse-Tools, keine Werbung und keine eingebetteten Inhalte von Dritten. Ein Zugriff auf Ihr Endgerät im Sinne von § 25 TDDDG findet nicht statt.
 
 ### Links zum Chrome Web Store
 
-Die Schaltflächen „Jetzt ausprobieren“ führen zum Chrome Web Store von Google. Erst nach dem Klick werden Daten an Google übertragen. Dort gilt die Datenschutzerklärung von Google: [policies.google.com/privacy](https://policies.google.com/privacy).
+Die Schaltflächen „Jetzt ausprobieren“ führen zum Chrome Web Store von Google. Erst nach dem Klick werden Daten an Google übertragen. Ab dann ist Google verantwortlich. Es gilt die Datenschutzerklärung von Google: [policies.google.com/privacy](https://policies.google.com/privacy).
 
 ## 4. Die Erweiterung
 
-### Welche Daten verarbeitet werden
+### Wer die Daten verarbeitet
 
-Die Erweiterung wird nur aktiv, wenn Sie auf ihr Symbol klicken oder eine Funktion auslösen. Dann liest sie aus der geöffneten Webseite:
+Die Erweiterung läuft auf Ihrem Gerät. Sie wird nur aktiv, wenn Sie auf ihr Symbol klicken oder eine Funktion auslösen. Alle Prüfdaten bleiben in Ihrem Browser. Ich erhalte sie nicht, speichere sie nicht und kann sie nicht einsehen. Es gibt keinen Server der Erweiterung.
+
+Auch wenn keine Daten übertragen werden, können die geprüften Informationen im Einzelfall personenbezogen sein. Eine Adresse oder ein Cookie-Name kann zum Beispiel auf ein Nutzerkonto hinweisen. Diese Informationen verarbeitet die Erweiterung nur auf Ihrem Gerät und nur für die Prüfung.
+
+### Welche Daten bei einer Prüfung gelesen werden
+
+Nach Ihrem Klick liest die Erweiterung aus der geöffneten Seite:
 
 - Adresse und Titel der Seite
 - die Adressen geladener Ressourcen wie Skripte, Schriften, Bilder und eingebettete Inhalte
 - Texte und Schaltflächen eines Cookie-Banners sowie Links zu Impressum und Datenschutz
 - den Aufbau von Formularen, also Feldtypen und Feldnamen. Eingegebene Werte werden nicht gelesen.
-- die Namen der Cookies und die Namen der Einträge im Browser-Speicher dieser Seite
-- die HTTP-Header der Seite. Dazu ruft Ihr Browser die Seite einmal erneut ab.
+- die Namen der Cookies, die die Seite selbst lesen kann. Die Inhalte werden nicht gelesen.
+- die Namen der Einträge im lokalen Speicher und im Sitzungsspeicher der Seite. Die Inhalte werden nicht gelesen.
+- die HTTP-Header der Seite
 
-Bei der Funktion „Erweiterte Analyse“ liest die Erweiterung nach Ihrer Zustimmung zusätzlich alle Cookies der geprüften Domain und der erkannten Drittanbieter. Ausgewertet werden Name, Domain, Pfad und Eigenschaften. Cookie-Inhalte werden weder ausgewertet noch gespeichert.
+Für die HTTP-Header ruft Ihr Browser die geprüfte Seite einmal erneut ab. Dabei erhält deren Server die üblichen Verbindungsdaten, etwa Ihre IP-Adresse, und die Cookies, die Ihr Browser für diese Seite ohnehin mitsendet. Es ist derselbe Vorgang wie ein normales Neuladen. Auf die Verarbeitung durch die Betreiber der geprüften Website habe ich keinen Einfluss.
 
-Alle Daten werden nur in Ihrem Browser verarbeitet. Sie verlassen Ihr Gerät nicht.
+### Erweiterte Analyse
 
-### Speicherung
+Diese Funktion liest zusätzlich alle Cookies der geprüften Domain und der erkannten Drittanbieter. Dafür fragt Chrome Sie vorher um Erlaubnis für genau diese Domains. Übernommen werden nur Name, Domain, Pfad und Sicherheitsmerkmale der Cookies. Die Cookie-Inhalte werden weder ausgewertet noch gespeichert.
 
-Die Erweiterung speichert nichts dauerhaft. Sie nutzt nur den Sitzungsspeicher des Browsers. Dieser wird beim Schließen des Browsers gelöscht. Dort liegen:
-
-- das letzte Prüfergebnis je Tab. Es enthält Adresse, Befunde, Drittanbieter-Domains, Cookie-Namen und Speicher-Schlüssel. Lädt die Seite neu, wird neu geprüft.
-- ein kurzer Vermerk zu einer angeforderten Aktion. Er wird nach der Berechtigungsabfrage gelöscht.
-
-Einen Bericht gibt es nur, wenn Sie ihn selbst exportieren oder kopieren.
+Die Erlaubnis bleibt in Chrome bestehen, bis Sie sie widerrufen. Das geht jederzeit über das Erweiterungsmenü in Chrome oder unter chrome://extensions.
 
 ### Erstbesuch simulieren
 
-Nach Ihrer Bestätigung löscht die Erweiterung die Cookies der geprüften Domain und der erkannten Drittanbieter. Außerdem löscht sie den Browser-Speicher der geprüften Seite und lädt sie neu. Dadurch werden Sie dort eventuell abgemeldet. Gelöschte Daten werden nicht übertragen.
+Diese Funktion zeigt, was eine Website vor der Einwilligung lädt. Sie startet erst nach einem zweiten Klick zur Bestätigung („Cookies löschen & neu laden?“). Dann passiert Folgendes:
+
+- Alle Cookies der geprüften Domain und der erkannten Drittanbieter-Domains werden gelöscht. Das betrifft bis zu 60 Domains.
+- Der lokale Speicher und der Sitzungsspeicher der geprüften Seite werden geleert. Andere Speicher wie IndexedDB, Cache und Service Worker bleiben unverändert.
+- Die Seite wird ohne Cache neu geladen und erneut geprüft.
+
+Dadurch werden Sie auf der geprüften Seite abgemeldet. Auch bei erkannten Drittanbietern können Sie abgemeldet werden, etwa bei Google, YouTube oder Facebook, wenn deren Dienste auf der Seite eingebunden sind. Gespeicherte Einstellungen dieser Seiten gehen verloren. Gelöschte Daten werden nicht übertragen und lassen sich nicht wiederherstellen. Beim Neuladen erhält der Server der geprüften Seite die üblichen Verbindungsdaten.
+
+### Speicherung in der Erweiterung
+
+Die Erweiterung speichert nichts dauerhaft. Sie nutzt nur den Sitzungsspeicher von Chrome. Dieser wird beim Beenden des Browsers gelöscht. Dort liegen:
+
+- das letzte Prüfergebnis je Tab: Adresse, Befunde, Drittanbieter-Domains, Cookie-Namen mit Metadaten und Namen der Speichereinträge. Lädt die Seite neu, wird neu geprüft.
+- ein kurzer Vermerk zu einer angeforderten Aktion. Er wird nach der Berechtigungsabfrage gelöscht.
+
+Einen Bericht gibt es nur, wenn Sie ihn selbst als Datei exportieren oder in die Zwischenablage kopieren. Was Sie damit tun, entscheiden Sie.
 
 ### Berechtigungen
 
-| Berechtigung | Zweck |
-| --- | --- |
-| `activeTab` | Zugriff auf den aktuellen Tab, nur nach Klick auf das Symbol |
-| `scripting` | Ausführen der Prüfung in der geöffneten Seite |
-| `cookies` | Cookie-Namen lesen und bei „Erstbesuch simulieren“ Cookies löschen |
-| `storage` | Prüfergebnis und angeforderte Aktion bis zum Schließen des Browsers merken |
-| Website-Zugriff (optional) | Nur für „Erweiterte Analyse“ und „Erstbesuch simulieren“. Wird einzeln angefragt und lässt sich in Chrome jederzeit widerrufen. |
-
-### Spenden über Ko-fi
-
-„Tool unterstützen“ lädt das Spendenformular von Ko-fi Labs Limited, Vereinigtes Königreich, im Fenster der Erweiterung. Erst nach dem Klick werden Daten an Ko-fi übertragen, zum Beispiel Ihre IP-Adresse. Ko-fi kann dabei Cookies setzen. Es gilt deren Datenschutzerklärung: [more.ko-fi.com/privacy](https://more.ko-fi.com/privacy). Wenn Sie spenden, erhalte ich Ihre Angaben wie Anzeigename, E-Mail-Adresse, Nachricht und Betrag. Ich nutze sie nur zur Abwicklung und Dokumentation. Ich bewahre sie auf, solange das Steuerrecht es verlangt (Art. 6 Abs. 1 lit. b und c DSGVO).
-
-### Chrome Web Store
-
-Installation und Updates laufen über Google. Dafür gilt die Datenschutzerklärung von Google. Ich erhalte nur zusammengefasste Zahlen, etwa die Anzahl der Installationen.
+| Berechtigung | Wofür | Wann |
+| --- | --- | --- |
+| `activeTab` | Zugriff auf den aktuellen Tab | nur nach Klick auf das Symbol |
+| `scripting` | Prüfung in der geöffneten Seite ausführen | nur nach Klick auf das Symbol |
+| `cookies` | Cookie-Namen lesen, bei „Erstbesuch simulieren“ Cookies löschen | nur bei der jeweiligen Funktion |
+| `storage` | Prüfergebnis und angeforderte Aktion bis zum Beenden des Browsers merken | bei jeder Prüfung |
+| Websitezugriff (optional) | „Erweiterte Analyse“ und „Erstbesuch simulieren“ | nur nach Ihrer Erlaubnis in Chrome, je Domain |
 
 ### Rechtsgrundlage
 
-Die Prüfung läuft auf Ihrem Gerät und auf Ihre Veranlassung. Ich erhalte dabei keine Daten. Soweit personenbezogene Daten verarbeitet werden, dient das der gewünschten Funktion (Art. 6 Abs. 1 lit. b DSGVO). Der Zugriff auf Ihren Browser ist dafür unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).
+Die Erweiterung verarbeitet Daten nur auf Ihrem Gerät und nur, wenn Sie eine Funktion auslösen. Ich erhalte dabei keine personenbezogenen Daten. Eine Verarbeitung durch mich findet nicht statt.
 
-### Chrome Web Store User Data Policy
+Für den Zugriff auf Informationen in Ihrem Browser gilt § 25 TDDDG. Die Erweiterung greift nur auf das zu, was für die jeweils von Ihnen ausgelöste Funktion unbedingt erforderlich ist (§ 25 Abs. 2 Nr. 2 TDDDG):
 
-Die Erweiterung hält die Chrome Web Store User Data Policy ein, einschließlich der Limited-Use-Anforderungen. Daten dienen nur der Prüffunktion. Sie werden nicht übertragen und nicht für Werbung genutzt.
+- Prüfung: Lesen der geöffneten Seite und der Namen ihrer Cookies und Speichereinträge
+- Erweiterte Analyse: Lesen der Cookie-Metadaten der geprüften Domains
+- Erstbesuch simulieren: Löschen der beschriebenen Cookies und Speicher
+
+Die Chrome-Berechtigungsabfrage ist eine technische Freigabe. Sie ersetzt diese Information nicht.
+
+## 5. Spenden über Ko-fi
+
+„Tool unterstützen“ lädt das Spendenformular von Ko-fi Labs Limited, Vereinigtes Königreich, im Fenster der Erweiterung. Erst nach dem Klick werden Daten an Ko-fi übertragen, zum Beispiel Ihre IP-Adresse. Ko-fi kann dabei Cookies setzen. Für alles, was im Formular und bei der Zahlung passiert, ist Ko-fi selbst verantwortlich. Die Zahlung wickeln Ko-fi und dessen Zahlungsdienstleister ab. Es gilt die Datenschutzerklärung von Ko-fi: [more.ko-fi.com/privacy](https://more.ko-fi.com/privacy). Für das Vereinigte Königreich besteht ein Angemessenheitsbeschluss der EU-Kommission.
+
+Wenn Sie spenden, übermittelt Ko-fi mir Ihren Anzeigenamen, den Betrag und, falls angegeben, Ihre E-Mail-Adresse und Ihre Nachricht. Ich nutze diese Angaben für die Abwicklung, für Rückfragen und für meine Buchhaltung (Art. 6 Abs. 1 lit. b und c DSGVO).
+
+- Betrag, Datum und Name bewahre ich als Buchungsbeleg auf, solange das Steuerrecht es verlangt (§ 147 Abgabenordnung, derzeit acht Jahre).
+- Nachricht und E-Mail-Adresse lösche ich, sobald ich sie nicht mehr brauche, spätestens nach einem Jahr. Sie sind kein Teil des Buchungsbelegs.
+
+## 6. Empfänger im Überblick
+
+| Empfänger | Wann | Rolle |
+| --- | --- | --- |
+| Vercel Inc., USA | beim Aufruf dieser Website | Auftragsverarbeiter |
+| Google Ireland Ltd. / Google LLC | bei Klick auf „Jetzt ausprobieren“ und bei Installation und Updates | eigener Verantwortlicher |
+| Ko-fi Labs Ltd., Vereinigtes Königreich | bei Klick auf „Tool unterstützen“ | eigener Verantwortlicher |
+| Betreiber der geprüften Website | beim erneuten Abruf für die Header-Prüfung und bei „Erstbesuch simulieren“ | eigener Verantwortlicher |
+
+Darüber hinaus gebe ich keine Daten weiter. Ich verkaufe keine Daten und nutze sie nicht für Werbung.
+
+## 7. Chrome Web Store User Data Policy
+
+Die Erweiterung hält die Chrome Web Store User Data Policy ein, einschließlich der Limited-Use-Anforderungen. Daten dienen nur der Prüffunktion. Sie werden nicht übertragen, nicht verkauft und nicht für Werbung genutzt. Installation und Updates laufen über Google. Dafür gilt die Datenschutzerklärung von Google. Ich erhalte von Google nur zusammengefasste Zahlen, etwa die Anzahl der Installationen.
 
 <p lang="en">The use of information received by this extension adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
 
-## 5. Ihre Rechte
+## 8. Ihre Rechte
 
-Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Schreiben Sie mir dazu an die oben genannte Adresse.
+Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Schreiben Sie mir dazu an die oben genannte Adresse.
 
-Sie können sich bei einer Aufsichtsbehörde beschweren. Für mich zuständig ist der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Lautenschlagerstraße 20, 70173 Stuttgart.
+**Widerspruch:** Verarbeite ich Daten auf Grundlage berechtigter Interessen (Art. 6 Abs. 1 lit. f DSGVO), können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO).
 
-## 6. Änderungen
+**Widerruf:** Eine Einwilligung hole ich derzeit nicht ein. Stütze ich eine Verarbeitung künftig auf Ihre Einwilligung, können Sie diese jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO). Die bis dahin erfolgte Verarbeitung bleibt rechtmäßig.
+
+**Beschwerde:** Sie können sich bei einer Aufsichtsbehörde beschweren (Art. 77 DSGVO). Für mich zuständig ist der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Lautenschlagerstraße 20, 70173 Stuttgart.
+
+Eine Pflicht, mir Daten bereitzustellen, besteht nicht. Automatisierte Entscheidungen oder Profiling finden nicht statt.
+
+## 9. Änderungen
 
 Ändern sich Website oder Erweiterung, passe ich diese Erklärung an. Es gilt die hier veröffentlichte Fassung.
