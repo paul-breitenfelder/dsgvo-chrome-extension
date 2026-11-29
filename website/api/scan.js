@@ -68,7 +68,7 @@ function rateLimited(ip) {
 // ------------------------------------------------------------ Browser
 async function launch() {
   if (process.env.CHROME_PATH) {
-    return puppeteer.launch({ executablePath: process.env.CHROME_PATH, headless: true, args: ['--no-sandbox'] });
+    return puppeteer.launch({ executablePath: process.env.CHROME_PATH, headless: true, args: ['--no-sandbox', ...(process.env.CHROME_ARGS || '').split('|').filter(Boolean)] });
   }
   return puppeteer.launch({
     args: chromium.args,

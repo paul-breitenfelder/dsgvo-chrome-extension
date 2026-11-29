@@ -149,6 +149,7 @@ function showLoading(host) {
   const step = h('p', { class: 'muted' }, S.loading_steps[0]);
   results.replaceChildren(h('div', { class: 'wrap' }, h('div', { class: 'panel loading', role: 'status' }, h('span', { class: 'spinner', 'aria-hidden': 'true' }), h('div', {}, h('p', { class: 'h3' }, `${S.loading} ${host}`), step))));
   results.hidden = false;
+  results.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
   const timer = setInterval(() => { i = (i + 1) % S.loading_steps.length; step.textContent = S.loading_steps[i]; }, 4500);
   return () => clearInterval(timer);
 }
