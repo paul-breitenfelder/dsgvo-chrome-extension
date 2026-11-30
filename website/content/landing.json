@@ -42,7 +42,7 @@
       },
       {
         "titel": "Bericht exportieren",
-        "text": "Speichere das Ergebnis als HTML oder in der Zwischenablage. Teile es mit deinem Team, damit es sich an die Arbeit machen."
+        "text": "Speichere das Ergebnis als HTML oder in der Zwischenablage. Teile es mit deinem Team, damit es sich an die Arbeit machen kann."
       }
     ]
   },
@@ -50,7 +50,7 @@
     "bild": "/img/laptop-mockup.jpg",
     "bild_alt": "Laptop mit geöffnetem DSGVO-Scanner auf einer Handwerker-Website",
     "titel": "Bereit für den ersten Scan?",
-    "text": "Installieren. Klicken. Fertig.",
+    "text": "Installieren. Oben rechts klicken. Fertig.",
     "button": "Jetzt ausprobieren"
   },
   "seo": {
