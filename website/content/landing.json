@@ -24,7 +24,7 @@
       },
       {
         "titel": "Daten bleiben bei dir",
-        "text": "Kein Server. Kein Tracking. Die Prüfung läuft komplett in deinem Browser."
+        "text": "Bei uns gibt es weder einen Server noch Tracking. Die Prüfung läuft komplett in deinem Browser. Wir erheben keinerlei Daten von dir."
       }
     ]
   },
@@ -42,7 +42,7 @@
       },
       {
         "titel": "Bericht exportieren",
-        "text": "Speichere das Ergebnis als HTML oder in der Zwischenablage. Teile es mit deinem Team, damit sie sich an die Arbeit machen."
+        "text": "Speichere das Ergebnis als HTML oder in der Zwischenablage. Teile es mit deinem Team, damit es sich an die Arbeit machen."
       }
     ]
   },
