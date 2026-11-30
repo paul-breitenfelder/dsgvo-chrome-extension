@@ -1,7 +1,7 @@
 {
   "hero": {
     "eyebrow": "DSGVO-Scanner Chrome-Erweiterung",
-    "titel": "Prüfe jede Website auf DSGVO-Konformität.",
+    "titel": "Prüfe deine Website auf Datenschutzrisiken.",
     "text": "Finde mit einem Klick Tracker, Cookies und fehlende Pflichtangaben.",
     "button": "Jetzt ausprobieren",
     "hinweis": "Kostenlos. Ohne Tracking."
@@ -19,8 +19,8 @@
         "text": "Du erhältst in Windeseile einen präzisen Überblick der Datenschutz-Mängel einer Seite samt passenden Problemlösungs-Empfehlungen."
       },
       {
-        "titel": "Abmahnungen vermeiden",
-        "text": "Das Tool hilft dir, typische Fehler zu vermeiden. So ersparst du dir teure Abmahnungen und Imageverlust."
+        "titel": "Fehler vermeiden",
+        "text": "Das Tool hilft dir, typische Fehler zu vermeiden. Das kann dir teure Abmahnungen ersparen. Das Tool stellt allerdings keine Rechtsberatung dar. Bei kritschen Fragen Datenschutzexpert*in oder Anwält*in heranziehen."
       },
       {
         "titel": "Daten bleiben bei dir",
