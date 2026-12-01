@@ -73,13 +73,6 @@ collections:
               - { name: titel, label: "Überschrift", widget: string }
               - { name: text, label: "Text", widget: string }
               - { name: button, label: "Button-Text", widget: string }
-          - name: seo
-            label: Suchmaschinen
-            widget: object
-            collapsed: true
-            fields:
-              - { name: titel, label: "Seitentitel", widget: string }
-              - { name: beschreibung, label: "Beschreibung", widget: text, hint: "Etwa 150 Zeichen." }
 
       - name: datenschutz
         label: Datenschutzerklärung
@@ -112,3 +105,4 @@ collections:
         fields:
           - { name: store_url, label: "Link zum Chrome Web Store", widget: string, hint: "Gilt für alle „Jetzt ausprobieren“-Buttons. Nach der Freischaltung durch die Store-Seite ersetzen." }
           - { name: copyright, label: "Copyright im Footer", widget: string }
+          - { name: ga_id, label: "Google-Analytics-Mess-ID", widget: string, required: false, hint: "Format G-XXXXXXXXXX. Leer = kein Analytics, kein Banner. Vorher den Abschnitt aus content/vorlagen/datenschutz-google-analytics.md in die Datenschutzerklärung übernehmen, sonst bricht der Build ab." }

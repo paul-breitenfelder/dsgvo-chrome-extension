@@ -85,6 +85,7 @@ async function runScan(text = 'Seite wird analysiert …') {
     saveCache(raw, state.report);
     await holdLoading();
     render(state.report);
+    maybeAskForRating();
   } catch (e) {
     console.error(e);
     await holdLoading();
@@ -346,6 +347,58 @@ function initDonate() {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !view.classList.contains('hidden')) close(); });
 }
 
+// ---------------------------------------------------------------- Bewertung & Teilen nach dem ersten erfolgreichen Scan
+// Erscheint genau einmal. Gespeichert wird nur der Vermerk „rateAsked“ in chrome.storage.local, ohne Bezug
+// zu geprüften Seiten. Daten gehen erst an Google, wenn „Bewerten“ oder ein geteilter Link geöffnet wird.
+const RATE_KEY = 'rateAsked';
+let rateTimer;
+
+async function maybeAskForRating() {
+  try {
+    const { [RATE_KEY]: asked } = await chrome.storage.local.get(RATE_KEY);
+    if (asked) return;
+  } catch (e) {
+    return;
+  }
+  clearTimeout(rateTimer);
+  rateTimer = setTimeout(async () => {
+    if (state.busy || !$('#donate-view').classList.contains('hidden')) return;
+    await chrome.storage.local.set({ [RATE_KEY]: Date.now() }).catch(() => null);
+    $('#rate-view').classList.remove('hidden');
+    $('#btn-rate').focus();
+  }, CONFIG.store.promptDelay);
+}
+
+function closeRating() {
+  $('#rate-view').classList.add('hidden');
+}
+
+async function shareTool() {
+  const data = { title: 'DSGVO-Scanner', text: CONFIG.store.shareText, url: CONFIG.store.share };
+  if (navigator.share) {
+    try {
+      await navigator.share(data);
+      return;
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(`${data.text} ${data.url}`);
+    toast('Link kopiert – schick ihn an deine Freunde.');
+  } catch (e) {
+    toast('Kopieren fehlgeschlagen.');
+  }
+}
+
+function initRating() {
+  $('#btn-rate').href = CONFIG.store.reviews;
+  $('#btn-rate').addEventListener('click', () => setTimeout(closeRating, 300));
+  $('#btn-share').addEventListener('click', shareTool);
+  $('#btn-rate-close').addEventListener('click', closeRating);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#rate-view').classList.contains('hidden')) closeRating(); });
+}
+
 // ---------------------------------------------------------------- Init
 function bind() {
   $('#btn-rescan').addEventListener('click', () => !state.busy && runScan());
@@ -374,6 +427,7 @@ function bind() {
   $('#btn-export').addEventListener('click', exportHTML);
   $('#btn-copy').addEventListener('click', copyText);
   initDonate();
+  initRating();
 }
 
 async function init() {

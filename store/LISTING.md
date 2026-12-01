@@ -4,10 +4,10 @@ Texte zum Kopieren in das Developer Dashboard. Bilder liegen in diesem Ordner.
 
 ## Store-Eintrag
 
-**Name** (kommt aus `manifest.json`)
+**Name** (kommt aus `manifest.json`, 74 von maximal 75 Zeichen; Kurzname `short_name`: DSGVO-Scanner)
 
 ```
-DSGVO-Scanner
+DSGVO-Scanner – Cookies, Tracking und Datenschutzrisiken kostenlos scannen
 ```
 
 **Kurzbeschreibung** (kommt aus `manifest.json`, 109 von 132 Zeichen)
@@ -103,7 +103,7 @@ Liest die Namen der Cookies der geprüften Seite und ordnet sie ein. Bei „Erst
 storage
 
 ```
-Speichert das letzte Prüfergebnis je Tab im Sitzungsspeicher. So muss beim erneuten Öffnen nicht neu geprüft werden. Der Speicher wird beim Schließen des Browsers gelöscht.
+Speichert das letzte Prüfergebnis je Tab im Sitzungsspeicher. So muss beim erneuten Öffnen nicht neu geprüft werden. Der Speicher wird beim Schließen des Browsers gelöscht. Dauerhaft gespeichert wird nur ein Vermerk, dass die Bitte um eine Bewertung bereits angezeigt wurde.
 ```
 
 Host-Berechtigung (optional, `*://*/*`)

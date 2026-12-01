@@ -16,6 +16,22 @@ need(allgemein, ['store_url', 'copyright'], 'Allgemein');
 need(landing, ['hero.titel', 'hero.button', 'nutzen.titel', 'funktionen.titel', 'cta.titel', 'cta.bild', 'cta.bild_alt'], 'Landingpage');
 if (!/^https:\/\//.test(allgemein.store_url)) throw new Error('Allgemein: Store-Link muss mit https:// beginnen');
 
+// Google Analytics: nur aktiv, wenn eine Mess-ID eingetragen ist. Dann muss die Datenschutzerklärung GA beschreiben
+// (Textvorlage: content/vorlagen/datenschutz-google-analytics.md).
+const gaId = String(allgemein.ga_id ?? '').trim();
+if (gaId && !/^G-[A-Z0-9]+$/.test(gaId)) throw new Error('Allgemein: Google-Analytics-Mess-ID muss wie „G-XXXXXXXXXX“ aussehen');
+if (gaId && !/Google Analytics/.test(ds.content)) throw new Error('Datenschutz: Google Analytics ist eingetragen, aber nicht in der Datenschutzerklärung beschrieben. Abschnitt aus content/vorlagen/datenschutz-google-analytics.md übernehmen.');
+
+// Store-Links mit UTM-Parametern. Der Chrome Web Store reicht utm_source/medium/campaign an seine
+// Google-Analytics-Property weiter; so lassen sich Installationen der Website und dem Button zuordnen.
+const storeLink = (pos) => {
+  const u = new URL(allgemein.store_url);
+  u.searchParams.set('utm_source', 'website');
+  u.searchParams.set('utm_medium', 'landingpage');
+  u.searchParams.set('utm_campaign', pos);
+  return u.toString();
+};
+
 rmSync('dist', { recursive: true, force: true });
 cpSync('site', 'dist', { recursive: true });
 mkdirSync('dist/fonts', { recursive: true });
@@ -40,7 +56,7 @@ const karten = (key) => (landing[key].karten || []).map((k, i) => `          <di
 const lines = [anbieter.firma, anbieter.firma ? `Inhaber: ${anbieter.inhaber}` : anbieter.inhaber, anbieter.strasse, anbieter.plz_ort, anbieter.land].filter(Boolean).map(esc);
 const mail = `<a href="mailto:${esc(anbieter.email)}">${esc(anbieter.email)}</a>`;
 
-const data = { ...allgemein, ...landing, stand: ds.data.stand ?? '' };
+const data = { ...allgemein, ...landing, stand: ds.data.stand ?? '', store_link: { header: storeLink('header'), hero: storeLink('hero'), cta: storeLink('cta') } };
 const lookup = (path) => path.split('.').reduce((o, p) => o?.[p], data);
 
 const fill = (file, blocks = {}) => {
@@ -67,4 +83,24 @@ fill('dist/datenschutz.html', {
   VERANTWORTLICHER: `<address>\n        ${[...lines, `E-Mail: ${mail}`].join('<br>\n        ')}\n      </address>`,
   INHALT: marked.parse(ds.content, { gfm: true }),
 });
+// Einwilligungsbanner und GA-Skript nur bei eingetragener Mess-ID
+const CONSENT = `  <div id="consent" class="consent" role="dialog" aria-label="Einwilligung in Google Analytics" hidden>
+    <p>Darf ich mit Google Analytics messen, wie diese Seite genutzt wird? Dabei setzt Google Cookies und überträgt Daten auch in die USA. Ohne deine Zustimmung wird nichts geladen. Du kannst die Entscheidung jederzeit unter „Cookie-Einstellungen“ ändern. <a href="/datenschutz#google-analytics">Mehr erfahren</a></p>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-sm btn-quiet" data-consent="deny">Ablehnen</button>
+      <button type="button" class="btn btn-sm btn-quiet" data-consent="accept">Akzeptieren</button>
+    </div>
+  </div>
+`;
+for (const f of ['dist/index.html', 'dist/impressum.html', 'dist/datenschutz.html']) {
+  let s = readFileSync(f, 'utf8');
+  if (gaId) {
+    s = s.replace('</head>', `  <script src="/analytics.js" data-ga="${esc(gaId)}" defer></script>\n</head>`)
+      .replace('<a href="/datenschutz">Datenschutz</a></nav>', '<a href="/datenschutz">Datenschutz</a><button type="button" class="link" data-consent-open>Cookie-Einstellungen</button></nav>')
+      .replace('</body>', CONSENT + '</body>');
+  }
+  writeFileSync(f, s);
+}
+if (!gaId) rmSync('dist/analytics.js');
+
 console.log('dist/ gebaut:', readdirSync('dist').join(', '));

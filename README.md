@@ -85,7 +85,15 @@ Datenschutz-URL für den Store-Eintrag: https://dsgvo-scanner-erweiterung.vercel
 
 ## Website
 
-Der Ordner `website/` enthält die Landingpage (https://dsgvo-scanner-erweiterung.vercel.app). Sie ist statisch: kein JavaScript, keine Cookies, kein Tracking.
+Der Ordner `website/` enthält die Landingpage (https://dsgvo-scanner-erweiterung.vercel.app). Sie ist statisch. Metadaten (Titel, Beschreibung, Open Graph) stehen fest in `site/index.html`.
+
+### Google Analytics (optional, nur mit Einwilligung)
+
+Aus, solange in `content/allgemein.json` (CMS: Allgemein) keine Mess-ID `ga_id` steht. Mit Mess-ID baut `build.mjs` Banner, `analytics.js` und den Footer-Link „Cookie-Einstellungen“ ein. Vor der Einwilligung lädt nichts von Google. Gemessen werden Seitenaufrufe, `store_click` (mit `link_position` header/hero/cta) und `video_start`. Der Build bricht ab, solange die Datenschutzerklärung Google Analytics nicht beschreibt: Text in `content/vorlagen/datenschutz-google-analytics.md`.
+
+Zusammenführen mit dem Chrome Web Store: Im Developer Dashboard unter Store-Eintrag → „Additional metrics“ → „Opt in to Google Analytics“. Der Store legt dafür eine eigene GA4-Property an (Name = Erweiterungs-ID) und meldet `page_view` und `install`. Die Store-Links der Website und der Erweiterung tragen `utm_source`/`utm_medium`/`utm_campaign`, die der Store an diese Property weitergibt. Beide Properties lassen sich in Looker Studio in einem Bericht zusammenführen.
+
+Die Erweiterung selbst sendet keine Analysedaten.
 
 - `site/`: HTML und CSS
 - `vercel.json`: Build und Sicherheits-Header

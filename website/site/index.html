@@ -3,8 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{seo.titel}}</title>
-  <meta name="description" content="{{seo.beschreibung}}">
+  <!-- Metadaten fest eingetragen (nicht im CMS) -->
+  <title>DSGVO-Scanner – Cookies, Tracking und weitere Datenschutzrisiken kostenlos scannen</title>
+  <meta name="description" content="Kostenloser DSGVO-Check für jede Website: Der DSGVO-Scanner findet Tracker, Cookies, Google Fonts, Fehler im Cookie-Banner und fehlende Pflichtangaben.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="hsl(242 52% 32%)">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="DSGVO-Scanner">
+  <meta property="og:title" content="DSGVO-Scanner – Cookies, Tracking und weitere Datenschutzrisiken kostenlos scannen">
+  <meta property="og:description" content="Kostenloser DSGVO-Check für jede Website: Tracker, Cookies, Google Fonts, Cookie-Banner und Pflichtangaben mit einem Klick prüfen.">
+  <meta property="og:image" content="https://dsgvo-scanner-erweiterung.vercel.app/img/og-bild.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DSGVO-Scanner: Ergebnis eines Scans für deine-website.de mit Score und Befunden">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DSGVO-Scanner – Cookies, Tracking und weitere Datenschutzrisiken kostenlos scannen">
+  <meta name="twitter:description" content="Kostenloser DSGVO-Check für jede Website: Tracker, Cookies, Google Fonts, Cookie-Banner und Pflichtangaben mit einem Klick prüfen.">
+  <meta name="twitter:image" content="https://dsgvo-scanner-erweiterung.vercel.app/img/og-bild.jpg">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/roboto-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
@@ -16,7 +32,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.5v5.8c0 4.6 3.1 8.8 7.5 10.2 4.4-1.4 7.5-5.6 7.5-10.2V5.5L12 2.5Z" fill="currentColor"/><path d="m8.6 12.2 2.4 2.4 4.6-4.8" fill="none" stroke="var(--on-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         DSGVO-Scanner
       </a>
-      <a class="btn btn-sm" href="{{store_url}}">{{hero.button}}</a>
+      <a class="btn btn-sm" href="{{store_link.header}}" data-store="header">{{hero.button}}</a>
     </div>
   </header>
 
@@ -28,7 +44,7 @@
           <h1>{{hero.titel}}</h1>
           <p class="lead">{{hero.text}}</p>
           <div class="actions">
-            <a class="btn" href="{{store_url}}">{{hero.button}}</a>
+            <a class="btn" href="{{store_link.hero}}" data-store="hero">{{hero.button}}</a>
             <span class="note">{{hero.hinweis}}</span>
           </div>
         </div>
@@ -167,7 +183,7 @@ Kopieren
           <img class="cta-img" src="{{cta.bild}}" width="1600" height="1068" loading="lazy" decoding="async" alt="{{cta.bild_alt}}">
           <h2>{{cta.titel}}</h2>
           <p class="lead">{{cta.text}}</p>
-          <a class="btn" href="{{store_url}}">{{cta.button}}</a>
+          <a class="btn" href="{{store_link.cta}}" data-store="cta">{{cta.button}}</a>
         </div>
       </div>
     </section>

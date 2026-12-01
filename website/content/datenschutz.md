@@ -1,5 +1,5 @@
 ---
-stand: November 2026
+stand: Dezember 2026
 ---
 
 ## 2. Kurzfassung
@@ -28,7 +28,7 @@ Die Website setzt keine Cookies und speichert nichts in Ihrem Browser. Es gibt k
 
 ### Links zum Chrome Web Store
 
-Die Schaltflächen „Jetzt ausprobieren“ führen zum Chrome Web Store von Google. Erst nach dem Klick werden Daten an Google übertragen. Ab dann ist Google verantwortlich. Es gilt die Datenschutzerklärung von Google: [policies.google.com/privacy](https://policies.google.com/privacy).
+Die Schaltflächen „Jetzt ausprobieren“ führen zum Chrome Web Store von Google. Das gilt auch für „Bewerten“ und den Link, den Sie über „Mit Freunden teilen“ in der Erweiterung weitergeben. Erst nach dem Klick werden Daten an Google übertragen. Ab dann ist Google verantwortlich. Es gilt die Datenschutzerklärung von Google: [policies.google.com/privacy](https://policies.google.com/privacy).
 
 ## 4. Die Erweiterung
 
@@ -70,7 +70,7 @@ Dadurch werden Sie auf der geprüften Seite abgemeldet. Auch bei erkannten Dritt
 
 ### Speicherung in der Erweiterung
 
-Die Erweiterung speichert nichts dauerhaft. Sie nutzt nur den Sitzungsspeicher von Chrome. Dieser wird beim Beenden des Browsers gelöscht. Dort liegen:
+Dauerhaft speichert die Erweiterung nur einen Vermerk mit Zeitpunkt, dass die Bitte um eine Bewertung nach dem ersten Scan bereits angezeigt wurde. Er hat keinen Bezug zu geprüften Seiten und wird beim Entfernen der Erweiterung gelöscht. Ansonsten nutzt sie nur den Sitzungsspeicher von Chrome. Dieser wird beim Beenden des Browsers gelöscht. Dort liegen:
 
 - das letzte Prüfergebnis je Tab: Adresse, Befunde, Drittanbieter-Domains, Cookie-Namen mit Metadaten und Namen der Speichereinträge. Lädt die Seite neu, wird neu geprüft.
 - ein kurzer Vermerk zu einer angeforderten Aktion. Er wird nach der Berechtigungsabfrage gelöscht.
@@ -84,7 +84,7 @@ Einen Bericht gibt es nur, wenn Sie ihn selbst als Datei exportieren oder in die
 | `activeTab` | Zugriff auf den aktuellen Tab | nur nach Klick auf das Symbol |
 | `scripting` | Prüfung in der geöffneten Seite ausführen | nur nach Klick auf das Symbol |
 | `cookies` | Cookie-Namen lesen, bei „Erstbesuch simulieren“ Cookies löschen | nur bei der jeweiligen Funktion |
-| `storage` | Prüfergebnis und angeforderte Aktion bis zum Beenden des Browsers merken | bei jeder Prüfung |
+| `storage` | Prüfergebnis und angeforderte Aktion bis zum Beenden des Browsers merken; dauerhaft nur den Vermerk zur Bewertungsbitte | bei jeder Prüfung |
 | Websitezugriff (optional) | „Erweiterte Analyse“ und „Erstbesuch simulieren“ | nur nach Ihrer Erlaubnis in Chrome, je Domain |
 
 ### Rechtsgrundlage
@@ -113,7 +113,7 @@ Wenn Sie spenden, übermittelt Ko-fi mir Ihren Anzeigenamen, den Betrag und, fal
 | Empfänger | Wann | Rolle |
 | --- | --- | --- |
 | Vercel Inc., USA | beim Aufruf dieser Website | Auftragsverarbeiter |
-| Google Ireland Ltd. / Google LLC | bei Klick auf „Jetzt ausprobieren“ und bei Installation und Updates | eigener Verantwortlicher |
+| Google Ireland Ltd. / Google LLC | bei Klick auf „Jetzt ausprobieren“ oder „Bewerten“ und bei Installation und Updates | eigener Verantwortlicher |
 | Ko-fi Labs Ltd., Vereinigtes Königreich | bei Klick auf „Tool unterstützen“ | eigener Verantwortlicher |
 | Betreiber der geprüften Website | beim erneuten Abruf für die Header-Prüfung und bei „Erstbesuch simulieren“ | eigener Verantwortlicher |
 

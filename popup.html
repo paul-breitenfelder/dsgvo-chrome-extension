@@ -118,6 +118,27 @@
     <div id="donate-frame" class="donate-frame"></div>
   </section>
 
+  <section id="rate-view" class="rate-view hidden" role="dialog" aria-modal="true" aria-labelledby="rate-title" aria-describedby="rate-text">
+    <button id="btn-rate-close" class="rate-close" type="button" title="Später" aria-label="Später">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <div class="rate-content">
+      <h2 id="rate-title" class="rate-title">Gefällt dir der DSGVO-Scanner?</h2>
+      <p id="rate-text" class="rate-text">Dein erster Scan ist fertig. Eine Bewertung im Chrome Web Store hilft anderen, das kostenlose Tool zu finden.</p>
+      <div class="rate-stars" role="img" aria-label="5 Sterne">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L2.9 9.4l6.3-.9L12 2.8Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L2.9 9.4l6.3-.9L12 2.8Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L2.9 9.4l6.3-.9L12 2.8Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L2.9 9.4l6.3-.9L12 2.8Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L2.9 9.4l6.3-.9L12 2.8Z"/></svg>
+      </div>
+      <div class="rate-actions">
+        <a id="btn-rate" class="btn rate-primary" target="_blank" rel="noopener" href="#">Bewerten</a>
+        <button id="btn-share" class="btn rate-secondary" type="button">Mit Freunden teilen</button>
+      </div>
+    </div>
+  </section>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script type="module" src="popup.js"></script>
 </body>
