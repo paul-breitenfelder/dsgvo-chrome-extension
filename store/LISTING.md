@@ -4,22 +4,22 @@ Texte zum Kopieren in das Developer Dashboard. Bilder liegen in diesem Ordner.
 
 ## Store-Eintrag
 
-**Name** (kommt aus `manifest.json`)
+**Name** (kommt aus `manifest.json`, 44 von 75 Zeichen; `short_name` bleibt „DSGVO-Scanner“)
 
 ```
-DSGVO-Scanner
+DSGVO-Scanner | Cookies & Tracker Audit Tool
 ```
 
-**Kurzbeschreibung** (kommt aus `manifest.json`, 109 von 132 Zeichen)
+**Kurzbeschreibung** (kommt aus `manifest.json`, 117 von 132 Zeichen)
 
 ```
-Prüfe jede Website auf DSGVO-Konformität. Finde mit einem Klick Tracker, Cookies und fehlende Pflichtangaben.
+Prüfe Websites auf Datenschutzrisiken nach DSGVO. Finde mit einem Klick Tracker, Cookies und fehlende Pflichtangaben.
 ```
 
 **Beschreibung**
 
 ```
-Prüfe jede Website auf DSGVO-Konformität. Ein Klick genügt. Du siehst sofort, wo es Probleme gibt.
+Prüfe Websites auf Datenschutzrisiken nach DSGVO und TDDDG. Ein Klick genügt. Du siehst sofort, wo Handlungsbedarf bestehen kann.
 
 WAS DAS TOOL PRÜFT
 • Tracker und Analyse-Tools wie Google Analytics, Meta Pixel oder Hotjar
@@ -30,14 +30,14 @@ WAS DAS TOOL PRÜFT
 • Links zu Impressum und Datenschutzerklärung
 • HTTPS, Sicherheits-Header und Formulare
 
-Über 70 Dienste werden erkannt. Cookieloses Tracking erkennt das Tool auch. Datenschutzfreundliche Tools gelten deshalb nicht als kritisch.
+Über 70 Dienste werden erkannt. Cookieloses Tracking erkennt das Tool auch. Datenschutzfreundliche Tools werden deshalb nicht als kritisch eingestuft.
 
 SO FUNKTIONIERT ES
 1. Öffne die Website.
 2. Klicke auf das Symbol.
 3. Lies die Einschätzung.
 
-Zu jedem Befund gibt es eine Empfehlung und die Rechtsgrundlage. Mit „Erstbesuch simulieren“ löscht das Tool die Cookies der Seite und lädt sie neu. So siehst du, was vor der Einwilligung passiert. Das Ergebnis speicherst du als HTML-Bericht. Oder du kopierst es in die Zwischenablage.
+Zu jedem Befund gibt es eine Empfehlung und die einschlägige Rechtsgrundlage. Mit „Erstbesuch simulieren“ löscht das Tool die Cookies der Seite und lädt sie neu. So siehst du, was vor der Einwilligung passiert. Das Ergebnis speicherst du als HTML-Bericht. Oder du kopierst es in die Zwischenablage.
 
 DEINE DATEN BLEIBEN BEI DIR
 Die Prüfung läuft komplett in deinem Browser. Es gibt keinen Server und kein Tracking. Das Tool liest nur die Seite, die du gerade prüfst. Und nur, wenn du auf das Symbol klickst.
@@ -46,7 +46,7 @@ FÜR WEN
 Für Website-Betreiber, Agenturen, Webdesigner und Datenschutzbeauftragte.
 
 HINWEIS
-Das Tool gibt eine automatisierte Einschätzung. Es ersetzt keine Rechtsberatung.
+Das Tool zeigt mögliche Datenschutzrisiken auf Basis einer automatisierten Prüfung. Es bestätigt keine DSGVO-Konformität und ersetzt keine Rechtsberatung.
 
 Kostenlos und Open Source (GPL-3.0):
 https://github.com/paul-breitenfelder/dsgvo-chrome-extension
@@ -77,7 +77,7 @@ https://github.com/paul-breitenfelder/dsgvo-chrome-extension
 **Einziger Zweck**
 
 ```
-Die Erweiterung prüft die geöffnete Website auf typische Datenschutzprobleme nach DSGVO und TDDDG. Das Ergebnis erscheint im Popup.
+Die Erweiterung prüft die geöffnete Website auf typische Datenschutzrisiken nach DSGVO und TDDDG. Das Ergebnis erscheint im Popup.
 ```
 
 **Begründung der Berechtigungen**
