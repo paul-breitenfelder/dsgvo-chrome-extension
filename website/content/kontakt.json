@@ -1,0 +1,11 @@
+{
+  "titel": "Schreib mir.",
+  "text": "Fragen zum DSGVO-Scanner, ein Fehler im Ergebnis oder eine Idee für eine neue Prüfung? Ich antworte in der Regel innerhalb von zwei Werktagen.",
+  "button": "Nachricht senden",
+  "hinweis": "Ich nutze deine Angaben nur, um deine Anfrage zu beantworten. Es werden keine Cookies gesetzt und keine Dritten eingebunden.",
+  "aside": "Bitte schick mir keine Zugangsdaten oder vertraulichen Unterlagen. Für Prüfergebnisse reicht ein exportierter Bericht.",
+  "danke_titel": "Danke für deine Nachricht.",
+  "danke_text": "Sie ist bei mir angekommen. Ich melde mich in der Regel innerhalb von zwei Werktagen per E-Mail.",
+  "fehler_titel": "Das hat leider nicht geklappt.",
+  "fehler_text": "Deine Nachricht konnte nicht gesendet werden. Prüfe bitte, ob alle Felder ausgefüllt sind, oder schreib mir direkt per E-Mail."
+}

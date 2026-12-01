@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontakt · DSGVO-Scanner</title>
+  <meta name="description" content="{{kontakt.text}}">
+  <!--HEAD-->
+</head>
+<body>
+  <!--HEADER-->
+
+  <main id="inhalt">
+    <section class="page-intro">
+      <div class="wrap">
+        <p class="eyebrow">Kontakt</p>
+        <h1>{{kontakt.titel}}</h1>
+        <p class="lead">{{kontakt.text}}</p>
+      </div>
+    </section>
+
+    <section class="page-body">
+      <div class="wrap contact">
+        <!-- Ohne JavaScript: Das Formular geht per POST an /api/kontakt, die Antwort leitet auf eine Bestätigungsseite um. -->
+        <form class="form card" method="post" action="/api/kontakt">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="100">
+          </div>
+          <div class="field">
+            <label for="email">E-Mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="200">
+          </div>
+          <div class="field">
+            <label for="nachricht">Nachricht</label>
+            <textarea id="nachricht" name="nachricht" rows="7" required minlength="10" maxlength="5000"></textarea>
+          </div>
+          <!-- Spamschutz ohne Drittanbieter: Menschen sehen dieses Feld nicht, Bots füllen es aus -->
+          <div class="hp" aria-hidden="true">
+            <label for="website">Website (bitte leer lassen)</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="form-note">{{kontakt.hinweis}} Mehr dazu in der <a href="/datenschutz#kontaktformular">Datenschutzerklärung</a>.</p>
+          <button class="btn" type="submit">{{kontakt.button}}</button>
+        </form>
+
+        <aside class="contact-aside">
+          <h2>Lieber per E-Mail?</h2>
+          <p><!--MAIL--></p>
+          <p class="muted">{{kontakt.aside}}</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!--FOOTER-->
+</body>
+</html>

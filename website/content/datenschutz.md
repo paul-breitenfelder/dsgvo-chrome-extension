@@ -1,10 +1,10 @@
 ---
-stand: November 2026
+stand: Dezember 2026
 ---
 
 ## 2. Kurzfassung
 
-Diese Website setzt keine Cookies. Es gibt kein Tracking und keine Analyse-Tools. Schriften, Bilder und das Demo-Video liegen auf dem eigenen Server.
+Diese Website setzt keine Cookies. Es gibt kein Tracking und keine Analyse-Tools. Schriften, Bilder und das Demo-Video liegen auf dem eigenen Server. Wenn Sie mir über das Kontaktformular schreiben, geht Ihre Nachricht per E-Mail an mich.
 
 Die Erweiterung prüft Websites lokal in Ihrem Browser. Die Prüfergebnisse gehen weder an mich noch an Analyse- oder Werbedienste. Ich habe keinen Zugriff darauf.
 
@@ -25,6 +25,22 @@ Ich selbst speichere keine Zugriffsprotokolle und werte keine aus. Vercel lösch
 ### Cookies und Tracking
 
 Die Website setzt keine Cookies und speichert nichts in Ihrem Browser. Es gibt keine Analyse-Tools, keine Werbung und keine eingebetteten Inhalte von Dritten. Ein Zugriff auf Ihr Endgerät im Sinne von § 25 TDDDG findet nicht statt.
+
+<h3 id="kontaktformular">Kontaktformular und E-Mail</h3>
+
+Wenn Sie mir über das Kontaktformular oder per E-Mail schreiben, verarbeite ich Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht. Ich nutze diese Angaben nur, um Ihre Anfrage zu beantworten. Pflichtfelder sind nur die Angaben, die ich dafür brauche.
+
+Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage mit einem Vertrag oder dessen Anbahnung zusammenhängt. In allen anderen Fällen ist es Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist, Ihre Anfrage zu beantworten.
+
+Das Formular wird verschlüsselt an eine Funktion bei Vercel gesendet (siehe „Hosting“). Vercel verarbeitet die Angaben dabei als mein Auftragsverarbeiter. Die Funktion schickt die Nachricht sofort per E-Mail an mein Postfach und speichert sie nicht. Das Formular setzt keine Cookies und bindet keine Dienste Dritter ein, auch keinen Spamschutz von Google.
+
+Mein E-Mail-Postfach liegt bei Apple (iCloud Mail). Anbieter für Nutzer in der EU ist die Apple Distribution International Ltd., Hollyhill Industrial Estate, Hollyhill, Cork, Irland.
+
+Ich lösche Ihre Nachricht, sobald Ihre Anfrage erledigt ist, spätestens nach einem Jahr. Wird aus der Anfrage ein Geschäftsvorgang, bewahre ich die zugehörige Korrespondenz so lange auf, wie es Handels- und Steuerrecht verlangen (§ 257 HGB, § 147 AO, für Geschäftsbriefe derzeit sechs Jahre).
+
+### Bilder im Blog
+
+Die Fotos im Blog stammen von Unsplash. Sie liegen auf dem Server dieser Website. Beim Aufruf entsteht keine Verbindung zu Unsplash. Erst wenn Sie auf einen Fotonachweis klicken, öffnen Sie die Website von Unsplash. Dafür gilt die Datenschutzerklärung von Unsplash.
 
 ### Links zum Chrome Web Store
 
@@ -112,8 +128,9 @@ Wenn Sie spenden, übermittelt Ko-fi mir Ihren Anzeigenamen, den Betrag und, fal
 
 | Empfänger | Wann | Rolle |
 | --- | --- | --- |
-| Vercel Inc., USA | beim Aufruf dieser Website | Auftragsverarbeiter |
+| Vercel Inc., USA | beim Aufruf dieser Website und beim Absenden des Kontaktformulars | Auftragsverarbeiter |
 | Google Ireland Ltd. / Google LLC | bei Klick auf „Jetzt ausprobieren“ und bei Installation und Updates | eigener Verantwortlicher |
+| Apple Distribution International Ltd., Irland | wenn Sie mir über das Kontaktformular oder per E-Mail schreiben | Anbieter meines E-Mail-Postfachs |
 | Ko-fi Labs Ltd., Vereinigtes Königreich | bei Klick auf „Tool unterstützen“ | eigener Verantwortlicher |
 | Betreiber der geprüften Website | beim erneuten Abruf für die Header-Prüfung und bei „Erstbesuch simulieren“ | eigener Verantwortlicher |
 

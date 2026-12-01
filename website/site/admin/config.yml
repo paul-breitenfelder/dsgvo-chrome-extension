@@ -9,7 +9,40 @@ backend:
 media_folder: website/site/img
 public_folder: /img
 
+# Dateinamen neuer Artikel = Adresse (/blog/<name>). Umlaute werden ersetzt, nur a–z, 0–9 und Bindestriche.
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
 collections:
+  - name: blog
+    label: Blog
+    label_singular: Artikel
+    description: "Artikel erscheinen nach dem Speichern automatisch auf der Website (neuester zuerst). Die drei neuesten stehen auch auf der Startseite."
+    folder: website/content/blog
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: titel
+    summary: "{{datum}} · {{titel}}"
+    sortable_fields: [datum, titel]
+    media_folder: /website/site/img/blog
+    public_folder: /img/blog
+    fields:
+      - { name: titel, label: "Titel", widget: string }
+      - { name: datum, label: "Datum", widget: datetime, time_format: false, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", hint: "Bestimmt die Reihenfolge. Die Adresse des Artikels ändert sich dadurch nicht." }
+      - { name: beschreibung, label: "Kurzbeschreibung", widget: text, hint: "Erscheint auf der Blog-Übersicht und in Suchmaschinen. Etwa 120 bis 160 Zeichen." }
+      - { name: bild, label: "Bild", widget: image, hint: "Querformat, ideal 16:9 und mindestens 1600 px breit. Wird auf dem eigenen Server gespeichert." }
+      - { name: bild_alt, label: "Bildbeschreibung (Alt-Text)", widget: string, hint: "Was ist auf dem Bild zu sehen? Für Screenreader und Suchmaschinen." }
+      - { name: bild_credit, label: "Fotonachweis: Name", widget: string, required: false, hint: "z. B. Name der Fotografin. Leer lassen bei eigenen Bildern." }
+      - { name: bild_quelle, label: "Fotonachweis: Link", widget: string, required: false, hint: "Link zur Bildseite, z. B. https://unsplash.com/photos/… – bei Unsplash erscheint automatisch „auf Unsplash“." }
+      - { name: unsplash_id, label: "Unsplash-ID", widget: string, required: false, hint: "Nur für „npm run bilder“, das Unsplash-Fotos auf den eigenen Server lädt. Leer lassen, wenn du das Bild oben hochlädst." }
+      - { name: entwurf, label: "Entwurf (nicht veröffentlichen)", widget: boolean, default: false, required: false }
+      - { name: body, label: "Text", widget: markdown, hint: "Zwischenüberschriften mit „Überschrift 2“. Die Hauptüberschrift ist der Titel oben." }
+
   - name: seiten
     label: Seiten
     files:
@@ -78,7 +111,7 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { name: titel, label: "Seitentitel", widget: string }
+              - { name: titel, label: "Seitentitel", widget: string, hint: "Höchstens 60 Zeichen, sonst kürzt Google den Titel oder bricht ihn um.", pattern: ['^.{1,60}$', 'Bitte höchstens 60 Zeichen.'] }
               - { name: beschreibung, label: "Beschreibung", widget: text, hint: "Etwa 150 Zeichen." }
 
       - name: datenschutz
@@ -87,7 +120,55 @@ collections:
         format: frontmatter
         fields:
           - { name: stand, label: "Stand", widget: string, hint: "z. B. November 2026" }
-          - { name: body, label: "Text ab Abschnitt 2", widget: markdown, hint: "Abschnitt 1 (Verantwortlicher) kommt automatisch aus den Anbieterdaten." }
+          - { name: body, label: "Text ab Abschnitt 2", widget: markdown, hint: "Abschnitt 1 (Verantwortlicher) kommt automatisch aus den Anbieterdaten. Die Überschrift „Kontaktformular und E-Mail“ hat die Kennung „kontaktformular“, das Formular verlinkt darauf. Bitte nicht umbenennen." }
+
+      - name: blog-uebersicht
+        label: Blog-Übersicht
+        file: website/content/blog-uebersicht.json
+        format: json
+        fields:
+          - { name: eyebrow, label: "Zeile über der Überschrift", widget: string }
+          - { name: titel, label: "Überschrift der Blogseite", widget: string }
+          - { name: text, label: "Text unter der Überschrift", widget: text }
+          - { name: startseite_titel, label: "Überschrift des Blog-Bereichs auf der Startseite", widget: string }
+          - { name: seo_titel, label: "Seitentitel (Suchmaschinen)", widget: string, pattern: ['^.{1,60}$', 'Bitte höchstens 60 Zeichen.'] }
+          - { name: seo_beschreibung, label: "Beschreibung (Suchmaschinen)", widget: text }
+
+      - name: ueber-uns
+        label: Über uns
+        file: website/content/ueber-uns.md
+        format: frontmatter
+        fields:
+          - { name: eyebrow, label: "Zeile über der Überschrift", widget: string }
+          - { name: titel, label: "Überschrift", widget: string }
+          - { name: beschreibung, label: "Beschreibung (Suchmaschinen)", widget: text }
+          - { name: bild, label: "Foto", widget: image, hint: "Hochformat 3:4, z. B. 900 × 1200 px. Vor dem Hochladen Standortdaten (EXIF) entfernen." }
+          - { name: bild_alt, label: "Bildbeschreibung (Alt-Text)", widget: string }
+          - { name: bildunterschrift, label: "Bildunterschrift", widget: string, required: false }
+          - { name: body, label: "Text", widget: markdown }
+
+      - name: kontakt
+        label: Kontakt
+        file: website/content/kontakt.json
+        format: json
+        fields:
+          - { name: titel, label: "Überschrift", widget: string }
+          - { name: text, label: "Text unter der Überschrift", widget: text }
+          - { name: button, label: "Button-Text", widget: string }
+          - { name: hinweis, label: "Datenschutzhinweis am Formular", widget: text, hint: "Der Link zur Datenschutzerklärung wird automatisch angehängt." }
+          - { name: aside, label: "Hinweis neben dem Formular", widget: text }
+          - { name: danke_titel, label: "Bestätigung: Überschrift", widget: string }
+          - { name: danke_text, label: "Bestätigung: Text", widget: text }
+          - { name: fehler_titel, label: "Fehler: Überschrift", widget: string }
+          - { name: fehler_text, label: "Fehler: Text", widget: text }
+
+      - name: agb
+        label: AGB & Haftungsausschluss
+        file: website/content/agb.md
+        format: frontmatter
+        fields:
+          - { name: stand, label: "Stand", widget: string, hint: "z. B. Dezember 2026" }
+          - { name: body, label: "Text", widget: markdown }
 
   - name: einstellungen
     label: Einstellungen
@@ -111,4 +192,5 @@ collections:
         format: json
         fields:
           - { name: store_url, label: "Link zum Chrome Web Store", widget: string, hint: "Gilt für alle „Jetzt ausprobieren“-Buttons. Nach der Freischaltung durch die Store-Seite ersetzen." }
+          - { name: site_url, label: "Adresse der Website", widget: string, hint: "Ohne Schrägstrich am Ende, z. B. https://dsgvo-scanner-erweiterung.vercel.app. Wird für Suchmaschinen und Vorschaubilder gebraucht." }
           - { name: copyright, label: "Copyright im Footer", widget: string }

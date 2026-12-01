@@ -1,20 +1,35 @@
 // Baut die statische Seite nach dist/. Inhalte kommen aus content/ und werden im CMS unter /admin gepflegt.
-import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import matter from 'gray-matter';
 import { marked } from 'marked';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const json = (f) => JSON.parse(readFileSync(f, 'utf8'));
-const need = (obj, keys, where) => { for (const k of keys) if (!String(k.split('.').reduce((o, p) => o?.[p], obj) ?? '').trim()) throw new Error(`${where}: Feld "${k}" fehlt`); };
+const get = (obj, path) => path.split('.').reduce((o, p) => o?.[p], obj);
+const need = (obj, keys, where) => { for (const k of keys) if (!String(get(obj, k) ?? '').trim()) throw new Error(`${where}: Feld "${k}" fehlt`); };
+const md = (s) => marked.parse(s, { gfm: true });
 
 const anbieter = json('content/impressum.json');
 const allgemein = json('content/allgemein.json');
 const landing = json('content/landing.json');
+const kontakt = json('content/kontakt.json');
+const blogSeite = json('content/blog-uebersicht.json');
 const ds = matter(readFileSync('content/datenschutz.md', 'utf8'));
+const agb = matter(readFileSync('content/agb.md', 'utf8'));
+const ueber = matter(readFileSync('content/ueber-uns.md', 'utf8'));
 need(anbieter, ['inhaber', 'strasse', 'plz_ort', 'email'], 'Anbieter');
-need(allgemein, ['store_url', 'copyright'], 'Allgemein');
-need(landing, ['hero.titel', 'hero.button', 'nutzen.titel', 'funktionen.titel', 'cta.titel', 'cta.bild', 'cta.bild_alt'], 'Landingpage');
+need(allgemein, ['store_url', 'site_url', 'copyright'], 'Allgemein');
+need(landing, ['hero.titel', 'hero.button', 'nutzen.titel', 'funktionen.titel', 'cta.titel', 'cta.bild', 'cta.bild_alt', 'seo.titel'], 'Landingpage');
+need(kontakt, ['titel', 'text', 'button', 'danke_titel', 'fehler_titel'], 'Kontakt');
+need(blogSeite, ['titel'], 'Blog-Übersicht');
+need(ueber.data, ['titel', 'bild', 'bild_alt'], 'Über uns');
+need(agb.data, ['stand'], 'AGB');
 if (!/^https:\/\//.test(allgemein.store_url)) throw new Error('Allgemein: Store-Link muss mit https:// beginnen');
+const SITE = allgemein.site_url.replace(/\/+$/, '');
+
+// Google kürzt Titel ab etwa 60 Zeichen. Längere Titel brechen zudem in manchen Ansichten in zwei Zeilen um.
+const warn = (msg) => console.warn('Hinweis:', msg);
+if (landing.seo.titel.length > 60) warn(`Seitentitel der Landingpage hat ${landing.seo.titel.length} Zeichen (empfohlen: höchstens 60).`);
 
 rmSync('dist', { recursive: true, force: true });
 cpSync('site', 'dist', { recursive: true });
@@ -25,7 +40,79 @@ const sv = 'node_modules/@sveltia/cms/dist/';
 cpSync(sv + 'sveltia-cms.js', 'dist/admin/sveltia-cms.js');
 cpSync(sv + 'chunks', 'dist/admin/chunks', { recursive: true, filter: (p) => !p.endsWith('.map') });
 
-// Symbole der Karten, in fester Reihenfolge
+/* ---------- Gemeinsame Bausteine ---------- */
+
+const LOGO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.5v5.8c0 4.6 3.1 8.8 7.5 10.2 4.4-1.4 7.5-5.6 7.5-10.2V5.5L12 2.5Z" fill="currentColor"/><path d="m8.6 12.2 2.4 2.4 4.6-4.8" fill="none" stroke="var(--on-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const NAV = [['home', '/', 'Home'], ['blog', '/blog', 'Blog'], ['ueber', '/ueber-uns', 'Über uns'], ['kontakt', '/kontakt', 'Kontakt']];
+
+const header = (active) => `<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/">
+        ${LOGO}
+        DSGVO-Scanner
+      </a>
+      <nav class="main-nav" aria-label="Hauptnavigation">
+        ${NAV.map(([key, href, label]) => `<a href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`).join('\n        ')}
+      </nav>
+      <a class="btn btn-sm" href="${esc(allgemein.store_url)}">${esc(landing.hero.button)}</a>
+    </div>
+  </header>`;
+
+const footer = () => `<footer class="bottom">
+    <div class="wrap">
+      <div class="left">
+        <input type="checkbox" id="theme-toggle" class="theme-input">
+        <label for="theme-toggle" class="theme-toggle" title="Hell oder dunkel"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="sr-only">Farbschema umschalten</span></label>
+        <span>${esc(allgemein.copyright)}</span>
+      </div>
+      <nav aria-label="Rechtliches"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="/agb">AGB &amp; Haftungsausschluss</a></nav>
+    </div>
+  </footer>`;
+
+// Gemeinsamer Kopfbereich. Favicons: ICO und PNG für Google (Vielfaches von 48 px), SVG für Browser.
+const head = (path, { bild } = {}) => [
+  `<link rel="canonical" href="${SITE}${path}">`,
+  '<link rel="icon" href="/favicon.ico" sizes="48x48">',
+  '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+  '<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">',
+  '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+  '<link rel="preload" href="/fonts/roboto-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>',
+  '<link rel="stylesheet" href="/style.css">',
+  '<meta property="og:site_name" content="DSGVO-Scanner">',
+  '<meta property="og:locale" content="de_DE">',
+  `<meta property="og:url" content="${SITE}${path}">`,
+  bild && `<meta property="og:image" content="${SITE}${esc(bild)}">`,
+].filter(Boolean).join('\n  ');
+
+const jsonld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
+
+/* ---------- Platzhalter füllen ---------- */
+
+const data = { ...allgemein, ...landing, stand: ds.data.stand ?? '', agb_stand: agb.data.stand ?? '', kontakt, blog: blogSeite, ueber: ueber.data };
+
+// Zuerst {{werte}} in der Vorlage, danach die Blöcke. So können Blöcke (z. B. Artikeltexte) {{ }} enthalten.
+const render = (tpl, where, blocks) => {
+  let s = tpl.replace(/\{\{([a-z_.]+)\}\}/g, (_, p) => {
+    const v = get(data, p);
+    if (v === undefined) throw new Error(`${where}: Wert für {{${p}}} fehlt`);
+    return esc(v);
+  });
+  for (const [k, v] of Object.entries(blocks)) {
+    if (!s.includes(`<!--${k}-->`)) throw new Error(`${where}: Platzhalter ${k} fehlt`);
+    s = s.split(`<!--${k}-->`).join(v);
+  }
+  return s;
+};
+
+const page = (file, { path, active, blocks = {}, bild }) => {
+  const out = render(readFileSync(file, 'utf8'), file, { HEAD: head(path, { bild }), HEADER: header(active), FOOTER: footer(), ...blocks });
+  writeFileSync(file, out);
+};
+
+/* ---------- Landingpage ---------- */
+
 const ICONS = {
   nutzen: ["<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><circle cx=\"8\" cy=\"8\" r=\"2\" fill=\"currentColor\"/></svg>", "<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5 2.5 3.7v4c0 3.2 2.2 6 5.5 6.8 3.3-.8 5.5-3.6 5.5-6.8v-4L8 1.5Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg>", "<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"3\" y=\"7\" width=\"10\" height=\"7\" rx=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M5.5 7V5a2.5 2.5 0 0 1 5 0v2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg>"],
   funktionen: ["<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"9\" width=\"13\" height=\"5\" rx=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M4 11.5h4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M1.5 4.5h13M1.5 2h9\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>", "<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2.5v7.5M5 7l3 3 3-3M3 12.5h10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"],
@@ -36,35 +123,114 @@ const karten = (key) => (landing[key].karten || []).map((k, i) => `          <di
             <p>${esc(k.text)}</p>
           </div>`).join('\n');
 
-// Anbieterdaten
+/* ---------- Blog ---------- */
+
+const datum = (d) => new Date(d).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const iso = (d) => new Date(d).toISOString().slice(0, 10);
+const lesezeit = (text) => Math.max(1, Math.ceil(text.split(/\s+/).filter(Boolean).length / 200));
+
+const posts = existsSync('content/blog') ? readdirSync('content/blog').filter((f) => f.endsWith('.md')).map((f) => {
+  const slug = f.slice(0, -3).toLowerCase();
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) throw new Error(`Blog: Dateiname "${f}" darf nur a–z, 0–9 und Bindestriche enthalten`);
+  const { data: d, content } = matter(readFileSync(`content/blog/${f}`, 'utf8'));
+  need(d, ['titel', 'datum', 'beschreibung', 'bild', 'bild_alt'], `Blog „${slug}“`);
+  if (Number.isNaN(new Date(d.datum).getTime())) throw new Error(`Blog „${slug}“: Datum ungültig`);
+  return { slug, ...d, content, bildDa: existsSync('site' + d.bild) };
+}).filter((p) => !p.entwurf).sort((a, b) => new Date(b.datum) - new Date(a.datum)) : [];
+
+const fehlend = posts.filter((p) => !p.bildDa);
+if (fehlend.length) warn(`${fehlend.length} Blogbild(er) fehlen noch, es wird ein Platzhalter gezeigt. Laden mit: npm run bilder`);
+
+// Bild oder, solange es fehlt, eine ruhige Farbfläche
+const bild = (p, cls, lazy = true) => p.bildDa
+  ? `<img class="${cls}" src="${esc(p.bild)}" width="1600" height="900" alt="${esc(p.bild_alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async">`
+  : `<div class="${cls} ph" role="img" aria-label="${esc(p.bild_alt)}"></div>`;
+
+const meta = (p) => `<time datetime="${iso(p.datum)}">${datum(p.datum)}</time><span aria-hidden="true">·</span><span>${lesezeit(p.content)} Min. Lesezeit</span>`;
+
+const karte = (p, h = 'h2') => `<article class="post-card">
+            <a href="/blog/${p.slug}">
+              ${bild(p, 'post-img')}
+              <div class="post-body">
+                <p class="post-meta">${meta(p)}</p>
+                <${h}>${esc(p.titel)}</${h}>
+                <p>${esc(p.beschreibung)}</p>
+              </div>
+            </a>
+          </article>`;
+
+const credit = (p) => p.bild_credit
+  ? `<figcaption>Foto: ${p.bild_quelle ? `<a href="${esc(p.bild_quelle)}" rel="noopener">${esc(p.bild_credit)}</a>` : esc(p.bild_credit)}${/unsplash\.com/.test(p.bild_quelle || '') ? ' auf Unsplash' : ''}</figcaption>`
+  : '';
+
+mkdirSync('dist/blog', { recursive: true });
+const artikelTpl = readFileSync('templates/artikel.html', 'utf8');
+for (const p of posts) {
+  const andere = posts.filter((x) => x.slug !== p.slug).slice(0, 3);
+  const ld = jsonld({
+    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.titel, description: p.beschreibung,
+    datePublished: iso(p.datum), dateModified: iso(p.geaendert || p.datum), inLanguage: 'de-DE',
+    mainEntityOfPage: `${SITE}/blog/${p.slug}`, image: p.bildDa ? `${SITE}${p.bild}` : undefined,
+    author: { '@type': 'Person', name: anbieter.inhaber, url: `${SITE}/ueber-uns` },
+    publisher: { '@type': 'Organization', name: 'DSGVO-Scanner', logo: { '@type': 'ImageObject', url: `${SITE}/favicon-192.png` } },
+  });
+  const out = render(artikelTpl, `Artikel ${p.slug}`, {
+    TITEL: esc(p.titel),
+    BESCHREIBUNG: esc(p.beschreibung),
+    HEAD: head(`/blog/${p.slug}`, { bild: p.bildDa ? p.bild : null }) + '\n  ' + ld,
+    HEADER: header('blog'),
+    FOOTER: footer(),
+    H1: esc(p.titel),
+    META: meta(p),
+    BILD: `<figure class="article-figure">${bild(p, 'article-img', false)}${credit(p)}</figure>`,
+    TEXT: md(p.content),
+    WEITERE: andere.map((x) => karte(x, 'h3')).join('\n          '),
+  });
+  writeFileSync(`dist/blog/${p.slug}.html`, out);
+}
+
+/* ---------- Seiten ---------- */
+
 const lines = [anbieter.firma, anbieter.firma ? `Inhaber: ${anbieter.inhaber}` : anbieter.inhaber, anbieter.strasse, anbieter.plz_ort, anbieter.land].filter(Boolean).map(esc);
 const mail = `<a href="mailto:${esc(anbieter.email)}">${esc(anbieter.email)}</a>`;
 
-const data = { ...allgemein, ...landing, stand: ds.data.stand ?? '' };
-const lookup = (path) => path.split('.').reduce((o, p) => o?.[p], data);
-
-const fill = (file, blocks = {}) => {
-  let s = readFileSync(file, 'utf8');
-  for (const [k, v] of Object.entries(blocks)) {
-    if (!s.includes(`<!--${k}-->`)) throw new Error(`${file}: Platzhalter ${k} fehlt`);
-    s = s.replace(`<!--${k}-->`, v);
-  }
-  s = s.replace(/\{\{([a-z_.]+)\}\}/g, (_, p) => {
-    const v = lookup(p);
-    if (v === undefined) throw new Error(`${file}: Wert für {{${p}}} fehlt`);
-    return esc(v);
-  });
-  writeFileSync(file, s);
-};
-
-fill('dist/index.html', { NUTZEN_KARTEN: karten('nutzen'), FUNKTIONEN_KARTEN: karten('funktionen') });
-fill('dist/impressum.html', {
-  ANSCHRIFT: `<address>\n        ${lines.join('<br>\n        ')}\n      </address>`,
-  KONTAKT: [`<p>E-Mail: ${mail}</p>`, anbieter.telefon && `<p>Telefon: ${esc(anbieter.telefon)}</p>`].filter(Boolean).join('\n      '),
-  UST: anbieter.ust_id ? `<h2>Umsatzsteuer-ID</h2>\n      <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: ${esc(anbieter.ust_id)}</p>` : '',
+page('dist/index.html', {
+  path: '/', active: 'home', bild: landing.cta.bild,
+  blocks: {
+    NUTZEN_KARTEN: karten('nutzen'),
+    FUNKTIONEN_KARTEN: karten('funktionen'),
+    BLOG_KARTEN: posts.slice(0, 3).map((p) => karte(p, 'h3')).join('\n          '),
+    JSONLD: jsonld([
+      { '@context': 'https://schema.org', '@type': 'WebSite', name: 'DSGVO-Scanner', url: `${SITE}/`, inLanguage: 'de-DE' },
+      { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'DSGVO-Scanner', applicationCategory: 'BrowserApplication', operatingSystem: 'Chrome', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, url: allgemein.store_url },
+    ]),
+  },
 });
-fill('dist/datenschutz.html', {
-  VERANTWORTLICHER: `<address>\n        ${[...lines, `E-Mail: ${mail}`].join('<br>\n        ')}\n      </address>`,
-  INHALT: marked.parse(ds.content, { gfm: true }),
+page('dist/blog.html', { path: '/blog', active: 'blog', blocks: { KARTEN: posts.map((p) => karte(p)).join('\n          ') } });
+page('dist/ueber-uns.html', {
+  path: '/ueber-uns', active: 'ueber', bild: ueber.data.bild,
+  blocks: { TEXT: md(ueber.content), JSONLD: jsonld({ '@context': 'https://schema.org', '@type': 'AboutPage', mainEntity: { '@type': 'Person', name: anbieter.inhaber, image: `${SITE}${ueber.data.bild}` } }) },
 });
-console.log('dist/ gebaut:', readdirSync('dist').join(', '));
+page('dist/kontakt.html', { path: '/kontakt', active: 'kontakt', blocks: { MAIL: mail } });
+page('dist/kontakt-gesendet.html', { path: '/kontakt-gesendet', active: 'kontakt' });
+page('dist/kontakt-fehler.html', { path: '/kontakt-fehler', active: 'kontakt', blocks: { MAIL: mail } });
+page('dist/impressum.html', {
+  path: '/impressum',
+  blocks: {
+    ANSCHRIFT: `<address>\n        ${lines.join('<br>\n        ')}\n      </address>`,
+    KONTAKT: [`<p>E-Mail: ${mail}</p>`, anbieter.telefon && `<p>Telefon: ${esc(anbieter.telefon)}</p>`].filter(Boolean).join('\n      '),
+    UST: anbieter.ust_id ? `<h2>Umsatzsteuer-ID</h2>\n      <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: ${esc(anbieter.ust_id)}</p>` : '',
+  },
+});
+page('dist/datenschutz.html', {
+  path: '/datenschutz',
+  blocks: { VERANTWORTLICHER: `<address>\n        ${[...lines, `E-Mail: ${mail}`].join('<br>\n        ')}\n      </address>`, INHALT: md(ds.content) },
+});
+page('dist/agb.html', { path: '/agb', blocks: { INHALT: md(agb.content) } });
+
+// Sitemap für Suchmaschinen
+const urls = ['/', '/blog', ...posts.map((p) => `/blog/${p.slug}`), '/ueber-uns', '/kontakt'];
+writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync('dist/robots.txt', `User-agent: *\nDisallow: /admin\nDisallow: /api\n\nSitemap: ${SITE}/sitemap.xml\n`);
+
+console.log(`dist/ gebaut: ${readdirSync('dist').length} Einträge, ${posts.length} Blogartikel`);

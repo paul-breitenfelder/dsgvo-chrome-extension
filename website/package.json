@@ -5,11 +5,15 @@
   "devDependencies": {
     "@fontsource-variable/roboto": "5.3.0",
     "@sveltia/cms": "5.0.3",
-    "marked": "18.3.0",
-    "gray-matter": "^4.0.3"
+    "gray-matter": "^4.0.3",
+    "marked": "18.3.0"
   },
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "bilder": "node scripts/bilder-laden.mjs"
   },
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "nodemailer": "10.6.2"
+  }
 }
