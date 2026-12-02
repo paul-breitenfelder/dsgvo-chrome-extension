@@ -5,6 +5,10 @@ kategorie: Analyse
 datum: 2026-11-23
 dienste: [gtm]
 bild_suche: code on screen
+bild: /img/blog/google-tag-manager-dsgvo.jpg
+bild_alt: Monitor mit Quellcode in einem dunklen Editor
+bild_credit: "Foto: Harshit Katiyar auf Unsplash"
+bild_quelle: https://unsplash.com/photos/computer-screen-displaying-lines-of-code-5sLNGV2EFRM
 kurz: Der Google Tag Manager lädt von Google-Servern und überträgt dabei die IP-Adresse. Viele Datenschützer halten ihn deshalb für einwilligungspflichtig. Lade ihn erst nach Zustimmung oder ersetze ihn.
 faq:
   - frage: Der Tag Manager setzt doch keine Cookies?

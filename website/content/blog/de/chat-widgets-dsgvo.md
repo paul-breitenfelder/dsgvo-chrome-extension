@@ -5,6 +5,10 @@ kategorie: Chat
 datum: 2026-11-21
 dienste: [intercom, tawk, crisp, tidio, smartsupp, zendesk]
 bild_suche: customer support headset
+bild: /img/blog/chat-widgets-dsgvo.jpg
+bild_alt: Headset mit Mikrofon liegt neben einem Laptop
+bild_credit: "Foto: Petr Macháček auf Unsplash"
+bild_quelle: https://unsplash.com/photos/black-and-brown-headset-near-laptop-computer-BeVGrXEktIk
 kurz: Chat-Widgets laden auf jeder Seite Skripte vom Anbieter und speichern Daten im Browser. Das passiert, bevor jemand chatten will. Zeige zuerst einen eigenen Chat-Button und lade das Widget erst nach dem Klick.
 faq:
   - frage: Ist ein Chat nicht technisch notwendig?

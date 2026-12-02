@@ -51,6 +51,11 @@ for (const l of LANGS) {
     need(data, ['titel', 'beschreibung', 'kategorie', 'datum'], `Artikel ${l}/${f}`);
     if (data.entwurf) continue;
     const slug = f.replace(/\.md$/, '');
+    // Selbst gehostetes Titelbild noch nicht geladen (Workflow „Blog-Bilder“): ohne Bild bauen statt einen kaputten Link auszuliefern
+    if (data.bild && String(data.bild).startsWith('/') && !existsSync('site' + data.bild)) {
+      console.warn(`Hinweis: Bilddatei fehlt, ${l}/${slug} wird ohne Bild gebaut: site${data.bild}`);
+      data.bild = '';
+    }
     posts[l].push({ ...data, slug, lang: l, key: data.key || slug, body: content, min: minutes(content), faq: data.faq || [], dienste: data.dienste || [],
       datum: new Date(data.datum).toISOString().slice(0, 10), aktualisiert: data.aktualisiert ? new Date(data.aktualisiert).toISOString().slice(0, 10) : null });
   }
@@ -104,7 +109,8 @@ ${noindex ? '' : hreflang}
   <meta property="og:image" content="${SITE}${image}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/roboto-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css">${plausible()}${scripts}
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/nav.js"></script>${plausible()}${scripts}
 ${jsonld.map((j) => `  <script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body>
@@ -112,8 +118,11 @@ ${jsonld.map((j) => `  <script type="application/ld+json">${JSON.stringify(j).re
   <header class="top">
     <div class="wrap">
       <a class="brand" href="${page.home(l)}">${ICON.logo}DSGVO-Scanner</a>
-      <nav class="mainnav" aria-label="${esc(t.nav.label)}">${nav}</nav>
-      <a class="btn btn-sm nav-cta plausible-event-name=Erweiterung" href="${esc(allgemein.store_url)}">${ICON.ext}<span>${esc(t.nav.cta)}</span></a>
+      <nav class="mainnav" id="hauptmenu" aria-label="${esc(t.nav.label)}">${nav}</nav>
+      <div class="top-actions">
+        <a class="btn btn-sm nav-cta plausible-event-name=Erweiterung" href="${esc(allgemein.store_url)}">${ICON.ext}<span>${esc(t.nav.cta)}</span></a>
+        <button class="navtoggle" type="button" aria-controls="hauptmenu" aria-expanded="false" aria-label="${esc(t.nav.menu_open || 'Menü öffnen')}" data-open="${esc(t.nav.menu_open || 'Menü öffnen')}" data-close="${esc(t.nav.menu_close || 'Menü schließen')}"><span></span><span></span><span></span></button>
+      </div>
     </div>
   </header>
 

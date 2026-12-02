@@ -7,7 +7,9 @@
     "about": "About",
     "blog": "Blog",
     "contact": "Contact",
-    "cta": "Get the Chrome extension"
+    "cta": "Get the Chrome extension",
+    "menu_open": "Open menu",
+    "menu_close": "Close menu"
   },
   "footer": {
     "theme": "Toggle colour scheme",

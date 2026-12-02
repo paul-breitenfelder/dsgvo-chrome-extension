@@ -7,7 +7,9 @@
     "about": "Sobre nosotros",
     "blog": "Blog",
     "contact": "Contacto",
-    "cta": "Obtener la extensión de Chrome"
+    "cta": "Obtener la extensión de Chrome",
+    "menu_open": "Abrir menú",
+    "menu_close": "Cerrar menú"
   },
   "footer": {
     "theme": "Cambiar el tema",

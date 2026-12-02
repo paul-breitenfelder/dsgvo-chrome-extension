@@ -7,7 +7,9 @@
     "about": "Über uns",
     "blog": "Blog",
     "contact": "Kontakt",
-    "cta": "Chrome-Erweiterung holen"
+    "cta": "Chrome-Erweiterung holen",
+    "menu_open": "Menü öffnen",
+    "menu_close": "Menü schließen"
   },
   "footer": {
     "theme": "Farbschema umschalten",

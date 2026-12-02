@@ -5,6 +5,10 @@ kategorie: Einbettungen
 datum: 2026-11-21
 dienste: [calendly, typeform]
 bild_suche: calendar planning desk
+bild: /img/blog/calendly-dsgvo.jpg
+bild_alt: Aufgeschlagener Monatsplaner auf einem Holzschreibtisch
+bild_credit: "Foto: Eric Rothermel auf Unsplash"
+bild_quelle: https://unsplash.com/photos/open-monthly-planner-on-wooden-desk-FoKO4DpXamQ
 kurz: Das eingebettete Calendly-Widget lädt schon beim Seitenaufruf Daten vom US-Anbieter. Verlinke stattdessen auf deine Buchungsseite oder lade das Widget erst nach einem Klick.
 faq:
   - frage: Ist Calendly unter dem Data Privacy Framework zertifiziert?

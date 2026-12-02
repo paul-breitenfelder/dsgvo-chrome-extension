@@ -5,6 +5,10 @@ kategorie: Social Media
 datum: 2026-11-24
 dienste: [instagram, fbplugin, xtwitter]
 bild_suche: social media icons phone
+bild: /img/blog/instagram-facebook-einbetten-dsgvo.jpg
+bild_alt: Hand hält Smartphone mit leerem Bildschirm neben einem Laptop
+bild_credit: "Foto: Jakub Żerdzicki auf Unsplash"
+bild_quelle: https://unsplash.com/photos/a-person-holding-a-cell-phone-next-to-a-laptop-k2yRxAZztKI
 kurz: Eingebettete Instagram-Posts, Facebook-Plugins und X-Posts übertragen schon beim Seitenaufruf Daten an die Plattformen. Lade sie erst nach einem Klick oder ersetze sie durch Links und eigene Bilder.
 faq:
   - frage: Darf ich einen Screenshot eines fremden Posts zeigen?

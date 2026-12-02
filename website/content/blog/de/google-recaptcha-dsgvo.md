@@ -5,6 +5,10 @@ kategorie: Formulare
 datum: 2026-11-25
 dienste: [recaptcha]
 bild_suche: contact form laptop
+bild: /img/blog/google-recaptcha-dsgvo.jpg
+bild_alt: Zwei Hände tippen auf der Tastatur eines Laptops
+bild_credit: "Foto: MJ Duford auf Unsplash"
+bild_quelle: https://unsplash.com/photos/person-types-on-a-laptop-keyboard-IycCT_RlBNQ
 kurz: reCAPTCHA sammelt Geräte- und Verhaltensdaten und sendet sie an Google. Das braucht eine Einwilligung. Datenschutzfreundliche Alternativen wie Friendly Captcha oder ein Honeypot-Feld schützen Formulare ohne diese Hürde.
 faq:
   - frage: Ist Spamschutz kein berechtigtes Interesse?

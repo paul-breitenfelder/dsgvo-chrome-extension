@@ -5,6 +5,10 @@ kategorie: Einbettungen
 datum: 2026-11-22
 dienste: [doctolib, jameda]
 bild_suche: doctor office reception
+bild: /img/blog/doctolib-jameda-widget-dsgvo.jpg
+bild_alt: Stethoskop auf einem Holztisch
+bild_credit: "Foto: Kristine Wook auf Unsplash"
+bild_quelle: https://unsplash.com/photos/black-and-silver-stethoscope-on-brown-wooden-table-kIZCzaf0jko
 kurz: Buchungs- und Bewertungs-Widgets laden schon beim Seitenaufruf Daten vom Anbieter. Auf einer Praxis-Website kann schon der Besuch etwas über die Gesundheit verraten. Ersetze Widgets durch einen Button mit Link oder lade sie erst nach einem Klick.
 faq:
   - frage: Ist ein Link auf meine Doctolib-Buchungsseite erlaubt?

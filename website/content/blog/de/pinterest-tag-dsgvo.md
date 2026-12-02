@@ -5,6 +5,10 @@ kategorie: Marketing
 datum: 2026-11-27
 dienste: [pinterest]
 bild_suche: mood board inspiration
+bild: /img/blog/pinterest-tag-dsgvo.jpg
+bild_alt: Weißer Schreibtisch mit Bildern und Pflanze als Inspirationswand
+bild_credit: "Foto: Jovan Vasiljević auf Unsplash"
+bild_quelle: https://unsplash.com/photos/a-white-desk-topped-with-pictures-and-hats-e4kruOZB9cw
 kurz: Der Pinterest Tag schickt Besuchsdaten an Pinterest und setzt Cookies. Er braucht eine Einwilligung. Auch der offizielle Merken-Button lädt Skripte von Pinterest. Ersetze ihn durch einen einfachen Link.
 faq:
   - frage: Ich nutze nur den Merken-Button, keine Werbung. Ist das ein Problem?
