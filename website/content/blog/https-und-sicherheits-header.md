@@ -1,5 +1,5 @@
 ---
-titel: 'HTTPS und Sicherheits-Header: das technische Fundament für datenschutzkonforme Websites'
+titel: HTTPS und Sicherheits-Header – das technische Fundament für datenschutzkonforme Websites
 datum: 2026-12-01
 beschreibung: Verschlüsselung ist Pflicht, Sicherheits-Header sind Stand der Technik. Welche Header sinnvoll sind und was sie bewirken.
 bild: /img/blog/https-und-sicherheits-header.jpg
