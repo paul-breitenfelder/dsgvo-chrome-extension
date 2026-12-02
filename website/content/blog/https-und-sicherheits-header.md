@@ -1,5 +1,5 @@
 ---
-titel: HTTPS und Sicherheits-Header – das technische Fundament
+titel: 'HTTPS und Sicherheits-Header: das technische Fundament für datenschutzkonforme Websites'
 datum: 2026-12-01
 beschreibung: Verschlüsselung ist Pflicht, Sicherheits-Header sind Stand der Technik. Welche Header sinnvoll sind und was sie bewirken.
 bild: /img/blog/https-und-sicherheits-header.jpg
@@ -7,6 +7,7 @@ bild_alt: Vorhängeschloss auf einer Computertastatur
 bild_credit: Sasun Bughdaryan
 bild_quelle: https://unsplash.com/photos/QP7RBa5r8HM
 unsplash_id: QP7RBa5r8HM
+entwurf: false
 ---
 
 Datenschutz beginnt bei der Technik. Art. 32 DSGVO verlangt geeignete technische Maßnahmen, um Daten zu schützen, und zwar nach dem Stand der Technik. Für Websites heißt das vor allem: Verschlüsselung und ein paar gut gewählte Einstellungen auf dem Server.
