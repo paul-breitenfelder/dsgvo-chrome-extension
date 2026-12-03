@@ -6,7 +6,7 @@ datum: 2026-11-24
 dienste: [metapixel, fbplugin]
 bild_suche: social media marketing phone
 bild: /img/blog/meta-pixel-dsgvo.jpg
-bild_alt: Hand hält ein Smartphone neben einem Laptop auf dem Schreibtisch
+bild_alt: Hand hält ein Smartphone mit Social-Media-Feed neben einem Laptop
 bild_credit: "Foto: Karolina Grabowska auf Unsplash"
 bild_quelle: https://unsplash.com/photos/hand-holding-phone-next-to-laptop-on-desk-j9cpbhmwPkM
 bild_original: https://images.unsplash.com/photo-1754834760252-3e01df56850c

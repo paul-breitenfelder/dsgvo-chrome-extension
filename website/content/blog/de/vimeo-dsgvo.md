@@ -6,7 +6,7 @@ datum: 2026-11-23
 dienste: [vimeo]
 bild_suche: video editing studio
 bild: /img/blog/vimeo-dsgvo.jpg
-bild_alt: Aufgerollter 8-mm-Filmstreifen auf weißem Hintergrund
+bild_alt: Geschwungener 8-mm-Filmstreifen vor grauem Hintergrund
 bild_credit: "Foto: Denise Jans auf Unsplash"
 bild_quelle: https://unsplash.com/photos/photography-of-camera-reel-film-9lTUAlNB87M
 bild_original: https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9

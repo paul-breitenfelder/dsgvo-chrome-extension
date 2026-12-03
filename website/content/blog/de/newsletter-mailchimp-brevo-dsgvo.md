@@ -6,7 +6,7 @@ datum: 2026-11-25
 dienste: [mailchimp, brevo]
 bild_suche: email inbox laptop
 bild: /img/blog/newsletter-mailchimp-brevo-dsgvo.jpg
-bild_alt: Weißer Briefumschlag und grauer Bleistift auf hellem Untergrund
+bild_alt: Weißer Briefumschlag mit Schleife und Bleistift auf hellem Holz
 bild_credit: "Foto: Joanna Kosinska auf Unsplash"
 bild_quelle: https://unsplash.com/photos/white-envelop-and-gray-pencil-on-white-panel-LbMy35NyCNg
 bild_original: https://images.unsplash.com/photo-1494426383302-7b9d36a1a028

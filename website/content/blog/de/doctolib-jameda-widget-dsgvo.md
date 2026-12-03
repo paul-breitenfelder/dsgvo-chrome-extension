@@ -6,7 +6,7 @@ datum: 2026-11-22
 dienste: [doctolib, jameda]
 bild_suche: doctor office reception
 bild: /img/blog/doctolib-jameda-widget-dsgvo.jpg
-bild_alt: Stethoskop auf einem Holztisch
+bild_alt: Stethoskop, Fieberthermometer und Tabletten auf einem Holztisch
 bild_credit: "Foto: Kristine Wook auf Unsplash"
 bild_quelle: https://unsplash.com/photos/black-and-silver-stethoscope-on-brown-wooden-table-kIZCzaf0jko
 bild_original: https://images.unsplash.com/photo-1606618871497-d848be8dc159
