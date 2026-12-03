@@ -2,7 +2,7 @@
 
 Prüft die aktuell geöffnete Webseite auf typische DSGVO- und TDDDG-Probleme und gibt einen Score mit konkreten Empfehlungen aus.
 
-![Demo](../dsgvo-scanner-demo.gif)
+![Demo](dsgvo-scanner-demo.gif)
 
 
 ## Was geprüft wird
