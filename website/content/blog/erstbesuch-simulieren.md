@@ -1,5 +1,5 @@
 ---
-titel: „Erstbesuch simulieren“ – was deine Website vor der Einwilligung lädt
+titel: „Erstbesuch simulieren“ — Finder heraus, was deine Website vor der Einwilligung lädt
 datum: 2026-11-28
 beschreibung: Wer die eigene Website prüft, hat das Cookie-Banner meist längst weggeklickt. Diese Funktion zeigt die Seite so, wie sie ein neuer Besucher sieht.
 bild: /img/blog/erstbesuch-simulieren.jpg
@@ -8,6 +8,8 @@ bild_credit: Taylor Vick
 bild_quelle: https://unsplash.com/photos/aWslrFhs1w4
 unsplash_id: aWslrFhs1w4
 bild_original: https://images.unsplash.com/photo-1564457461758-8ff96e439e83
+entwurf: false
+strukturiert: null
 ---
 
 Ein typisches Szenario: Du prüfst deine eigene Website und alles sieht gut aus. Tatsächlich hast du vor Wochen auf „Alle akzeptieren“ geklickt. Seitdem lädt deine Seite für dich alle Dienste. Welche davon auch neue Besucher ohne Einwilligung trifft, siehst du so nicht.
