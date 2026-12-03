@@ -19,17 +19,26 @@ function felder(md) {
 
 async function basisUrl(quelle) {
   const id = new URL(quelle).pathname.split('/').filter(Boolean).pop().slice(-11);
-  // 1. Offizieller Download-Link der Fotoseite, leitet auf images.unsplash.com weiter
-  const dl = await fetch(`https://unsplash.com/photos/${id}/download?force=true`, { headers: UA, redirect: 'manual' });
-  const loc = dl.headers.get('location') || '';
-  if (dl.status >= 300 && dl.status < 400 && loc.startsWith('https://images.unsplash.com/photo-')) return loc.split('?')[0];
-  if (loc.includes('plus.unsplash.com')) throw new Error(`Unsplash+-Foto (${id}), nicht kostenlos`);
+  // 1. Offizieller Download-Link der Fotoseite, leitet (ggf. über mehrere Stufen) auf images.unsplash.com weiter
+  let url = `https://unsplash.com/photos/${id}/download?force=true`;
+  const kette = [];
+  let dl;
+  for (let hop = 0; hop < 6; hop++) {
+    dl = await fetch(url, { headers: UA, redirect: 'manual' });
+    const loc = dl.headers.get('location');
+    kette.push(`${dl.status}${loc ? ' → ' + loc.slice(0, 120) : ''}`);
+    if (!(dl.status >= 300 && dl.status < 400 && loc)) break;
+    const next = new URL(loc, url);
+    if (next.hostname === 'plus.unsplash.com') throw new Error(`Unsplash+-Foto (${id}), nicht kostenlos`);
+    if (next.hostname === 'images.unsplash.com' && next.pathname.startsWith('/photo-')) return next.origin + next.pathname;
+    url = next.href;
+  }
   // 2. Ersatzweise og:image der Fotoseite
   const res = await fetch(quelle, { headers: UA });
   const html = res.ok ? await res.text() : '';
   const og = html.match(/<meta[^>]*property="og:image"[^>]*content="([^"]+)"/)?.[1] || html.match(/<meta[^>]*content="([^"]+)"[^>]*property="og:image"/)?.[1] || '';
   if (og.startsWith('https://images.unsplash.com/photo-')) return og.replace(/&amp;/g, '&').split('?')[0];
-  throw new Error(`keine Bildadresse gefunden (Download ${dl.status}, Fotoseite ${res.status})`);
+  throw new Error(`keine Bildadresse gefunden (Download: ${kette.join(' | ')}; Fotoseite ${res.status})`);
 }
 
 for (const lang of readdirSync('content/blog')) {
