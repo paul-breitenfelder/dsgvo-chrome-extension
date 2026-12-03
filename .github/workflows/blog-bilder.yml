@@ -1,0 +1,42 @@
+name: Blog-Bilder
+
+# Lädt fehlende Unsplash-Titelbilder der Blogartikel nach website/site/img/blog/ und committet sie
+# (npm run bilder; Quelle: Feld bild_original bzw. unsplash_id im Artikel).
+on:
+  push:
+    paths:
+      - 'website/content/blog/**'
+      - 'website/scripts/bilder-laden.mjs'
+      - '.github/workflows/blog-bilder.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-bilder-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  bilder:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Abhängigkeiten
+        run: npm ci --ignore-scripts
+      - name: Fehlende Bilder laden
+        run: npm run bilder
+      - name: Bilder committen
+        run: |
+          git add site/img/blog
+          if git diff --cached --quiet; then echo "Keine neuen Bilder."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Blog: Unsplash-Titelbilder geladen (selbst gehostet)"
+          git push
