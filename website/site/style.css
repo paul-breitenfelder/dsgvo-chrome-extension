@@ -496,8 +496,31 @@ details[open] > summary svg { transform: rotate(180deg); }
   .f-body { padding-left: 20px; }
   .scanform .btn-lg { flex: 1 1 100%; }
   .how { grid-template-columns: 1fr; gap: 24px; }
-  .how-visual { order: -1; top: 116px; height: 240px; z-index: 2; }
+  .how-visual { order: -1; top: 80px; height: 240px; z-index: 2; }
   .how-step { min-height: 260px; }
+}
+
+/* Smartphones */
+@media (max-width: 600px) {
+  /* Befunde: Kategorie-Badge unter den Titel, Pfeil oben rechts, damit lange Titel nicht in eine schmale Spalte gedrückt werden */
+  .finding summary { display: grid; grid-template-columns: 10px minmax(0, 1fr) 18px; column-gap: 12px; row-gap: 6px; padding: 14px 16px; align-items: start; }
+  .finding summary .dot { grid-column: 1; grid-row: 1; margin-top: 7px; }
+  .finding summary .f-title { grid-column: 2; grid-row: 1; }
+  .finding summary .tag { grid-column: 2; grid-row: 2; justify-self: start; }
+  .finding summary svg { grid-column: 3; grid-row: 1; margin-top: 3px; }
+  .f-body { padding: 0 16px 16px 38px; }
+  /* Filter als wischbare Zeile statt zweizeilig */
+  .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: none; }
+  /* Lange deutsche Wörter in Überschriften trennen statt überlaufen */
+  h1, h2 { overflow-wrap: break-word; hyphens: auto; }
+  .legal h1 { font-size: 30px; }
+  .scanhero h1 { font-size: 34px; }
+  .pagehead h1, .article h1 { font-size: 30px; }
+  /* Tabellen in Impressum/Datenschutz umbrechen statt überlaufen */
+  .legal table { table-layout: fixed; font-size: 14px; }
+  .legal th, .legal td { padding: 8px 10px; overflow-wrap: anywhere; hyphens: auto; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
