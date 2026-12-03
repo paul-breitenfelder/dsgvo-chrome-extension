@@ -2,6 +2,7 @@
 
 Prüft die aktuell geöffnete Webseite auf typische DSGVO- und TDDDG-Probleme und gibt einen Score mit konkreten Empfehlungen aus.
 
+
 ## Installation (Entwicklermodus)
 
 1. ZIP entpacken.
@@ -9,6 +10,7 @@ Prüft die aktuell geöffnete Webseite auf typische DSGVO- und TDDDG-Probleme un
 3. Oben rechts **Entwicklermodus** aktivieren.
 4. **Entpackte Erweiterung laden** → den Ordner `dsgvo-scanner` wählen.
 5. Erweiterung anpinnen (Puzzle-Symbol → Pin) und auf einer beliebigen Webseite anklicken.
+
 
 ## Was geprüft wird
 
@@ -50,6 +52,7 @@ donate: {
 },
 ```
 
+
 ## Dateien
 
 | Datei | Zweck |
@@ -63,6 +66,7 @@ donate: {
 | `config.js` | Spenden-Link und Einstellungen |
 | `website/` | Landingpage mit Impressum und Datenschutzerklärung (statisch, auf Vercel) |
 
+
 ## Grenzen
 
 - Heuristische Einschätzung, **keine Rechtsberatung**.
@@ -71,47 +75,6 @@ donate: {
 - Ob eine Datenschutzerklärung inhaltlich vollständig ist, kann nicht geprüft werden.
 - Chrome speichert standardmäßig max. 250 Ressourcen-Einträge – bei sehr großen Seiten können nachgeladene Tracker fehlen.
 
-## Für den Chrome Web Store
-
-Paket bauen:
-
-```bash
-./scripts/package.sh
-```
-
-Das erzeugt `build/dsgvo-scanner-<version>.zip` mit genau den Dateien, die die Erweiterung zur Laufzeit braucht (`manifest.json` im ZIP-Stamm). Dieses ZIP im [Developer Dashboard](https://chrome.google.com/webstore/devconsole) hochladen. Für jedes Update vorher `version` in `manifest.json` erhöhen.
-
-Datenschutz-URL für den Store-Eintrag: https://dsgvo-scanner-erweiterung.vercel.app/datenschutz
-
-## Website
-
-Der Ordner `website/` enthält die Landingpage (https://dsgvo-scanner-erweiterung.vercel.app). Sie ist statisch: kein JavaScript, keine Cookies, kein Tracking.
-
-- `site/`: HTML und CSS
-- `vercel.json`: Build und Sicherheits-Header
-- `package.json`: lädt nur die Schrift Roboto, die beim Build nach `dist/fonts/` kopiert wird
-
-Lokal ansehen:
-
-```bash
-cd website
-npm install
-rm -rf dist && cp -r site dist && mkdir -p dist/fonts && cp node_modules/@fontsource-variable/roboto/files/roboto-latin-*wght-normal.woff2 dist/fonts/
-python3 -m http.server 8000 --directory dist
-```
-
-Wird das Vercel-Projekt mit diesem Repository verbunden, muss dort als Root Directory `website` eingetragen sein.
-
-## Inhalte bearbeiten (Sveltia CMS)
-
-Alle Texte der Website liegen in `website/content/` und lassen sich unter `/admin` bearbeiten:
-
-- `landing.json`: Texte der Landingpage, CTA-Bild, Seitentitel
-- `datenschutz.md`: Datenschutzerklärung ab Abschnitt 2 (Markdown)
-- `impressum.json`: Anbieterdaten für Impressum und „Verantwortlicher“
-- `allgemein.json`: Store-Link für alle Buttons, Copyright
-
-Anmeldung mit „Mit Zugriffstoken anmelden“ und einem GitHub Fine-grained Token (nur dieses Repository, Contents: Read and write). Jede Änderung ist ein Commit auf `main`. `website/build.mjs` setzt die Inhalte beim Build in die Seiten ein.
 
 ## Lizenz
 
