@@ -1,13 +1,15 @@
 ---
-titel: Das datenschutzkonforme Kontaktformular – fünf Regeln
+titel: Datenschutzkonforme Kontaktformulare — 5 Regeln
 datum: 2026-11-26
-beschreibung: Verschlüsselung, wenige Pflichtfelder, ein klarer Hinweis und Spamschutz ohne Google. So baust du ein Kontaktformular, das die DSGVO einhält.
+beschreibung: Verschlüsselung, wenige Pflichtfelder, ein klarer Datenschutzhinweis und Spamschutz ohne Google. So baust du ein Kontaktformular, das die DSGVO einhält.
 bild: /img/blog/kontaktformular-datenschutzkonform.jpg
 bild_alt: Geöffnete Briefumschläge auf einem Stapel
 bild_credit: sue hughes
 bild_quelle: https://unsplash.com/photos/toQNPpuDuwI
 unsplash_id: toQNPpuDuwI
 bild_original: https://images.unsplash.com/photo-1559057287-ce0f595679a8
+entwurf: false
+strukturiert: null
 ---
 
 Ein Kontaktformular sammelt personenbezogene Daten: mindestens einen Namen und eine E-Mail-Adresse, oft mehr. Damit gelten die Regeln der DSGVO. Die gute Nachricht: Ein sauberes Formular ist nicht kompliziert.
