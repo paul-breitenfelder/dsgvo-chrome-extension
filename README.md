@@ -4,6 +4,7 @@ Prüft die aktuell geöffnete Webseite auf typische DSGVO- und TDDDG-Probleme un
 
 ![Demo](dsgvo-scanner-demo.gif)
 
+![Demo](dsgvo-scanner-widget-demo.gif)
 
 ## Was geprüft wird
 
