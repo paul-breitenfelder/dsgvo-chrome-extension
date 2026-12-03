@@ -27,8 +27,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: gray-matter installieren
-        run: npm install --no-save --no-package-lock --ignore-scripts gray-matter@4.0.3
       - name: Fehlende Bilder laden
         run: node scripts/blog-bilder.mjs
       - name: Bilder committen

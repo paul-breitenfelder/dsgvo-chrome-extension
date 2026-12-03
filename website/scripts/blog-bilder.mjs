@@ -1,34 +1,46 @@
 // Lädt fehlende Blog-Titelbilder von Unsplash und legt sie selbst gehostet unter site/img/blog/ ab.
 // Quelle ist das Feld bild_quelle (Link zur Fotoseite), Ziel das Feld bild (/img/blog/<slug>.jpg).
-// Format: Querformat 1600×900, JPEG, Qualität 75. Läuft im GitHub-Workflow „Blog-Bilder“.
+// Format: Querformat 1600×900, JPEG, Qualität 75. Läuft im GitHub-Workflow „Blog-Bilder“, ohne npm-Pakete.
+// Meldungen erscheinen in GitHub als Annotationen (::notice:: / ::error::).
 import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
-import matter from 'gray-matter';
 
 const PARAMS = 'w=1600&h=900&fit=crop&crop=entropy&fm=jpg&q=75';
-const UA = { 'user-agent': 'Mozilla/5.0 (compatible; dsgvo-scanner-blog-bilder/1.0)' };
+const UA = { 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', accept: 'text/html,image/*,*/*' };
+const gh = (lvl, msg) => console.log(process.env.GITHUB_ACTIONS ? `::${lvl} title=Blog-Bilder::${msg}` : `${lvl}: ${msg}`);
 let fehler = 0, neu = 0;
 
-async function bildUrl(seite) {
-  const res = await fetch(seite, { headers: UA, redirect: 'follow' });
-  if (!res.ok) throw new Error(`Fotoseite antwortet mit ${res.status}`);
-  const html = await res.text();
-  if (/plus\.unsplash\.com/.test(html.match(/<meta[^>]+property="og:image"[^>]+>/)?.[0] || '')) throw new Error('Unsplash+-Foto, nicht kostenlos');
-  const og = html.match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/)?.[1]
-    || html.match(/https:\/\/images\.unsplash\.com\/photo-[A-Za-z0-9_-]+/)?.[0];
-  if (!og || !og.startsWith('https://images.unsplash.com/')) throw new Error('keine Bildadresse auf der Fotoseite gefunden');
-  return og.replace(/&amp;/g, '&').split('?')[0] + '?' + PARAMS;
+// Nur die beiden benötigten Felder aus dem Frontmatter lesen
+function felder(md) {
+  const fm = md.match(/^---\n([\s\S]*?)\n---/)?.[1] || '';
+  const get = (k) => fm.match(new RegExp(`^${k}:\\s*["']?([^"'\\n]+?)["']?\\s*$`, 'm'))?.[1];
+  return { bild: get('bild'), quelle: get('bild_quelle') };
+}
+
+async function basisUrl(quelle) {
+  const id = new URL(quelle).pathname.split('/').filter(Boolean).pop().slice(-11);
+  // 1. Offizieller Download-Link der Fotoseite, leitet auf images.unsplash.com weiter
+  const dl = await fetch(`https://unsplash.com/photos/${id}/download?force=true`, { headers: UA, redirect: 'manual' });
+  const loc = dl.headers.get('location') || '';
+  if (dl.status >= 300 && dl.status < 400 && loc.startsWith('https://images.unsplash.com/photo-')) return loc.split('?')[0];
+  if (loc.includes('plus.unsplash.com')) throw new Error(`Unsplash+-Foto (${id}), nicht kostenlos`);
+  // 2. Ersatzweise og:image der Fotoseite
+  const res = await fetch(quelle, { headers: UA });
+  const html = res.ok ? await res.text() : '';
+  const og = html.match(/<meta[^>]*property="og:image"[^>]*content="([^"]+)"/)?.[1] || html.match(/<meta[^>]*content="([^"]+)"[^>]*property="og:image"/)?.[1] || '';
+  if (og.startsWith('https://images.unsplash.com/photo-')) return og.replace(/&amp;/g, '&').split('?')[0];
+  throw new Error(`keine Bildadresse gefunden (Download ${dl.status}, Fotoseite ${res.status})`);
 }
 
 for (const lang of readdirSync('content/blog')) {
   for (const f of readdirSync(`content/blog/${lang}`).filter((x) => x.endsWith('.md'))) {
-    const { data } = matter(readFileSync(`content/blog/${lang}/${f}`, 'utf8'));
-    if (!data.bild || !data.bild_quelle || !String(data.bild).startsWith('/img/blog/')) continue;
-    const ziel = 'site' + data.bild;
+    const { bild, quelle } = felder(readFileSync(`content/blog/${lang}/${f}`, 'utf8'));
+    if (!bild || !quelle || !bild.startsWith('/img/blog/')) continue;
+    const ziel = 'site' + bild;
     if (existsSync(ziel)) continue;
     try {
-      if (!/^https:\/\/unsplash\.com\/photos\//.test(data.bild_quelle)) throw new Error('bild_quelle ist keine Unsplash-Fotoseite');
-      const url = await bildUrl(data.bild_quelle);
+      if (!/^https:\/\/unsplash\.com\/photos\//.test(quelle)) throw new Error('bild_quelle ist keine Unsplash-Fotoseite');
+      const url = (await basisUrl(quelle)) + '?' + PARAMS;
       const res = await fetch(url, { headers: UA });
       const typ = res.headers.get('content-type') || '';
       if (!res.ok || !typ.startsWith('image/')) throw new Error(`Bild antwortet mit ${res.status} (${typ})`);
@@ -36,12 +48,13 @@ for (const lang of readdirSync('content/blog')) {
       mkdirSync(dirname(ziel), { recursive: true });
       writeFileSync(ziel, buf);
       neu++;
-      console.log(`✓ ${ziel} (${Math.round(buf.length / 1024)} KB) ← ${data.bild_quelle}`);
+      console.log(`✓ ${ziel} (${Math.round(buf.length / 1024)} KB) ← ${url}`);
     } catch (e) {
       fehler++;
-      console.error(`✗ ${lang}/${f}: ${e.message}`);
+      gh('error', `${lang}/${f}: ${e.message}`);
     }
   }
 }
-console.log(`${neu} Bild(er) geladen, ${fehler} Fehler.`);
-if (fehler) process.exit(1);
+gh(fehler ? 'error' : 'notice', `${neu} Bild(er) geladen, ${fehler} Fehler.`);
+// Teilerfolge trotzdem committen; nur scheitern, wenn gar nichts geladen werden konnte
+if (fehler && !neu) process.exit(1);
