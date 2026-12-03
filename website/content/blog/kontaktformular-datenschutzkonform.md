@@ -1,5 +1,5 @@
 ---
-titel: Datenschutzkonforme Kontaktformulare — 5 Regeln
+titel: Fünf Regeln für datenschutzkonforme Kontaktformulare
 datum: 2026-11-26
 beschreibung: Verschlüsselung, wenige Pflichtfelder, ein klarer Datenschutzhinweis und Spamschutz ohne Google. So baust du ein Kontaktformular, das die DSGVO einhält.
 bild: /img/blog/kontaktformular-datenschutzkonform.jpg
