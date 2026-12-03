@@ -1,4 +1,4 @@
-# DSGVO-Scanner – Chrome-Erweiterung
+# DSGVO-Scanner Chrome-Erweiterung
 
 Prüft die aktuell geöffnete Webseite auf typische DSGVO- und TDDDG-Probleme und gibt einen Score mit konkreten Empfehlungen aus.
 
