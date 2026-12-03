@@ -1,5 +1,5 @@
 ---
-titel: YouTube-Videos datenschutzkonform einbetten
+titel: 'How-To: YouTube-Videos datenschutzkonform einbetten'
 datum: 2026-11-24
 beschreibung: Ein eingebettetes YouTube-Video schickt Daten an Google, bevor jemand auf Play klickt. Mit einer Zwei-Klick-Lösung oder eigenem Hosting lässt sich das vermeiden.
 bild: /img/blog/youtube-videos-datenschutzkonform-einbetten.jpg
@@ -8,6 +8,8 @@ bild_credit: Jakob Owens
 bild_quelle: https://unsplash.com/photos/4WoyTPMYb_E
 unsplash_id: 4WoyTPMYb_E
 bild_original: https://images.unsplash.com/photo-1635360381874-edd74cbd57f3
+entwurf: false
+strukturiert: null
 ---
 
 Ein Video macht eine Website lebendig. Der schnellste Weg ist der Einbettungscode von YouTube. Der hat aber einen Haken: Schon beim Laden der Seite verbindet sich der Browser mit Google-Servern, lädt Skripte und kann Daten im Browser speichern. Das passiert, bevor jemand das Video überhaupt startet.
