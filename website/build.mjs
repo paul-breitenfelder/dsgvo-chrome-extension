@@ -148,7 +148,21 @@ const bild = (p, cls, lazy = true) => p.bildDa
   ? `<img class="${cls}" src="${esc(p.bild)}" width="1600" height="900" alt="${esc(p.bild_alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async">`
   : `<div class="${cls} ph" role="img" aria-label="${esc(p.bild_alt)}"></div>`;
 
-const meta = (p) => `<time datetime="${iso(p.datum)}">${datum(p.datum)}</time><span aria-hidden="true">·</span><span>${lesezeit(p.content)} Min. Lesezeit</span>`;
+// Kleine Symbole vor Datum, Autor und Lesezeit (16 px, Strichstärke wie die übrigen Icons)
+const META_ICON = {
+  datum: '<svg class="meta-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.25" y="3.25" width="11.5" height="10.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.25 6.5h11.5M5.5 1.75v3M10.5 1.75v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  autor: '<svg class="meta-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="6.6" r="2.1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4.3 12.6c.8-1.6 2.1-2.4 3.7-2.4s2.9.8 3.7 2.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  zeit: '<svg class="meta-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.6V8l2.3 1.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+// Strukturierte Daten aus dem CMS (Block „Strukturierte Daten (Google)“), mit Vorgaben
+const sd = (p) => p.strukturiert || {};
+const autorVon = (p) => sd(p).autor || anbieter.inhaber;
+// Auf Karten: Datum und Lesezeit; im Artikel zusätzlich der Autor
+const meta = (p, { autor = false } = {}) => [
+  `<span class="meta-item">${META_ICON.datum}<time datetime="${iso(p.datum)}">${datum(p.datum)}</time></span>`,
+  autor ? `<span class="meta-item">${META_ICON.autor}<span>${esc(autorVon(p))}</span></span>` : '',
+  `<span class="meta-item">${META_ICON.zeit}<span>${lesezeit(p.content)} Min. Lesezeit</span></span>`,
+].filter(Boolean).join('');
 
 const karte = (p, h = 'h2') => `<article class="post-card">
             <a href="/blog/${p.slug}">
@@ -169,12 +183,27 @@ mkdirSync('dist/blog', { recursive: true });
 const artikelTpl = readFileSync('templates/artikel.html', 'utf8');
 for (const p of posts) {
   const andere = posts.filter((x) => x.slug !== p.slug).slice(0, 3);
+  const s = sd(p);
+  const geaendert = s.geaendert || p.geaendert;
+  if (geaendert && Number.isNaN(new Date(geaendert).getTime())) throw new Error(`Blog „${p.slug}“: Datum „Zuletzt aktualisiert“ ungültig`);
+  const worte = p.content.split(/\s+/).filter(Boolean).length;
+  const schlagwoerter = (Array.isArray(s.schlagwoerter) ? s.schlagwoerter : []).map(String).filter((x) => x.trim());
   const ld = jsonld({
-    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.titel, description: p.beschreibung,
-    datePublished: iso(p.datum), dateModified: iso(p.geaendert || p.datum), inLanguage: 'de-DE',
+    '@context': 'https://schema.org', '@type': ['BlogPosting', 'Article', 'TechArticle'].includes(s.typ) ? s.typ : 'BlogPosting',
+    headline: p.titel, description: p.beschreibung,
+    datePublished: iso(p.datum), dateModified: iso(geaendert || p.datum), inLanguage: 'de-DE',
     mainEntityOfPage: `${SITE}/blog/${p.slug}`, image: p.bildDa ? `${SITE}${p.bild}` : undefined,
-    author: { '@type': 'Person', name: anbieter.inhaber, url: `${SITE}/ueber-uns` },
+    author: { '@type': 'Person', name: autorVon(p), url: s.autor_url || `${SITE}/ueber-uns` },
     publisher: { '@type': 'Organization', name: 'DSGVO-Scanner', logo: { '@type': 'ImageObject', url: `${SITE}/favicon-192.png` } },
+    articleSection: s.rubrik || undefined,
+    keywords: schlagwoerter.length ? schlagwoerter.join(', ') : undefined,
+    wordCount: worte, timeRequired: `PT${lesezeit(p.content)}M`,
+  }) + '\n  ' + jsonld({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/blog` },
+      { '@type': 'ListItem', position: 3, name: p.titel, item: `${SITE}/blog/${p.slug}` },
+    ],
   });
   const out = render(artikelTpl, `Artikel ${p.slug}`, {
     TITEL: esc(p.titel),
@@ -183,7 +212,7 @@ for (const p of posts) {
     HEADER: header('blog'),
     FOOTER: footer(),
     H1: esc(p.titel),
-    META: meta(p),
+    META: meta(p, { autor: true }),
     BILD: `<figure class="article-figure">${bild(p, 'article-img', false)}${credit(p)}</figure>`,
     TEXT: md(p.content),
     WEITERE: andere.map((x) => karte(x, 'h3')).join('\n          '),

@@ -42,6 +42,19 @@ collections:
       - { name: unsplash_id, label: "Unsplash-ID", widget: string, required: false, hint: "Nur für „npm run bilder“, das Unsplash-Fotos auf den eigenen Server lädt. Leer lassen, wenn du das Bild oben hochlädst." }
       - { name: bild_original, label: "Unsplash-Bilddatei", widget: string, required: false, hint: "Optional für „npm run bilder“ und den Workflow „Blog-Bilder“: Adresse aus og:image der Fotoseite ohne ?-Teil, z. B. https://images.unsplash.com/photo-…" }
       - { name: entwurf, label: "Entwurf (nicht veröffentlichen)", widget: boolean, default: false, required: false }
+      - name: strukturiert
+        label: "Strukturierte Daten (Google)"
+        widget: object
+        collapsed: true
+        required: false
+        hint: "Wird als schema.org-Markup (JSON-LD) in den Artikel geschrieben. Titel, Kurzbeschreibung, Datum und Bild kommen automatisch von oben. Alles hier ist optional."
+        fields:
+          - { name: typ, label: "Typ", widget: select, options: [BlogPosting, Article, TechArticle], default: BlogPosting, required: false, hint: "BlogPosting passt für normale Blogartikel. TechArticle für technische Anleitungen." }
+          - { name: autor, label: "Autor", widget: string, required: false, hint: "Leer lassen für den Inhaber aus dem Impressum. Erscheint auch sichtbar im Artikel." }
+          - { name: autor_url, label: "Autor: Profilseite", widget: string, required: false, hint: "Leer lassen für /ueber-uns." }
+          - { name: geaendert, label: "Zuletzt aktualisiert", widget: datetime, time_format: false, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", required: false, hint: "Nur setzen, wenn der Inhalt wirklich überarbeitet wurde (dateModified)." }
+          - { name: rubrik, label: "Rubrik", widget: string, required: false, hint: "z. B. Cookies, Pflichtangaben, Drittanbieter (articleSection)." }
+          - { name: schlagwoerter, label: "Schlagwörter", widget: list, required: false, hint: "Ein paar Suchbegriffe, durch Komma getrennt (keywords)." }
       - { name: body, label: "Text", widget: markdown, hint: "Zwischenüberschriften mit „Überschrift 2“. Die Hauptüberschrift ist der Titel oben." }
 
   - name: seiten

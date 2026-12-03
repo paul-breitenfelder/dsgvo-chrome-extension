@@ -369,6 +369,11 @@ h2 { font-size: 32px; font-weight: 650; }
 .article-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
 .article-figure figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
 .article-figure figcaption a { color: inherit; }
+/* Metazeile mit Symbolen: Datum, Autor, Lesezeit */
+.post-meta { column-gap: 16px; row-gap: 6px; align-items: center; }
+.meta-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.meta-icon { width: 15px; height: 15px; flex: none; opacity: .85; }
+.article > .wrap > .post-meta .meta-icon { width: 16px; height: 16px; }
 .article-cta {
   display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 56px 0 88px; padding: 28px;
   background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-sm);
