@@ -51,12 +51,14 @@ const header = (active) => `<a class="skip" href="#inhalt">Zum Inhalt springen</
     <div class="wrap">
       <a class="brand" href="/">
         ${LOGO}
-        DSGVO-Scanner
+        <span class="brand-name">DSGVO-Scanner</span>
       </a>
-      <nav class="main-nav" aria-label="Hauptnavigation">
+      <input type="checkbox" id="nav-toggle" class="nav-input" aria-controls="hauptmenu">
+      <nav class="main-nav" id="hauptmenu" aria-label="Hauptnavigation">
         ${NAV.map(([key, href, label]) => `<a href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`).join('\n        ')}
       </nav>
       <a class="btn btn-sm" href="${esc(allgemein.store_url)}">${esc(landing.hero.button)}</a>
+      <label for="nav-toggle" class="nav-burger"><span></span><span></span><span></span><span class="sr-only">Menü</span></label>
     </div>
   </header>`;
 

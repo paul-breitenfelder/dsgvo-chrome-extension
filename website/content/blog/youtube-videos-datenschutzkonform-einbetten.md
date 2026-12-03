@@ -7,6 +7,7 @@ bild_alt: Mann filmt mit einer professionellen Videokamera
 bild_credit: Jakob Owens
 bild_quelle: https://unsplash.com/photos/4WoyTPMYb_E
 unsplash_id: 4WoyTPMYb_E
+bild_original: https://images.unsplash.com/photo-1635360381874-edd74cbd57f3
 ---
 
 Ein Video macht eine Website lebendig. Der schnellste Weg ist der Einbettungscode von YouTube. Der hat aber einen Haken: Schon beim Laden der Seite verbindet sich der Browser mit Google-Servern, lädt Skripte und kann Daten im Browser speichern. Das passiert, bevor jemand das Video überhaupt startet.

@@ -40,6 +40,7 @@ collections:
       - { name: bild_credit, label: "Fotonachweis: Name", widget: string, required: false, hint: "z. B. Name der Fotografin. Leer lassen bei eigenen Bildern." }
       - { name: bild_quelle, label: "Fotonachweis: Link", widget: string, required: false, hint: "Link zur Bildseite, z. B. https://unsplash.com/photos/… – bei Unsplash erscheint automatisch „auf Unsplash“." }
       - { name: unsplash_id, label: "Unsplash-ID", widget: string, required: false, hint: "Nur für „npm run bilder“, das Unsplash-Fotos auf den eigenen Server lädt. Leer lassen, wenn du das Bild oben hochlädst." }
+      - { name: bild_original, label: "Unsplash-Bilddatei", widget: string, required: false, hint: "Optional für „npm run bilder“ und den Workflow „Blog-Bilder“: Adresse aus og:image der Fotoseite ohne ?-Teil, z. B. https://images.unsplash.com/photo-…" }
       - { name: entwurf, label: "Entwurf (nicht veröffentlichen)", widget: boolean, default: false, required: false }
       - { name: body, label: "Text", widget: markdown, hint: "Zwischenüberschriften mit „Überschrift 2“. Die Hauptüberschrift ist der Titel oben." }
 

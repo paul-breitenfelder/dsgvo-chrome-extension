@@ -7,6 +7,7 @@ bild_alt: Frau arbeitet an einem Schreibtisch mit Unterlagen und Laptop
 bild_credit: Vitaly Gariev
 bild_quelle: https://unsplash.com/photos/Vvn0OD0IxBM
 unsplash_id: Vvn0OD0IxBM
+bild_original: https://images.unsplash.com/photo-1758876201660-103984519266
 ---
 
 Wer eine geschäftsmäßige Website betreibt, braucht ein Impressum. Seit dem 14. Mai 2024 steht die Pflicht nicht mehr im Telemediengesetz, sondern in § 5 des Digitale-Dienste-Gesetzes (DDG). Inhaltlich hat sich kaum etwas geändert. Viele Websites verweisen aber noch auf das alte „§ 5 TMG“.

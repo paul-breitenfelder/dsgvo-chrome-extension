@@ -7,6 +7,7 @@ bild_alt: Nahaufnahme von Schokoladenkeksen auf einer Marmorplatte
 bild_credit: Erol Ahmed
 bild_quelle: https://unsplash.com/photos/FpnTM-OER_w
 unsplash_id: FpnTM-OER_w
+bild_original: https://images.unsplash.com/photo-1495085570317-992279e0c33d
 ---
 
 Fast jede Website zeigt beim ersten Besuch ein Cookie-Banner. Viele davon sind so gebaut, dass man möglichst schnell auf „Alle akzeptieren“ klickt. Genau das ist nicht erlaubt.

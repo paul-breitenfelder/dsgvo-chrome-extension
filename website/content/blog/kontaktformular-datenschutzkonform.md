@@ -7,6 +7,7 @@ bild_alt: Geöffnete Briefumschläge auf einem Stapel
 bild_credit: sue hughes
 bild_quelle: https://unsplash.com/photos/toQNPpuDuwI
 unsplash_id: toQNPpuDuwI
+bild_original: https://images.unsplash.com/photo-1559057287-ce0f595679a8
 ---
 
 Ein Kontaktformular sammelt personenbezogene Daten: mindestens einen Namen und eine E-Mail-Adresse, oft mehr. Damit gelten die Regeln der DSGVO. Die gute Nachricht: Ein sauberes Formular ist nicht kompliziert.

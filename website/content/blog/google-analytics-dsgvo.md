@@ -7,6 +7,7 @@ bild_alt: Laptop mit Diagrammen einer Performance-Analyse auf dem Bildschirm
 bild_credit: Luke Chesser
 bild_quelle: https://unsplash.com/photos/JKUTrJ4vK00
 unsplash_id: JKUTrJ4vK00
+bild_original: https://images.unsplash.com/photo-1551288049-bebda4e38f71
 ---
 
 Google Analytics ist das verbreitetste Analyse-Tool. Ob man es datenschutzkonform nutzen kann, war lange umstritten. Heute ist die Lage klarer, aber nicht ganz entspannt.

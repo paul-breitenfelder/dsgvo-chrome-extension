@@ -22,9 +22,12 @@ for (const f of readdirSync(dir).filter((x) => x.endsWith('.md'))) {
   const ziel = 'site' + data.bild;
   if (existsSync(ziel) && !alle) continue;
 
-  // Der Download-Endpunkt zählt den Download bei Unsplash (wie es die Unsplash-Richtlinien wünschen)
-  // und leitet auf die Bilddatei weiter. w=1600 hält die Datei klein genug für das Web.
-  const url = `https://unsplash.com/photos/${data.unsplash_id}/download?force=true&w=1600`;
+  // Bevorzugt die Bilddatei auf dem Unsplash-CDN (Feld „bild_original“, aus og:image der Fotoseite):
+  // unsplash.com selbst sperrt automatisierte Abrufe per Bot-Schutz, images.unsplash.com nicht.
+  // Zuschnitt 1600 × 900 (16:9), JPEG, Qualität 75.
+  // Ohne „bild_original“: Download-Endpunkt (zählt den Download bei Unsplash, wie es die Richtlinien wünschen).
+  const cdn = typeof data.bild_original === 'string' && /^https:\/\/images\.unsplash\.com\/photo-[\w-]+$/.test(data.bild_original) ? data.bild_original : null;
+  const url = cdn ? `${cdn}?w=1600&h=900&fit=crop&crop=entropy&fm=jpg&q=75` : `https://unsplash.com/photos/${data.unsplash_id}/download?force=true&w=1600`;
   try {
     const res = await fetch(url, { redirect: 'follow' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);

@@ -7,6 +7,7 @@ bild_alt: Richterhammer aus Holz neben einem Buch auf dunklem Untergrund
 bild_credit: Sasun Bughdaryan
 bild_quelle: https://unsplash.com/photos/FaTLrG5-ViE
 unsplash_id: FaTLrG5-ViE
+bild_original: https://images.unsplash.com/photo-1767972463877-b64ba4283cd0
 ---
 
 Wenn von „Cookie-Pflicht“ die Rede ist, geht es meist um § 25 des Telekommunikation-Digitale-Dienste-Datenschutz-Gesetzes, kurz TDDDG. Bis Mai 2024 hieß es TTDSG. Der Inhalt ist gleich geblieben.

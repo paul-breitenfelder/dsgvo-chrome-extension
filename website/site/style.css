@@ -316,6 +316,20 @@ h2 { font-size: 32px; font-weight: 650; }
 .main-nav a:hover { color: var(--heading); background: var(--surface-subtle); }
 .main-nav a[aria-current="page"] { color: var(--accent); background: var(--accent-subtle); }
 
+/* Mobile Navigation: Hamburger rechts neben dem Button, öffnet ein Vollbild-Menü.
+   Ohne JavaScript (die Seite lädt keins): eine versteckte Checkbox (#nav-toggle) steuert das Menü wie beim Farbschema. */
+.nav-input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
+.nav-burger { display: none; position: relative; width: 40px; height: 40px; flex: none; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface-subtle); color: var(--heading); cursor: pointer; }
+.nav-burger:hover { background: var(--surface); }
+.nav-input:focus-visible ~ .nav-burger { box-shadow: 0 0 0 3px var(--focus); }
+.nav-burger span:not(.sr-only) { position: absolute; left: 11px; width: 16px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .35s cubic-bezier(.7, 0, .2, 1), opacity .2s, top .35s cubic-bezier(.7, 0, .2, 1); }
+.nav-burger span:nth-child(1) { top: 13px; }
+.nav-burger span:nth-child(2) { top: 19px; }
+.nav-burger span:nth-child(3) { top: 25px; }
+.nav-input:checked ~ .nav-burger span:nth-child(1) { top: 19px; transform: rotate(45deg); }
+.nav-input:checked ~ .nav-burger span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-input:checked ~ .nav-burger span:nth-child(3) { top: 19px; transform: rotate(-45deg); }
+
 /* ---------- Seitenkopf für Unterseiten ---------- */
 .page-intro { padding: 72px 0 0; }
 .page-intro h1 { font-size: 44px; font-weight: 700; letter-spacing: -0.025em; max-width: 22ch; text-wrap: balance; }
@@ -432,14 +446,35 @@ h2 { font-size: 32px; font-weight: 650; }
   .section-head { margin-bottom: 28px; }
 }
 @media (max-width: 720px) {
-  /* Zweite Zeile für die Navigation. Der Kopf scrollt hier mit, damit er nicht zu viel Platz belegt. */
-  :root { --header-h: 0px; }
-  .top { position: static; }
-  .top .wrap { grid-template-columns: 1fr auto; grid-template-areas: "brand btn" "nav nav"; height: auto; padding-top: 10px; padding-bottom: 6px; row-gap: 6px; }
-  .top .brand { grid-area: brand; }
-  .top .btn { grid-area: btn; }
-  .main-nav { grid-area: nav; overflow-x: auto; }
-  .main-nav a { padding: 8px 12px; white-space: nowrap; }
+  /* Kopf bleibt oben fixiert: Logo, Button, Hamburger. Die Navigation wird zum Vollbild-Menü. */
+  .top .wrap { grid-template-columns: 1fr auto auto; gap: 8px; }
+  .nav-burger { display: block; }
+  .top .brand { gap: 8px; white-space: nowrap; }
+  .top .btn { padding: 0 12px; font-size: 13px; }
+  /* Liegt unter Logo, Button und Hamburger (z-index -1 im Stapelkontext des Kopfs) */
+  .main-nav {
+    position: fixed; inset: 0; z-index: -1; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0;
+    padding: calc(var(--header-h) + 16px) 24px 32px; overflow-y: auto; overscroll-behavior: contain; background: var(--surface);
+    visibility: hidden; clip-path: circle(0 at calc(100% - 44px) 30px);
+    transition: clip-path .55s cubic-bezier(.7, 0, .2, 1), visibility 0s linear .55s;
+  }
+  .main-nav::before { content: ""; position: absolute; left: 0; right: 0; top: var(--header-h); border-top: 1px solid var(--border); }
+  .nav-input:checked ~ .main-nav { visibility: visible; clip-path: circle(150% at calc(100% - 44px) 30px); transition: clip-path .6s cubic-bezier(.7, 0, .2, 1), visibility 0s; }
+  .main-nav a {
+    position: relative; padding: 22px 4px; border-radius: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.01em; color: var(--heading); background: none;
+    opacity: 0; transform: translateY(-14px); transition: opacity .3s, transform .45s cubic-bezier(.2, .7, .2, 1);
+  }
+  .main-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; border-bottom: 1px solid var(--border); transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+  .main-nav a:hover, .main-nav a[aria-current="page"] { background: none; color: var(--accent); }
+  .main-nav a[aria-current="page"]::before { content: ""; position: absolute; left: -24px; top: 50%; width: 4px; height: 28px; margin-top: -14px; border-radius: 0 4px 4px 0; background: var(--accent); }
+  .nav-input:checked ~ .main-nav a { opacity: 1; transform: none; }
+  .nav-input:checked ~ .main-nav a::after { transform: scaleX(1); }
+  .nav-input:checked ~ .main-nav a:nth-child(1), .nav-input:checked ~ .main-nav a:nth-child(1)::after { transition-delay: .18s; }
+  .nav-input:checked ~ .main-nav a:nth-child(2), .nav-input:checked ~ .main-nav a:nth-child(2)::after { transition-delay: .24s; }
+  .nav-input:checked ~ .main-nav a:nth-child(3), .nav-input:checked ~ .main-nav a:nth-child(3)::after { transition-delay: .30s; }
+  .nav-input:checked ~ .main-nav a:nth-child(4), .nav-input:checked ~ .main-nav a:nth-child(4)::after { transition-delay: .36s; }
+  .nav-input:checked ~ .main-nav a:nth-child(n+5), .nav-input:checked ~ .main-nav a:nth-child(n+5)::after { transition-delay: .42s; }
+  :root:has(#nav-toggle:checked) { overflow: hidden; }
   .post-grid { grid-template-columns: 1fr; }
   .post-grid > :nth-child(3):last-child { display: block; }
   .bottom nav { flex-wrap: wrap; gap: 8px 20px; }
@@ -488,3 +523,13 @@ h2 { font-size: 32px; font-weight: 650; }
   }
 }
 
+
+/* Sehr schmale Bildschirme: im Kopf nur das Logo, der Name bleibt für Screenreader erhalten */
+@media (max-width: 374px) {
+  .top .brand-name { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* Mobiles Menü ohne Bewegung, wenn reduzierte Bewegung eingestellt ist */
+@media (prefers-reduced-motion: reduce) {
+  .main-nav, .main-nav a, .main-nav a::after, .nav-burger span { transition: none !important; }
+}

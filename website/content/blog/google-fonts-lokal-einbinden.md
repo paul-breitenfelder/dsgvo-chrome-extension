@@ -7,6 +7,7 @@ bild_alt: Hölzerne Druckbuchstaben in einem Setzkasten
 bild_credit: Fabio Santaniello Bruun
 bild_quelle: https://unsplash.com/photos/Y6tGu-OH8lA
 unsplash_id: Y6tGu-OH8lA
+bild_original: https://images.unsplash.com/photo-1533226458520-6f71cffeaa6a
 ---
 
 Google Fonts sind beliebt: kostenlos, hübsch und schnell eingebunden. Die bequemste Variante ist ein Link auf `fonts.googleapis.com`. Genau diese Variante ist das Problem.

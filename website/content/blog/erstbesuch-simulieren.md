@@ -7,6 +7,7 @@ bild_alt: Serverraum mit Reihen von Serverschränken und blauen Kabeln
 bild_credit: Taylor Vick
 bild_quelle: https://unsplash.com/photos/aWslrFhs1w4
 unsplash_id: aWslrFhs1w4
+bild_original: https://images.unsplash.com/photo-1564457461758-8ff96e439e83
 ---
 
 Ein typisches Szenario: Du prüfst deine eigene Website und alles sieht gut aus. Tatsächlich hast du vor Wochen auf „Alle akzeptieren“ geklickt. Seitdem lädt deine Seite für dich alle Dienste. Welche davon auch neue Besucher ohne Einwilligung trifft, siehst du so nicht.

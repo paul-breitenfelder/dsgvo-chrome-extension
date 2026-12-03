@@ -7,6 +7,7 @@ bild_alt: Lupe neben einem Laptop auf einer Marmorplatte
 bild_credit: MJ Duford
 bild_quelle: https://unsplash.com/photos/P_5mirRrg0k
 unsplash_id: P_5mirRrg0k
+bild_original: https://images.unsplash.com/photo-1743796055664-3473eedab36e
 ---
 
 Der DSGVO-Scanner ist eine Chrome-Erweiterung. Du öffnest eine Website, klickst auf das Symbol und bekommst nach wenigen Sekunden einen Datenschutz-Score von 0 bis 100. Darunter stehen die einzelnen Befunde, sortiert nach kritisch, Warnung, Hinweis und OK. Jeder Befund erklärt das Problem, nennt eine Lösung und die Rechtsgrundlage.
