@@ -1,6 +1,7 @@
 ---
 titel: „Erstbesuch simulieren“ — Finder heraus, was deine Website vor der Einwilligung lädt
 datum: 2026-11-28
+tag: DSGVO-Scanner
 beschreibung: Wer die eigene Website prüft, hat das Cookie-Banner meist längst weggeklickt. Diese Funktion zeigt die Seite so, wie sie ein neuer Besucher sieht.
 bild: /img/blog/erstbesuch-simulieren.jpg
 bild_alt: Serverraum mit Reihen von Serverschränken und blauen Kabeln

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "DSGVO-Scanner | Cookies & Tracker Audit Tool",
+  "name": "DSGVO-Scanner | Datenschutzrisiken, Tracker & Cookies erkennen",
   "short_name": "DSGVO-Scanner",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Prüfe Websites auf Datenschutzrisiken nach DSGVO. Finde mit einem Klick Tracker, Cookies und fehlende Pflichtangaben.",
   "homepage_url": "https://dsgvo-scanner-erweiterung.vercel.app",
   "minimum_chrome_version": "112",

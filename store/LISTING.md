@@ -4,10 +4,10 @@ Texte zum Kopieren in das Developer Dashboard. Bilder liegen in diesem Ordner.
 
 ## Store-Eintrag
 
-**Name** (kommt aus `manifest.json`, 44 von 75 Zeichen; `short_name` bleibt „DSGVO-Scanner“)
+**Name** (kommt aus `manifest.json`, 62 von 75 Zeichen; `short_name` bleibt „DSGVO-Scanner“)
 
 ```
-DSGVO-Scanner | Cookies & Tracker Audit Tool
+DSGVO-Scanner | Datenschutzrisiken, Tracker & Cookies erkennen
 ```
 
 **Kurzbeschreibung** (kommt aus `manifest.json`, 117 von 132 Zeichen)

@@ -1,6 +1,7 @@
 ---
 titel: 'How-To: Kontaktformulare datenschutzkonform umsetzen'
 datum: 2026-11-26
+tag: Basics
 beschreibung: Verschlüsselung, wenige Pflichtfelder, ein klarer Datenschutzhinweis und Spamschutz ohne Google. So baust du ein Kontaktformular, das die DSGVO einhält.
 bild: /img/blog/kontaktformular-datenschutzkonform.jpg
 bild_alt: Geöffnete Briefumschläge auf einem Stapel

@@ -1,6 +1,7 @@
 ---
 titel: Cookie-Banner richtig gestalten – Ablehnen muss so einfach sein wie Zustimmen
 datum: 2026-11-10
+tag: Basics
 beschreibung: Ein Cookie-Banner ohne Ablehnen-Button auf der ersten Ebene ist unzulässig. Was ein Banner leisten muss und welche Tricks Gerichte nicht durchgehen lassen.
 bild: /img/blog/cookie-banner-richtig-gestalten.jpg
 bild_alt: Nahaufnahme von Schokoladenkeksen auf einer Marmorplatte

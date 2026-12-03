@@ -1,6 +1,7 @@
 ---
 titel: § 25 TDDDG erklärt – die Cookie-Regel in einfachen Worten
 datum: 2026-11-13
+tag: Gesetze
 beschreibung: Der § 25 TDDDG regelt, wann eine Website etwas im Browser speichern oder auslesen darf. Ein Überblick über Grundregel, Ausnahmen und typische Fälle.
 bild: /img/blog/paragraf-25-tdddg-erklaert.jpg
 bild_alt: Richterhammer aus Holz neben einem Buch auf dunklem Untergrund

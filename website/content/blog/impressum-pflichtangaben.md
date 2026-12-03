@@ -1,6 +1,7 @@
 ---
 titel: Impressum nach § 5 DDG – diese Angaben gehören hinein
 datum: 2026-11-17
+tag: Gesetze
 beschreibung: Seit 2024 regelt das Digitale-Dienste-Gesetz die Impressumspflicht. Welche Angaben Pflicht sind und wo das Impressum stehen muss.
 bild: /img/blog/impressum-pflichtangaben.jpg
 bild_alt: Frau arbeitet an einem Schreibtisch mit Unterlagen und Laptop

@@ -1,6 +1,7 @@
 ---
 titel: Was der DSGVO-Scanner prüft – und was nicht
 datum: 2026-11-03
+tag: DSGVO-Scanner
 beschreibung: Ein Klick, ein Score, konkrete Empfehlungen. Hier steht, welche Bereiche der DSGVO-Scanner abdeckt und wo seine Grenzen liegen.
 bild: /img/blog/was-der-dsgvo-scanner-prueft.jpg
 bild_alt: Lupe neben einem Laptop auf einer Marmorplatte

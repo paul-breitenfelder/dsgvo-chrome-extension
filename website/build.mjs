@@ -22,7 +22,8 @@ need(allgemein, ['store_url', 'site_url', 'copyright'], 'Allgemein');
 need(landing, ['hero.titel', 'hero.button', 'nutzen.titel', 'funktionen.titel', 'cta.titel', 'cta.bild', 'cta.bild_alt', 'seo.titel'], 'Landingpage');
 need(kontakt, ['titel', 'text', 'button', 'danke_titel', 'fehler_titel'], 'Kontakt');
 need(blogSeite, ['titel'], 'Blog-Übersicht');
-need(ueber.data, ['titel', 'bild', 'bild_alt'], 'Über uns');
+need(ueber.data, ['titel'], 'Über uns');
+if (ueber.data.bild) need(ueber.data, ['bild_alt'], 'Über uns');
 need(agb.data, ['stand'], 'AGB');
 if (!/^https:\/\//.test(allgemein.store_url)) throw new Error('Allgemein: Store-Link muss mit https:// beginnen');
 const SITE = allgemein.site_url.replace(/\/+$/, '');
@@ -131,11 +132,16 @@ const datum = (d) => new Date(d).toLocaleDateString('de-DE', { day: 'numeric', m
 const iso = (d) => new Date(d).toISOString().slice(0, 10);
 const lesezeit = (text) => Math.max(1, Math.ceil(text.split(/\s+/).filter(Boolean).length / 200));
 
+// Tags der Blogartikel, gleiche Liste wie im CMS (Feld „Tag“)
+const TAGS = ['Basics', 'Analyse', 'Gesetze', 'DSGVO-Scanner'];
+const tagPill = (p) => p.tag ? `<span class="tag">${esc(p.tag)}</span>` : '';
+
 const posts = existsSync('content/blog') ? readdirSync('content/blog').filter((f) => f.endsWith('.md')).map((f) => {
   const slug = f.slice(0, -3).toLowerCase();
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) throw new Error(`Blog: Dateiname "${f}" darf nur a–z, 0–9 und Bindestriche enthalten`);
   const { data: d, content } = matter(readFileSync(`content/blog/${f}`, 'utf8'));
   need(d, ['titel', 'datum', 'beschreibung', 'bild', 'bild_alt'], `Blog „${slug}“`);
+  if (d.tag && !TAGS.includes(d.tag)) throw new Error(`Blog „${slug}“: Tag „${d.tag}“ unbekannt (erlaubt: ${TAGS.join(', ')})`);
   if (Number.isNaN(new Date(d.datum).getTime())) throw new Error(`Blog „${slug}“: Datum ungültig`);
   return { slug, ...d, content, bildDa: existsSync('site' + d.bild) };
 }).filter((p) => !p.entwurf).sort((a, b) => new Date(b.datum) - new Date(a.datum)) : [];
@@ -168,6 +174,7 @@ const karte = (p, h = 'h2') => `<article class="post-card">
             <a href="/blog/${p.slug}">
               ${bild(p, 'post-img')}
               <div class="post-body">
+                ${tagPill(p)}
                 <p class="post-meta">${meta(p)}</p>
                 <${h}>${esc(p.titel)}</${h}>
                 <p>${esc(p.beschreibung)}</p>
@@ -195,7 +202,7 @@ for (const p of posts) {
     mainEntityOfPage: `${SITE}/blog/${p.slug}`, image: p.bildDa ? `${SITE}${p.bild}` : undefined,
     author: { '@type': 'Person', name: autorVon(p), url: s.autor_url || `${SITE}/ueber-uns` },
     publisher: { '@type': 'Organization', name: 'DSGVO-Scanner', logo: { '@type': 'ImageObject', url: `${SITE}/favicon-192.png` } },
-    articleSection: s.rubrik || undefined,
+    articleSection: s.rubrik || p.tag || undefined,
     keywords: schlagwoerter.length ? schlagwoerter.join(', ') : undefined,
     wordCount: worte, timeRequired: `PT${lesezeit(p.content)}M`,
   }) + '\n  ' + jsonld({
@@ -211,6 +218,7 @@ for (const p of posts) {
     HEAD: head(`/blog/${p.slug}`, { bild: p.bildDa ? p.bild : null }) + '\n  ' + ld,
     HEADER: header('blog'),
     FOOTER: footer(),
+    TAG: tagPill(p),
     H1: esc(p.titel),
     META: meta(p, { autor: true }),
     BILD: `<figure class="article-figure">${bild(p, 'article-img', false)}${credit(p)}</figure>`,
@@ -239,8 +247,16 @@ page('dist/index.html', {
 });
 page('dist/blog.html', { path: '/blog', active: 'blog', blocks: { KARTEN: posts.map((p) => karte(p)).join('\n          ') } });
 page('dist/ueber-uns.html', {
-  path: '/ueber-uns', active: 'ueber', bild: ueber.data.bild,
-  blocks: { TEXT: md(ueber.content), JSONLD: jsonld({ '@context': 'https://schema.org', '@type': 'AboutPage', mainEntity: { '@type': 'Person', name: anbieter.inhaber, image: `${SITE}${ueber.data.bild}` } }) },
+  path: '/ueber-uns', active: 'ueber', bild: ueber.data.bild || null,
+  blocks: {
+    // Foto ist optional: Ohne Bild im CMS entfällt es samt Bildunterschrift, og:image und JSON-LD-image.
+    BILD: ueber.data.bild ? `<figure class="about-figure">
+          <img src="${esc(ueber.data.bild)}" width="900" height="1200" alt="${esc(ueber.data.bild_alt)}" decoding="async">${ueber.data.bildunterschrift ? `
+          <figcaption>${esc(ueber.data.bildunterschrift)}</figcaption>` : ''}
+        </figure>` : '',
+    TEXT: md(ueber.content),
+    JSONLD: jsonld({ '@context': 'https://schema.org', '@type': 'AboutPage', mainEntity: { '@type': 'Person', name: anbieter.inhaber, image: ueber.data.bild ? `${SITE}${ueber.data.bild}` : undefined } }),
+  },
 });
 page('dist/kontakt.html', { path: '/kontakt', active: 'kontakt', blocks: { MAIL: mail } });
 page('dist/kontakt-gesendet.html', { path: '/kontakt-gesendet', active: 'kontakt' });

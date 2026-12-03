@@ -355,6 +355,9 @@ h2 { font-size: 32px; font-weight: 650; }
 .post-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface-subtle); }
 .ph { background: radial-gradient(120% 90% at 15% 10%, var(--accent-subtle), transparent 60%), linear-gradient(135deg, var(--surface-subtle), var(--border-muted)); }
 .post-body { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 24px; }
+/* Tag als schlanke Pille: transparentes Lila, klein, fett, Versalien */
+.tag { display: inline-flex; align-items: center; align-self: flex-start; padding: 2px 8px; border-radius: 999px; background: light-dark(hsl(242 52% 32% / 0.1), hsl(244 52% 58% / 0.16)); color: light-dark(hsl(242 52% 32%), hsl(244 60% 74%)); font-size: 10.5px; font-weight: 700; line-height: 1.5; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+.article > .wrap > .tag { margin-top: 20px; }
 .post-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--muted); }
 .post-card h2, .post-card h3 { font-size: 18px; font-weight: 600; line-height: 1.3; text-wrap: balance; }
 .post-card .post-body > p:last-child { color: var(--muted); font-size: 15px; }
@@ -369,6 +372,8 @@ h2 { font-size: 32px; font-weight: 650; }
 .article-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
 .article-figure figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
 .article-figure figcaption a { color: inherit; }
+.legal-note { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border-muted); font-size: 14px; line-height: 1.6; color: var(--muted); }
+.legal-note strong { font-weight: 600; color: inherit; }
 /* Metazeile mit Symbolen: Datum, Autor, Lesezeit */
 .post-meta { column-gap: 16px; row-gap: 6px; align-items: center; }
 .meta-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
@@ -397,6 +402,7 @@ h2 { font-size: 32px; font-weight: 650; }
 
 /* Über uns */
 .about { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 56px; align-items: start; }
+.about:not(:has(.about-figure)) { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
 .about-figure { margin: 0; position: sticky; top: calc(var(--header-h) + 24px); }
 .about-figure img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: var(--shadow-lg); }
 .about-figure figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }

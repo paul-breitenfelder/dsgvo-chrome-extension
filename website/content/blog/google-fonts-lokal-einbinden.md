@@ -1,6 +1,7 @@
 ---
 titel: Google Fonts lokal einbinden – warum und wie
 datum: 2026-11-06
+tag: Basics
 beschreibung: Extern geladene Google Fonts übertragen die IP-Adresse an Google. Das hat 2022 eine Abmahnwelle ausgelöst. So bindest du Schriften sauber ein.
 bild: /img/blog/google-fonts-lokal-einbinden.jpg
 bild_alt: Hölzerne Druckbuchstaben in einem Setzkasten
