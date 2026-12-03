@@ -31,6 +31,7 @@ collections:
       - { name: bild_alt, label: "Bildbeschreibung (Alt-Text)", widget: string, required: false }
       - { name: bild_credit, label: "Bildnachweis", widget: string, required: false, hint: "z. B. Foto: Vorname Nachname auf Unsplash" }
       - { name: bild_quelle, label: "Link zum Foto auf Unsplash", widget: string, required: false }
+      - { name: bild_original, label: "Bilddatei auf images.unsplash.com", widget: string, required: false, hint: "Nur nötig, wenn die Bilddatei noch nicht im Repository liegt: Adresse aus og:image der Fotoseite ohne ?-Teil, z. B. https://images.unsplash.com/photo-…  Der Workflow „Blog-Bilder“ lädt sie dann als 1600×900 herunter." }
       - { name: bild_suche, label: "Suchbegriff für das Foto", widget: string, required: false, hint: "Vorschlag für die Unsplash-Suche, wird nicht angezeigt." }
       - { name: kurz, label: "Kurz gesagt", widget: text }
       - name: faq

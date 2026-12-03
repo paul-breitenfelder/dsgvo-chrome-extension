@@ -9,6 +9,7 @@ bild: /img/blog/meta-pixel-dsgvo.jpg
 bild_alt: Hand hält ein Smartphone neben einem Laptop auf dem Schreibtisch
 bild_credit: "Foto: Karolina Grabowska auf Unsplash"
 bild_quelle: https://unsplash.com/photos/hand-holding-phone-next-to-laptop-on-desk-j9cpbhmwPkM
+bild_original: https://images.unsplash.com/photo-1754834760252-3e01df56850c
 kurz: Der Meta Pixel überträgt Besuchsdaten an Meta und setzt Cookies. Er darf nur nach ausdrücklicher Einwilligung laden. Als Websitebetreiber bist du dabei mitverantwortlich.
 faq:
   - frage: Bin ich für die Daten verantwortlich, die Meta sammelt?

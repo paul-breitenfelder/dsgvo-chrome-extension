@@ -9,6 +9,7 @@ bild: /img/blog/newsletter-mailchimp-brevo-dsgvo.jpg
 bild_alt: Weißer Briefumschlag und grauer Bleistift auf hellem Untergrund
 bild_credit: "Foto: Joanna Kosinska auf Unsplash"
 bild_quelle: https://unsplash.com/photos/white-envelop-and-gray-pencil-on-white-panel-LbMy35NyCNg
+bild_original: https://images.unsplash.com/photo-1494426383302-7b9d36a1a028
 kurz: Für einen Newsletter brauchst du eine nachweisbare Einwilligung, am besten per Double-Opt-in. Das Anmeldeformular sollte keine Tracking-Skripte vor der Einwilligung laden. Mit Mailchimp oder Brevo brauchst du außerdem einen Auftragsverarbeitungsvertrag.
 faq:
   - frage: Ist Double-Opt-in Pflicht?

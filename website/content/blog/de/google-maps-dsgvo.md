@@ -9,6 +9,7 @@ bild: /img/blog/google-maps-dsgvo.jpg
 bild_alt: Nahaufnahme eines alten Stadtplans auf einem Tisch
 bild_credit: "Foto: Etienne Girardet auf Unsplash"
 bild_quelle: https://unsplash.com/photos/a-close-up-of-a-map-on-a-table-o13boYCGD2M
+bild_original: https://images.unsplash.com/photo-1736117705005-84a38031251e
 kurz: Eine eingebettete Google-Maps-Karte lädt beim Seitenaufruf Daten von Google. Zeige stattdessen ein statisches Kartenbild mit Link oder lade die Karte erst nach einem Klick.
 faq:
   - frage: Ist die Anfahrtskarte nicht ein berechtigtes Interesse?

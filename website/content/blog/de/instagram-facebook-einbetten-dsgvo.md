@@ -9,6 +9,7 @@ bild: /img/blog/instagram-facebook-einbetten-dsgvo.jpg
 bild_alt: Hand hält Smartphone mit leerem Bildschirm neben einem Laptop
 bild_credit: "Foto: Jakub Żerdzicki auf Unsplash"
 bild_quelle: https://unsplash.com/photos/a-person-holding-a-cell-phone-next-to-a-laptop-k2yRxAZztKI
+bild_original: https://images.unsplash.com/photo-1724045087544-99cae2cbc9c2
 kurz: Eingebettete Instagram-Posts, Facebook-Plugins und X-Posts übertragen schon beim Seitenaufruf Daten an die Plattformen. Lade sie erst nach einem Klick oder ersetze sie durch Links und eigene Bilder.
 faq:
   - frage: Darf ich einen Screenshot eines fremden Posts zeigen?

@@ -14,7 +14,7 @@ let fehler = 0, neu = 0;
 function felder(md) {
   const fm = md.match(/^---\n([\s\S]*?)\n---/)?.[1] || '';
   const get = (k) => fm.match(new RegExp(`^${k}:\\s*["']?([^"'\\n]+?)["']?\\s*$`, 'm'))?.[1];
-  return { bild: get('bild'), quelle: get('bild_quelle') };
+  return { bild: get('bild'), quelle: get('bild_quelle'), original: get('bild_original') };
 }
 
 async function basisUrl(quelle) {
@@ -43,13 +43,15 @@ async function basisUrl(quelle) {
 
 for (const lang of readdirSync('content/blog')) {
   for (const f of readdirSync(`content/blog/${lang}`).filter((x) => x.endsWith('.md'))) {
-    const { bild, quelle } = felder(readFileSync(`content/blog/${lang}/${f}`, 'utf8'));
+    const { bild, quelle, original } = felder(readFileSync(`content/blog/${lang}/${f}`, 'utf8'));
     if (!bild || !quelle || !bild.startsWith('/img/blog/')) continue;
     const ziel = 'site' + bild;
     if (existsSync(ziel)) continue;
     try {
       if (!/^https:\/\/unsplash\.com\/photos\//.test(quelle)) throw new Error('bild_quelle ist keine Unsplash-Fotoseite');
-      const url = (await basisUrl(quelle)) + '?' + PARAMS;
+      // bild_original (images.unsplash.com) direkt nutzen: unsplash.com selbst sperrt automatisierte Abrufe (Bot-Schutz)
+      const direkt = original && /^https:\/\/images\.unsplash\.com\/photo-[\w-]+$/.test(original) ? original : null;
+      const url = (direkt || (await basisUrl(quelle))) + '?' + PARAMS;
       const res = await fetch(url, { headers: UA });
       const typ = res.headers.get('content-type') || '';
       if (!res.ok || !typ.startsWith('image/')) throw new Error(`Bild antwortet mit ${res.status} (${typ})`);

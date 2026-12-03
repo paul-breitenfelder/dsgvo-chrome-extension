@@ -9,6 +9,7 @@ bild: /img/blog/google-ads-conversion-tracking-dsgvo.jpg
 bild_alt: Laptop und Kaffeetasse auf einem Arbeitsschreibtisch
 bild_credit: "Foto: David Kristianto auf Unsplash"
 bild_quelle: https://unsplash.com/photos/coffee-and-a-laptop-sit-on-a-work-desk-8MFiSQGQRVE
+bild_original: https://images.unsplash.com/photo-1750322769147-6ae0d3fceb86
 kurz: Das Conversion-Tracking von Google Ads setzt Cookies und schickt Daten an Google. Es darf erst nach einer Einwilligung laden. Koppel alle Google-Ads-Tags an dein Consent-Tool und prüfe, was vor dem Klick auf „Akzeptieren“ passiert.
 faq:
   - frage: Reicht der Consent Mode als Einwilligung?

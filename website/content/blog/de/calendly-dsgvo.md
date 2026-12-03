@@ -9,6 +9,7 @@ bild: /img/blog/calendly-dsgvo.jpg
 bild_alt: Aufgeschlagener Monatsplaner auf einem Holzschreibtisch
 bild_credit: "Foto: Eric Rothermel auf Unsplash"
 bild_quelle: https://unsplash.com/photos/open-monthly-planner-on-wooden-desk-FoKO4DpXamQ
+bild_original: https://images.unsplash.com/photo-1435527173128-983b87201f4d
 kurz: Das eingebettete Calendly-Widget lädt schon beim Seitenaufruf Daten vom US-Anbieter. Verlinke stattdessen auf deine Buchungsseite oder lade das Widget erst nach einem Klick.
 faq:
   - frage: Ist Calendly unter dem Data Privacy Framework zertifiziert?

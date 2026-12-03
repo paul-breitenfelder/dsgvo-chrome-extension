@@ -9,6 +9,7 @@ bild: /img/blog/google-fonts-dsgvo.jpg
 bild_alt: Nahaufnahme von Bleisatz-Lettern aus Metall für den Buchdruck
 bild_credit: "Foto: Alex Zaj auf Unsplash"
 bild_quelle: https://unsplash.com/photos/a-close-up-of-a-number-of-letters-and-numbers-IT3vmbEHNiw
+bild_original: https://images.unsplash.com/photo-1634571768025-2494f42f5dfa
 kurz: Werden Google Fonts von Googles Servern geladen, erhält Google die IP-Adresse jedes Besuchers. Ohne Einwilligung ist das unzulässig. Hoste die Schriften auf deinem eigenen Server, dann entfällt das Problem vollständig.
 faq:
   - frage: Reicht ein Hinweis in der Datenschutzerklärung?

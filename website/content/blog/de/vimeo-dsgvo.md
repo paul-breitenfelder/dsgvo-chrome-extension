@@ -9,6 +9,7 @@ bild: /img/blog/vimeo-dsgvo.jpg
 bild_alt: Aufgerollter 8-mm-Filmstreifen auf weißem Hintergrund
 bild_credit: "Foto: Denise Jans auf Unsplash"
 bild_quelle: https://unsplash.com/photos/photography-of-camera-reel-film-9lTUAlNB87M
+bild_original: https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9
 kurz: Ein eingebettetes Vimeo-Video überträgt schon beim Seitenaufruf Daten an Vimeo. Der Parameter dnt=1 reduziert das Tracking, verhindert aber nicht die Verbindung. Lade den Player erst nach einem Klick oder hoste das Video selbst.
 faq:
   - frage: Reicht dnt=1 ohne Einwilligung?

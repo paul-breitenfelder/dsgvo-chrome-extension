@@ -9,6 +9,7 @@ bild: /img/blog/youtube-videos-dsgvo.jpg
 bild_alt: Professionelle Videokamera mit Kompendium bei einer Videoproduktion
 bild_credit: "Foto: Rob Pinney auf Unsplash"
 bild_quelle: https://unsplash.com/photos/professional-video-camera-with-a-spinning-screen-display-fSPfE2KuHp4
+bild_original: https://images.unsplash.com/photo-1777024667978-0867f07b4485
 kurz: Ein eingebettetes YouTube-Video lädt schon beim Seitenaufruf Daten von Google. Der „erweiterte Datenschutzmodus“ reicht allein nicht. Zeige zuerst ein Vorschaubild und lade das Video erst nach einem Klick.
 faq:
   - frage: Reicht youtube-nocookie.com?

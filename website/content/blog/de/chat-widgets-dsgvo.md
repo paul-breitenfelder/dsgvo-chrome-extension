@@ -9,6 +9,7 @@ bild: /img/blog/chat-widgets-dsgvo.jpg
 bild_alt: Headset mit Mikrofon liegt neben einem Laptop
 bild_credit: "Foto: Petr Macháček auf Unsplash"
 bild_quelle: https://unsplash.com/photos/black-and-brown-headset-near-laptop-computer-BeVGrXEktIk
+bild_original: https://images.unsplash.com/photo-1553775282-20af80779df7
 kurz: Chat-Widgets laden auf jeder Seite Skripte vom Anbieter und speichern Daten im Browser. Das passiert, bevor jemand chatten will. Zeige zuerst einen eigenen Chat-Button und lade das Widget erst nach dem Klick.
 faq:
   - frage: Ist ein Chat nicht technisch notwendig?

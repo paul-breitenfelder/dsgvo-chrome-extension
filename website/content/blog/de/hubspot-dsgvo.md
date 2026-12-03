@@ -9,6 +9,7 @@ bild: /img/blog/hubspot-dsgvo.jpg
 bild_alt: Hand notiert Aufgaben in einem Notizbuch, daneben ein Laptop
 bild_credit: "Foto: Jakub Żerdzicki auf Unsplash"
 bild_quelle: https://unsplash.com/photos/hand-writing-notes-in-a-notebook-at-a-desk-1rm4_SojyNM
+bild_original: https://images.unsplash.com/photo-1765867967050-30db3e7a3be8
 kurz: Der HubSpot-Tracking-Code setzt Cookies und verknüpft Besuche mit Kontakten im CRM. Das braucht eine Einwilligung. Formulare und CRM laufen über einen Auftragsverarbeitungsvertrag. Stell den Tracking-Code so ein, dass er erst nach Zustimmung trackt.
 faq:
   - frage: Brauche ich für HubSpot-Formulare eine Einwilligung?

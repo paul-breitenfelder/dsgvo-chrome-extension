@@ -9,6 +9,7 @@ bild: /img/blog/tiktok-pixel-dsgvo.jpg
 bild_alt: Smartphone auf einem Stativ filmt eine Szene im Studio
 bild_credit: "Foto: Roman Manshin auf Unsplash"
 bild_quelle: https://unsplash.com/photos/a-phone-is-filming-a-scene-with-a-tripod-Hmoz8oI53wo
+bild_original: https://images.unsplash.com/photo-1744135995241-3afc337786fd
 kurz: Der TikTok Pixel überträgt Besuchsdaten an TikTok und setzt Cookies wie _ttp. Er darf nur nach einer Einwilligung laden. Auch eingebettete TikTok-Videos laden Daten vom Anbieter und gehören hinter eine Zwei-Klick-Lösung.
 faq:
   - frage: Wo verarbeitet TikTok die Daten?

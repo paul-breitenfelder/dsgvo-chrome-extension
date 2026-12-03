@@ -9,6 +9,7 @@ bild: /img/blog/linkedin-insight-tag-dsgvo.jpg
 bild_alt: Laptop auf einem Holztisch im Besprechungsraum, Ansicht von oben
 bild_credit: "Foto: Jakub Żerdzicki auf Unsplash"
 bild_quelle: https://unsplash.com/photos/a-laptop-computer-sitting-on-top-of-a-wooden-table-hoPRqT3Zid0
+bild_original: https://images.unsplash.com/photo-1731910275165-5e5e4052d28d
 kurz: Der LinkedIn Insight Tag schickt Besuchsdaten an LinkedIn und setzt Cookies. Ohne Einwilligung ist das unzulässig. Lade das Tag nur über dein Consent-Tool und ersetze eingebettete Share-Buttons durch einfache Links.
 faq:
   - frage: Ist der Insight Tag nicht anonym, weil ich nur Statistiken sehe?

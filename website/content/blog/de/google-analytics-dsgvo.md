@@ -9,6 +9,7 @@ bild: /img/blog/google-analytics-dsgvo.jpg
 bild_alt: Laptop-Bildschirm mit Diagrammen und Kennzahlen eines Analyse-Dashboards
 bild_credit: "Foto: Luke Chesser auf Unsplash"
 bild_quelle: https://unsplash.com/photos/graphs-of-performance-analytics-on-a-laptop-screen-JKUTrJ4vK00
+bild_original: https://images.unsplash.com/photo-1551288049-bebda4e38f71
 kurz: Google Analytics 4 setzt Cookies und überträgt Nutzungsdaten an Google. Das Tool darf erst laden, wenn Besucher aktiv eingewilligt haben. Wer ohne Banner auskommen will, wechselt auf eine cookielose Alternative.
 faq:
   - frage: Anonymisiert GA4 die IP-Adresse nicht automatisch?

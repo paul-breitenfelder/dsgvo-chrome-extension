@@ -9,6 +9,7 @@ bild: /img/blog/microsoft-clarity-hotjar-dsgvo.jpg
 bild_alt: Hand hält eine weiße kabellose Computermaus
 bild_credit: "Foto: Markus Spiske auf Unsplash"
 bild_quelle: https://unsplash.com/photos/person-holding-white-cordless-computer-mouse-givZa50I9HA
+bild_original: https://images.unsplash.com/photo-1511619203235-41ec2fe54782
 kurz: Clarity und Hotjar zeichnen Mausbewegungen, Klicks und Scrollen auf. Das ist umfassendes Tracking und braucht immer eine Einwilligung. Masking für Formulare und sensible Inhalte ist Pflicht.
 faq:
   - frage: Braucht Microsoft Clarity eine Einwilligung?

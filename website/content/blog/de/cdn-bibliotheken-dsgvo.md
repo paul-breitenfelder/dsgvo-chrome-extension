@@ -9,6 +9,7 @@ bild: /img/blog/cdn-bibliotheken-dsgvo.jpg
 bild_alt: Netzwerk-Switch mit angeschlossenen Ethernet-Kabeln in Nahaufnahme
 bild_credit: "Foto: Albert Stoynov auf Unsplash"
 bild_quelle: https://unsplash.com/photos/a-close-up-of-a-network-with-wires-connected-to-it-dyUp7WPu5q4
+bild_original: https://images.unsplash.com/photo-1691435828932-911a7801adfb
 kurz: Wer jQuery, Bootstrap oder Font Awesome von einem CDN lädt, überträgt die IP-Adresse jedes Besuchers an den CDN-Betreiber. Lade die Dateien von deinem eigenen Server, dann ist das Problem gelöst.
 faq:
   - frage: Ist ein CDN nicht technisch notwendig?
