@@ -1,5 +1,5 @@
 ---
-titel: Google Analytics und DSGVO – was 2026 gilt
+titel: Google Analytics und DSGVO — Was gilt 2026?
 datum: 2026-11-20
 beschreibung: Google Analytics ist nicht verboten, aber nur mit Einwilligung zulässig. Was das Data Privacy Framework ändert und welche Alternativen es gibt.
 bild: /img/blog/google-analytics-dsgvo.jpg
@@ -8,6 +8,8 @@ bild_credit: Luke Chesser
 bild_quelle: https://unsplash.com/photos/JKUTrJ4vK00
 unsplash_id: JKUTrJ4vK00
 bild_original: https://images.unsplash.com/photo-1551288049-bebda4e38f71
+entwurf: false
+strukturiert: null
 ---
 
 Google Analytics ist das verbreitetste Analyse-Tool. Ob man es datenschutzkonform nutzen kann, war lange umstritten. Heute ist die Lage klarer, aber nicht ganz entspannt.
