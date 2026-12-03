@@ -2,14 +2,7 @@
 
 Prüft die aktuell geöffnete Webseite auf typische DSGVO- und TDDDG-Probleme und gibt einen Score mit konkreten Empfehlungen aus.
 
-
-## Installation (Entwicklermodus)
-
-1. ZIP entpacken.
-2. In Chrome `chrome://extensions` öffnen.
-3. Oben rechts **Entwicklermodus** aktivieren.
-4. **Entpackte Erweiterung laden** → den Ordner `dsgvo-scanner` wählen.
-5. Erweiterung anpinnen (Puzzle-Symbol → Pin) und auf einer beliebigen Webseite anklicken.
+![Demo](../dsgvo-scanner-demo.gif)
 
 
 ## Was geprüft wird
