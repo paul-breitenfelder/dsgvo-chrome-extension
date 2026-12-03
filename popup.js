@@ -12,10 +12,28 @@ const state = { tab: null, raw: null, report: null, filter: 'all', busy: false }
 function showView(name) {
   ['loading', 'error', 'results'].forEach((v) => $('#view-' + v).classList.toggle('hidden', v !== name));
 }
-function setLoading(text) {
+// steps = true zeigt Fortschrittsbalken und Schritt-Liste (nur beim eigentlichen Scan)
+function setLoading(text, steps = false) {
   $('#loading-text').textContent = text;
+  $('#loading-steps').classList.toggle('hidden', !steps);
+  $('#loading-progress').classList.toggle('hidden', !steps);
+  if (steps) setStep(0);
   showView('loading');
   setBusy(true);
+}
+// Markiert die ersten `done` Schritte als erledigt, der nächste dreht sich
+let stepShownAt = 0;
+function setStep(done) {
+  const items = document.querySelectorAll('#loading-steps li');
+  items.forEach((li, i) => { li.classList.toggle('is-done', i < done); li.classList.toggle('is-active', i === done); });
+  $('#loading-bar').style.width = `${(done / items.length) * 100}%`;
+  stepShownAt = Date.now();
+}
+// Jeder Schritt bleibt kurz sichtbar, damit schnelle Phasen nicht nur aufblitzen
+const MIN_STEP_MS = 180;
+async function advanceStep(done) {
+  await sleep(Math.max(0, MIN_STEP_MS - (Date.now() - stepShownAt)));
+  setStep(done);
 }
 function setBusy(b) {
   state.busy = b;
@@ -70,20 +88,25 @@ async function injectScan() {
 }
 
 async function runScan(text = 'Seite wird analysiert …') {
-  setLoading(text);
+  setLoading(text, true);
   const started = Date.now();
   // Ladeanzeige mindestens CONFIG.minLoading ms zeigen, damit sie nicht nur kurz aufblitzt
   const holdLoading = () => sleep(Math.max(0, CONFIG.minLoading - (Date.now() - started)));
   try {
     const raw = await injectScan();
     state.raw = raw;
+    await advanceStep(1); // Verbindungen erfasst
     let cookies = null;
     if (await hasPageAccess(raw)) {
       cookies = (await collectCookies(raw)).map((c) => ({ name: c.name, domain: c.domain, path: c.path, httpOnly: c.httpOnly, secure: c.secure, session: c.session }));
     }
+    await advanceStep(2); // Cookies ausgelesen
     state.report = analyze(raw, cookies);
     saveCache(raw, state.report);
+    await advanceStep(3); // Pflichtangaben geprüft
+    await advanceStep(4); // Einwilligung geprüft
     await holdLoading();
+    await sleep(Math.max(0, MIN_STEP_MS - (Date.now() - stepShownAt))); // letzten Haken kurz zeigen
     render(state.report);
   } catch (e) {
     console.error(e);

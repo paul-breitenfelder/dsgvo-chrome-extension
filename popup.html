@@ -26,7 +26,14 @@
   <main id="main">
     <section id="view-loading" class="view center hidden">
       <div class="spinner" aria-hidden="true"></div>
-      <p id="loading-text" class="muted">Seite wird analysiert …</p>
+      <p id="loading-text" class="muted" role="status">Seite wird analysiert …</p>
+      <div id="loading-progress" class="progress hidden" aria-hidden="true"><span id="loading-bar"></span></div>
+      <ol id="loading-steps" class="steps hidden" aria-label="Fortschritt">
+        <li>Verbindungen erfassen</li>
+        <li>Cookies auslesen</li>
+        <li>Pflichtangaben prüfen</li>
+        <li>Einwilligung prüfen</li>
+      </ol>
     </section>
 
     <section id="view-error" class="view center hidden">
