@@ -2,10 +2,10 @@
 // Es wird nichts gespeichert und nichts protokolliert außer Fehlercodes ohne Inhalt.
 //
 // Umgebungsvariablen in Vercel (Settings → Environment Variables):
-//   SMTP_HOST    z. B. smtp.mail.me.com (iCloud)
+//   SMTP_HOST    smtp.ionos.de (Postfach kontakt@dsgvo-scanner.online)
 //   SMTP_PORT    587 (STARTTLS) oder 465 (TLS); Standard 587
 //   SMTP_USER    Benutzername beim Mailanbieter
-//   SMTP_PASS    Passwort, bei iCloud ein app-spezifisches Passwort
+//   SMTP_PASS    Passwort des IONOS-Postfachs (in Vercel als "Sensitive" anlegen)
 //   KONTAKT_AN   Empfängeradresse; Standard SMTP_USER
 //   KONTAKT_VON  Absenderadresse; Standard SMTP_USER (muss beim Anbieter erlaubt sein)
 import nodemailer from 'nodemailer';

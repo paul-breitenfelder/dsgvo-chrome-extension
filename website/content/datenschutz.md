@@ -34,7 +34,7 @@ Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage mit einem Vert
 
 Das Formular wird verschlüsselt an eine Funktion bei Vercel gesendet (siehe „Hosting“). Vercel verarbeitet die Angaben dabei als mein Auftragsverarbeiter. Die Funktion schickt die Nachricht sofort per E-Mail an mein Postfach und speichert sie nicht. Das Formular setzt keine Cookies und bindet keine Dienste Dritter ein, auch keinen Spamschutz von Google.
 
-Mein E-Mail-Postfach liegt bei Apple (iCloud Mail). Anbieter für Nutzer in der EU ist die Apple Distribution International Ltd., Hollyhill Industrial Estate, Hollyhill, Cork, Irland.
+Mein E-Mail-Postfach liegt bei der IONOS SE, Elgendorfer Str. 57, 56410 Montabaur, Deutschland. IONOS verarbeitet die Nachrichten als mein Auftragsverarbeiter; mit IONOS besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.
 
 Ich lösche Ihre Nachricht, sobald Ihre Anfrage erledigt ist, spätestens nach einem Jahr. Wird aus der Anfrage ein Geschäftsvorgang, bewahre ich die zugehörige Korrespondenz so lange auf, wie es Handels- und Steuerrecht verlangen (§ 257 HGB, § 147 AO, für Geschäftsbriefe derzeit sechs Jahre).
 
@@ -130,7 +130,7 @@ Wenn Sie spenden, übermittelt Ko-fi mir Ihren Anzeigenamen, den Betrag und, fal
 | --- | --- | --- |
 | Vercel Inc., USA | beim Aufruf dieser Website und beim Absenden des Kontaktformulars | Auftragsverarbeiter |
 | Google Ireland Ltd. / Google LLC | bei Klick auf „Jetzt ausprobieren“ und bei Installation und Updates | eigener Verantwortlicher |
-| Apple Distribution International Ltd., Irland | wenn Sie mir über das Kontaktformular oder per E-Mail schreiben | Anbieter meines E-Mail-Postfachs |
+| IONOS SE, Deutschland | wenn Sie mir über das Kontaktformular oder per E-Mail schreiben | Auftragsverarbeiter (E-Mail-Postfach) |
 | Ko-fi Labs Ltd., Vereinigtes Königreich | bei Klick auf „Tool unterstützen“ | eigener Verantwortlicher |
 | Betreiber der geprüften Website | beim erneuten Abruf für die Header-Prüfung und bei „Erstbesuch simulieren“ | eigener Verantwortlicher |
 
