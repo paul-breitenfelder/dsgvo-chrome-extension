@@ -22,8 +22,8 @@ need(allgemein, ['store_url', 'site_url', 'copyright'], 'Allgemein');
 need(landing, ['hero.titel', 'hero.button', 'nutzen.titel', 'funktionen.titel', 'cta.titel', 'cta.bild', 'cta.bild_alt', 'seo.titel'], 'Landingpage');
 need(kontakt, ['titel', 'text', 'button', 'danke_titel', 'fehler_titel'], 'Kontakt');
 need(blogSeite, ['titel'], 'Blog-Übersicht');
-need(ueber.data, ['titel'], 'Über uns');
-if (ueber.data.bild) need(ueber.data, ['bild_alt'], 'Über uns');
+need(ueber.data, ['titel'], 'Über');
+if (ueber.data.bild) need(ueber.data, ['bild_alt'], 'Über');
 need(agb.data, ['stand'], 'AGB');
 if (!/^https:\/\//.test(allgemein.store_url)) throw new Error('Allgemein: Store-Link muss mit https:// beginnen');
 const SITE = allgemein.site_url.replace(/\/+$/, '');
@@ -45,7 +45,7 @@ cpSync(sv + 'chunks', 'dist/admin/chunks', { recursive: true, filter: (p) => !p.
 
 const LOGO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.5v5.8c0 4.6 3.1 8.8 7.5 10.2 4.4-1.4 7.5-5.6 7.5-10.2V5.5L12 2.5Z" fill="currentColor"/><path d="m8.6 12.2 2.4 2.4 4.6-4.8" fill="none" stroke="var(--on-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-const NAV = [['home', '/', 'Home'], ['blog', '/blog', 'Blog'], ['ueber', '/ueber-uns', 'Über uns'], ['kontakt', '/kontakt', 'Kontakt']];
+const NAV = [['home', '/', 'Home'], ['blog', '/blog', 'Blog'], ['ueber', '/ueber', 'Über'], ['kontakt', '/kontakt', 'Kontakt']];
 
 const header = (active) => `<a class="skip" href="#inhalt">Zum Inhalt springen</a>
   <header class="top">
@@ -200,7 +200,7 @@ for (const p of posts) {
     headline: p.titel, description: p.beschreibung,
     datePublished: iso(p.datum), dateModified: iso(geaendert || p.datum), inLanguage: 'de-DE',
     mainEntityOfPage: `${SITE}/blog/${p.slug}`, image: p.bildDa ? `${SITE}${p.bild}` : undefined,
-    author: { '@type': 'Person', name: autorVon(p), url: s.autor_url || `${SITE}/ueber-uns` },
+    author: { '@type': 'Person', name: autorVon(p), url: s.autor_url || `${SITE}/ueber` },
     publisher: { '@type': 'Organization', name: 'DSGVO-Scanner', logo: { '@type': 'ImageObject', url: `${SITE}/favicon-192.png` } },
     articleSection: s.rubrik || p.tag || undefined,
     keywords: schlagwoerter.length ? schlagwoerter.join(', ') : undefined,
@@ -246,8 +246,8 @@ page('dist/index.html', {
   },
 });
 page('dist/blog.html', { path: '/blog', active: 'blog', blocks: { KARTEN: posts.map((p) => karte(p)).join('\n          ') } });
-page('dist/ueber-uns.html', {
-  path: '/ueber-uns', active: 'ueber', bild: ueber.data.bild || null,
+page('dist/ueber.html', {
+  path: '/ueber', active: 'ueber', bild: ueber.data.bild || null,
   blocks: {
     // Foto ist optional: Ohne Bild im CMS entfällt es samt Bildunterschrift, og:image und JSON-LD-image.
     BILD: ueber.data.bild ? `<figure class="about-figure">
@@ -276,7 +276,7 @@ page('dist/datenschutz.html', {
 page('dist/agb.html', { path: '/agb', blocks: { INHALT: md(agb.content) } });
 
 // Sitemap für Suchmaschinen
-const urls = ['/', '/blog', ...posts.map((p) => `/blog/${p.slug}`), '/ueber-uns', '/kontakt'];
+const urls = ['/', '/blog', ...posts.map((p) => `/blog/${p.slug}`), '/ueber', '/kontakt'];
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nDisallow: /admin\nDisallow: /api\n\nSitemap: ${SITE}/sitemap.xml\n`);
 

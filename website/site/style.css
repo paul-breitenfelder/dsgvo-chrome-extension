@@ -389,7 +389,7 @@ h2 { font-size: 32px; font-weight: 650; }
 .more { padding: 72px 0 88px; }
 .more h2 { font-size: 26px; }
 
-/* Fließtext in Artikeln und auf „Über uns“ */
+/* Fließtext in Artikeln und auf „Über“ */
 .prose { font-size: 17px; line-height: 1.7; }
 .prose > * + * { margin-top: 16px; }
 .prose h2 { font-size: 24px; font-weight: 650; margin-top: 44px; }
@@ -400,7 +400,7 @@ h2 { font-size: 32px; font-weight: 650; }
 .prose a:not(.btn) { color: var(--accent); text-underline-offset: 3px; }
 .prose code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; padding: 1px 5px; border-radius: 4px; background: var(--surface-subtle); border: 1px solid var(--border-muted); }
 
-/* Über uns */
+/* Über */
 .about { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 56px; align-items: start; }
 .about:not(:has(.about-figure)) { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
 .about-figure { margin: 0; position: sticky; top: calc(var(--header-h) + 24px); }

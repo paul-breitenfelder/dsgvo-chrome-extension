@@ -52,7 +52,7 @@ collections:
         fields:
           - { name: typ, label: "Typ", widget: select, options: [BlogPosting, Article, TechArticle], default: BlogPosting, required: false, hint: "BlogPosting passt für normale Blogartikel. TechArticle für technische Anleitungen." }
           - { name: autor, label: "Autor", widget: string, required: false, hint: "Leer lassen für den Inhaber aus dem Impressum. Erscheint auch sichtbar im Artikel." }
-          - { name: autor_url, label: "Autor: Profilseite", widget: string, required: false, hint: "Leer lassen für /ueber-uns." }
+          - { name: autor_url, label: "Autor: Profilseite", widget: string, required: false, hint: "Leer lassen für /ueber." }
           - { name: geaendert, label: "Zuletzt aktualisiert", widget: datetime, time_format: false, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", required: false, hint: "Nur setzen, wenn der Inhalt wirklich überarbeitet wurde (dateModified)." }
           - { name: rubrik, label: "Rubrik", widget: string, required: false, hint: "z. B. Cookies, Pflichtangaben, Drittanbieter (articleSection)." }
           - { name: schlagwoerter, label: "Schlagwörter", widget: list, required: false, hint: "Ein paar Suchbegriffe, durch Komma getrennt (keywords)." }
@@ -150,7 +150,7 @@ collections:
           - { name: seo_beschreibung, label: "Beschreibung (Suchmaschinen)", widget: text }
 
       - name: ueber-uns
-        label: Über uns
+        label: Über
         file: website/content/ueber-uns.md
         format: frontmatter
         fields:
