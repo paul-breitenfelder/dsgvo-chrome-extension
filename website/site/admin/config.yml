@@ -1,7 +1,7 @@
 # Sveltia CMS: Anmeldung mit GitHub-Token („Mit Zugriffstoken anmelden“)
 backend:
   name: github
-  repo: paul-breitenfelder/dsgvo-chrome-extension
+  repo: paul-breitenfelder/dsgvo-scanner-chrome-extension
   branch: main
   commit_messages:
     update: "Website: „{{slug}}“ im CMS aktualisiert"
