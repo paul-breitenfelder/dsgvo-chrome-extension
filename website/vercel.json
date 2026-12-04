@@ -4,6 +4,13 @@
   "framework": null,
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/ueber-uns",
+      "destination": "/ueber",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/((?!admin).*)",
