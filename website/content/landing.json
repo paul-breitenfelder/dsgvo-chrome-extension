@@ -2,9 +2,9 @@
   "hero": {
     "eyebrow": "DSGVO-Scanner Chrome-Erweiterung",
     "titel": "Prüfe deine Website auf Datenschutzrisiken.",
-    "text": "Finde mit einem Klick Tracker, Cookies und fehlende Pflichtangaben.",
+    "text": "Finde mit einem Klick Tracker, Cookies und fehlende Pflichtangaben. Schnell. Kostenlos. Anonym.",
     "button": "Jetzt ausprobieren",
-    "hinweis": "Kostenlos. Ohne Tracking."
+    "hinweis": "Kostenlos im Chrome Web Store"
   },
   "video": {
     "eyebrow": "Demo",
@@ -15,7 +15,7 @@
     "titel": "Weniger Risiko. Mehr Klarheit.",
     "karten": [
       {
-        "titel": "Probleme sofort sehen",
+        "titel": "Probleme sofort erkennen",
         "text": "Du erhältst in Windeseile einen präzisen Überblick der Datenschutz-Mängel einer Seite samt passenden Problemlösungs-Empfehlungen."
       },
       {
@@ -55,6 +55,6 @@
   },
   "seo": {
     "titel": "DSGVO-Scanner: Website kostenlos auf Datenschutz prüfen",
-    "beschreibung": "Prüfe Websites auf Datenschutzrisiken nach DSGVO. Finde mit einem Klick Tracker, Cookies und fehlende Pflichtangaben. Kostenlos. Ohne Tracking."
+    "beschreibung": "Prüfe Websites auf Datenschutzrisiken nach DSGVO. Finde mit einem Klick Tracker, Cookies und fehlende Pflichtangaben. Schnell. Kostenlos. Anonym."
   }
 }
