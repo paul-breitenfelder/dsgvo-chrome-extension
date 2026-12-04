@@ -2,22 +2,29 @@
 eyebrow: Über uns
 titel: Ein Tool aus der Praxis, nicht aus der Rechtsabteilung.
 beschreibung: Hinter dem DSGVO-Scanner steht Paul Breitenfelder, Webdesigner aus Heidelberg und Gründer der Agentur Webwing.
+bild: ''
 bild_alt: Porträt von Paul Breitenfelder am Meer
 bildunterschrift: Paul Breitenfelder, Entwickler des DSGVO-Scanners
 ---
 
-Hi, ich bin Paul. Ich baue seit über drei Jahren Websites und programmiere, seit einiger Zeit mit meiner eigenen Agentur [Webwing](https://webwing.agency) in Heidelberg. Mein Schwerpunkt sind Websites für Arztpraxen, bei denen Datenschutz keine Nebensache ist.
+Hi, ich bin Paul. Ich baue seit über nun fast 4 Jahren Websites, seit einiger Zeit nun mit meiner eigenen Agentur [Webwing](https://webwing.agency). Mein Schwerpunkt sind Websites für Arztpraxen, bei denen Datenschutz keine Nebensache ist.
 
 ## Warum es den DSGVO-Scanner gibt
 
-Bei fast jeder Website, die ich mir anschaue, finde ich dieselben Probleme: Google Fonts, die von fremden Servern geladen werden. Tracking, das startet, bevor jemand auf „Akzeptieren“ geklickt hat. Ein Cookie-Banner ohne echten Ablehnen-Button. Ein Impressum, das im Footer fehlt.
+Bei vielen Websites, die ich mir anschaue, finde ich dieselben Probleme: Google Fonts, die von US-Servern geladen werden. Tracking, das startet, bevor jemand auf „Akzeptieren“ geklickt hat. Ein Cookie-Banner ohne echten Ablehnen-Button. Fehlende Links zu Impressum und Datenschutzerklärung im Footer.
 
-Diese Fehler zu finden, kostet mit den Entwicklertools des Browsers viel Zeit. Der DSGVO-Scanner erledigt das in Sekunden und erklärt jeden Befund so, dass auch Nicht-Techniker verstehen, was zu tun ist.
+Diese Fehler zu finden, kostet mit den Entwicklertools des Browsers viel Zeit. Der DSGVO-Scanner erledigt das in Sekunden und erklärt jeden Befund so, dass auch nicht technik-versierte Menschen verstehen, worin das Problem liegt und was zu tun ist.
+
+Das Tool ist primär für Website-Betreiber, Datenschutzbeauftragte und Selbstständige gedacht. Wenn es dir gefällt, bewerte es doch gerne im Chrome Web Store: [https://tinyurl.com/2x8une4z](https://tinyurl.com/2x8une4z)
 
 ## Was mir wichtig ist
 
 - **Keine Daten, kein Server.** Die Prüfung läuft komplett in deinem Browser. Ich sehe deine Ergebnisse nicht und will sie auch nicht sehen.
 - **Ehrliche Ergebnisse.** Der Scanner sagt klar, was er prüfen kann und was nicht. Er ersetzt keine Rechtsberatung.
-- **Kostenlos.** Das Tool ist kostenlos und quelloffen. Wer es unterstützen möchte, kann über Ko-fi spenden.
+- **Kostenlos.** Das Tool ist kostenlos und quelloffen. Wer es unterstützen möchte, kann gerne über Ko-fi spenden: [https://ko-fi.com/paulcodes961176](https://ko-fi.com/paulcodes961176) 😊
 
-Du hast eine Frage, einen Fehler gefunden oder eine Idee für eine neue Prüfung? Schreib mir.
+Du hast eine Frage, einen Fehler gefunden oder eine Idee um das Tool besser zu machen? Schreib mir gerne. Auch ehrliches Feedback höre ich gern.
+
+Cheers,
+
+Paul
