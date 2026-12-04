@@ -45,7 +45,7 @@ cpSync(sv + 'chunks', 'dist/admin/chunks', { recursive: true, filter: (p) => !p.
 
 const LOGO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.5v5.8c0 4.6 3.1 8.8 7.5 10.2 4.4-1.4 7.5-5.6 7.5-10.2V5.5L12 2.5Z" fill="currentColor"/><path d="m8.6 12.2 2.4 2.4 4.6-4.8" fill="none" stroke="var(--on-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-const NAV = [['home', '/', 'Home'], ['blog', '/blog', 'Blog'], ['ueber', '/ueber-uns', 'Über uns'], ['kontakt', '/kontakt', 'Kontakt']];
+const NAV = [['home', '/', 'Home'], ['blog', '/blog', 'Blog'], ['ueber', '/ueber-uns', 'Über'], ['kontakt', '/kontakt', 'Kontakt']];
 
 const header = (active) => `<a class="skip" href="#inhalt">Zum Inhalt springen</a>
   <header class="top">
