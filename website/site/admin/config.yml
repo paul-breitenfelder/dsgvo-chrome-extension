@@ -93,7 +93,7 @@ collections:
                 widget: list
                 min: 3
                 max: 3
-                hint: "Genau drei Karten. Die Symbole bleiben in dieser Reihenfolge: Auge, Schild, Schloss."
+                hint: "Genau drei Karten. Die Symbole bleiben in dieser Reihenfolge: Warndreieck, Schild, Schloss."
                 fields:
                   - { name: titel, label: "Titel", widget: string }
                   - { name: text, label: "Text", widget: text }
