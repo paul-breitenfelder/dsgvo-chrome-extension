@@ -56,7 +56,7 @@
       },
       {
         "frage": "Ist der DSGVO-Scanner kostenlos?",
-        "antwort": "Ja. Die Erweiterung ist kostenlos im Chrome Web Store erhältlich. Der Quellcode ist offen (GPL-3.0)."
+        "antwort": "Ja. Die Erweiterung ist kostenlos im Chrome Web Store erhältlich. Der Quellcode ist öffentlich zugänglich (Open Source unter GPL-3.0-Lizenz)."
       },
       {
         "frage": "Werden Daten an einen Server übertragen?",
@@ -85,6 +85,6 @@
   },
   "seo": {
     "titel": "Websites auf Datenschutzrisiken prüfen | kostenlos",
-    "beschreibung": "Prüfe Websites auf Datenschutzrisiken nach DSGVO. Finde mit einem Klick Tracker, Cookies und fehlende Pflichtangaben. Schnell. Kostenlos. Anonym."
+    "beschreibung": "Finde mit dem DSGVO-Scanner Cookies, Tracker und fehlende Pflichtangaben. Schnell. Kostenlos. Anonym."
   }
 }
