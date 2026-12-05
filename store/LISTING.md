@@ -68,7 +68,7 @@ https://github.com/paul-breitenfelder/dsgvo-chrome-extension
 **Zusätzliche Felder**
 
 - Offizielle URL: keine (nur mit in der Search Console bestätigter Domain möglich)
-- Startseite: `https://dsgvo-scanner-erweiterung.vercel.app`
+- Startseite: `https://dsgvo-scanner.online`
 - Support-URL: `https://github.com/paul-breitenfelder/dsgvo-chrome-extension/issues`
 - Inhalt nur für Erwachsene: Nein
 
@@ -126,7 +126,7 @@ Nicht ankreuzen: Authentifizierungsinformationen, Gesundheit, persönliche Kommu
 **Datenschutzerklärung**
 
 ```
-https://dsgvo-scanner-erweiterung.vercel.app/datenschutz
+https://dsgvo-scanner.online/datenschutz
 ```
 
 ## Vertrieb

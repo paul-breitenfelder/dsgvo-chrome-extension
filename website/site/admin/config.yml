@@ -222,5 +222,5 @@ collections:
         format: json
         fields:
           - { name: store_url, label: "Link zum Chrome Web Store", widget: string, hint: "Gilt für alle „Jetzt ausprobieren“-Buttons. Nach der Freischaltung durch die Store-Seite ersetzen." }
-          - { name: site_url, label: "Adresse der Website", widget: string, hint: "Ohne Schrägstrich am Ende, z. B. https://dsgvo-scanner-erweiterung.vercel.app. Wird für Suchmaschinen und Vorschaubilder gebraucht." }
+          - { name: site_url, label: "Adresse der Website", widget: string, hint: "Ohne Schrägstrich am Ende, z. B. https://dsgvo-scanner.online. Wird für Suchmaschinen und Vorschaubilder gebraucht." }
           - { name: copyright, label: "Copyright im Footer", widget: string }

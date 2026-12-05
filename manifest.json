@@ -4,7 +4,7 @@
   "short_name": "DSGVO-Scanner",
   "version": "1.2.2",
   "description": "Prüfe Websites auf Datenschutzrisiken nach DSGVO. Finde mit einem Klick Tracker, Cookies und fehlende Pflichtangaben.",
-  "homepage_url": "https://dsgvo-scanner-erweiterung.vercel.app",
+  "homepage_url": "https://dsgvo-scanner.online",
   "minimum_chrome_version": "112",
   "action": {
     "default_popup": "popup.html",
