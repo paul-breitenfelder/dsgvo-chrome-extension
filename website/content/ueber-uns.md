@@ -2,7 +2,7 @@
 eyebrow: Über DSGVO-Scanner
 titel: Ein Tool aus der Praxis, nicht aus der Rechtsabteilung.
 beschreibung: Hinter dem DSGVO-Scanner steht Paul Breitenfelder, Webdesigner aus Heidelberg und Gründer der Agentur Webwing.
-bild: ''
+bild: /img/howard-bouchevereau-S2r2Ex8jv2o-unsplash.jpg
 bild_alt: Porträt von Paul Breitenfelder am Meer
 bildunterschrift: Paul Breitenfelder, Entwickler des DSGVO-Scanners
 ---
