@@ -46,6 +46,36 @@
       }
     ]
   },
+  "faq": {
+    "eyebrow": "FAQ",
+    "titel": "Häufige Fragen",
+    "fragen": [
+      {
+        "frage": "Was prüft der DSGVO-Scanner?",
+        "antwort": "Er prüft die geöffnete Website auf typische Datenschutzrisiken: Tracker und Analyse-Tools, Cookies und Browser-Speicher, Google Fonts und andere Drittanbieter, Cookie-Banner, Links zu Impressum und Datenschutzerklärung sowie HTTPS, Sicherheits-Header und Formulare. Er erkennt über 70 Dienste und mehr als 20 Consent-Tools."
+      },
+      {
+        "frage": "Ist der DSGVO-Scanner kostenlos?",
+        "antwort": "Ja. Die Erweiterung ist kostenlos im Chrome Web Store erhältlich. Der Quellcode ist offen (GPL-3.0)."
+      },
+      {
+        "frage": "Werden Daten an einen Server übertragen?",
+        "antwort": "Nein. Die Prüfung läuft komplett in deinem Browser. Es gibt keinen Server und kein Tracking. Das Tool liest nur die Seite, die du gerade prüfst, und nur, wenn du auf das Symbol klickst."
+      },
+      {
+        "frage": "Was bedeutet „Erstbesuch simulieren“?",
+        "antwort": "Die Funktion löscht die Cookies der Seite und lädt sie neu. So siehst du, was ein neuer Besucher erlebt und was schon vor der Einwilligung geladen wird."
+      },
+      {
+        "frage": "Prüft der Scanner die ganze Website?",
+        "antwort": "Nein, immer die Seite, die gerade offen ist. Ein Kontaktformular auf einer Unterseite oder ein Tracking-Pixel im Checkout fällt nur auf, wenn du diese Seiten ebenfalls prüfst."
+      },
+      {
+        "frage": "Ersetzt der Scanner eine Rechtsberatung?",
+        "antwort": "Nein. Er zeigt mögliche Datenschutzrisiken auf Basis einer automatisierten Prüfung. Was auf dem Server passiert, ob Verträge zur Auftragsverarbeitung bestehen oder ob die Datenschutzerklärung inhaltlich stimmt, kann er nicht sehen. Bei kritischen Befunden lohnt sich der Blick einer Datenschutzexpertin oder eines Anwalts."
+      }
+    ]
+  },
   "cta": {
     "bild": "/img/laptop-mockup.jpg",
     "bild_alt": "Laptop mit geöffnetem DSGVO-Scanner auf einer Handwerker-Website",

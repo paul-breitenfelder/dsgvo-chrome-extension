@@ -112,6 +112,21 @@ collections:
                 fields:
                   - { name: titel, label: "Titel", widget: string }
                   - { name: text, label: "Text", widget: text }
+          - name: faq
+            label: Häufige Fragen (FAQ)
+            widget: object
+            hint: "Erscheint auf der Startseite und als strukturierte Daten (FAQPage) für Suchmaschinen und KI-Suchen."
+            fields:
+              - { name: eyebrow, label: "Zeile über der Überschrift", widget: string }
+              - { name: titel, label: "Überschrift", widget: string }
+              - name: fragen
+                label: Fragen
+                widget: list
+                min: 1
+                summary: "{{frage}}"
+                fields:
+                  - { name: frage, label: "Frage", widget: string }
+                  - { name: antwort, label: "Antwort", widget: text, hint: "Reiner Text, kurz und direkt beantworten." }
           - name: cta
             label: Abschluss (CTA)
             widget: object

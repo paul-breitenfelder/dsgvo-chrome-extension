@@ -25,6 +25,9 @@ need(blogSeite, ['titel'], 'Blog-Übersicht');
 need(ueber.data, ['titel'], 'Über');
 if (ueber.data.bild) need(ueber.data, ['bild_alt'], 'Über');
 need(agb.data, ['stand'], 'AGB');
+const faqListe = (landing.faq?.fragen || []).filter((f) => String(f.frage ?? '').trim() && String(f.antwort ?? '').trim());
+need(landing, ['faq.eyebrow', 'faq.titel'], 'Landingpage FAQ');
+if (!faqListe.length) throw new Error('Landingpage FAQ: mindestens eine Frage mit Antwort nötig');
 if (!/^https:\/\//.test(allgemein.store_url)) throw new Error('Allgemein: Store-Link muss mit https:// beginnen');
 const SITE = allgemein.site_url.replace(/\/+$/, '');
 
@@ -88,6 +91,21 @@ const head = (path, { bild } = {}) => [
   `<meta property="og:url" content="${SITE}${path}">`,
   bild && `<meta property="og:image" content="${SITE}${esc(bild)}">`,
 ].filter(Boolean).join('\n  ');
+
+// Strukturierte Daten: eine Organisation, auf die alle Seiten per @id verweisen
+const ORG_ID = () => `${SITE}/#organization`;
+const organisation = () => ({
+  '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID(), name: 'DSGVO-Scanner', url: `${SITE}/`,
+  logo: { '@type': 'ImageObject', url: `${SITE}/favicon-192.png`, width: 192, height: 192 },
+  email: anbieter.email, founder: { '@type': 'Person', name: anbieter.inhaber },
+  sameAs: [allgemein.store_url, 'https://github.com/paul-breitenfelder/dsgvo-scanner-chrome-extension'],
+});
+const brotkrumen = (name, path) => ({
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${SITE}/` },
+    { '@type': 'ListItem', position: 2, name, item: `${SITE}${path}` },
+  ],
+});
 
 const jsonld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
 
@@ -201,7 +219,7 @@ for (const p of posts) {
     datePublished: iso(p.datum), dateModified: iso(geaendert || p.datum), inLanguage: 'de-DE',
     mainEntityOfPage: `${SITE}/blog/${p.slug}`, image: p.bildDa ? `${SITE}${p.bild}` : undefined,
     author: { '@type': 'Person', name: autorVon(p), url: s.autor_url || `${SITE}/ueber` },
-    publisher: { '@type': 'Organization', name: 'DSGVO-Scanner', logo: { '@type': 'ImageObject', url: `${SITE}/favicon-192.png` } },
+    publisher: { '@type': 'Organization', '@id': ORG_ID(), name: 'DSGVO-Scanner', logo: { '@type': 'ImageObject', url: `${SITE}/favicon-192.png` } },
     articleSection: s.rubrik || p.tag || undefined,
     keywords: schlagwoerter.length ? schlagwoerter.join(', ') : undefined,
     wordCount: worte, timeRequired: `PT${lesezeit(p.content)}M`,
@@ -239,13 +257,20 @@ page('dist/index.html', {
     NUTZEN_KARTEN: karten('nutzen'),
     FUNKTIONEN_KARTEN: karten('funktionen'),
     BLOG_KARTEN: posts.slice(0, 3).map((p) => karte(p, 'h3')).join('\n          '),
+    FAQ: faqListe.map((f) => `          <details class="faq-item">
+            <summary>${esc(f.frage)}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <p>${esc(f.antwort)}</p>
+          </details>`).join('\n'),
     JSONLD: jsonld([
-      { '@context': 'https://schema.org', '@type': 'WebSite', name: 'DSGVO-Scanner', url: `${SITE}/`, inLanguage: 'de-DE' },
-      { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'DSGVO-Scanner', applicationCategory: 'BrowserApplication', operatingSystem: 'Chrome', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, url: allgemein.store_url },
+      organisation(),
+      { '@context': 'https://schema.org', '@type': 'WebSite', name: 'DSGVO-Scanner', url: `${SITE}/`, inLanguage: 'de-DE', publisher: { '@id': ORG_ID() } },
+      { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'DSGVO-Scanner', applicationCategory: 'BrowserApplication', operatingSystem: 'Chrome', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, url: allgemein.store_url, publisher: { '@id': ORG_ID() } },
+      // FAQ: Google zeigt dafür keine Rich Results mehr, KI-Suchen lesen die Fragen und Antworten aber gut aus
+      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqListe.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort } })) },
     ]),
   },
 });
-page('dist/blog.html', { path: '/blog', active: 'blog', blocks: { KARTEN: posts.map((p) => karte(p)).join('\n          ') } });
+page('dist/blog.html', { path: '/blog', active: 'blog', blocks: { KARTEN: posts.map((p) => karte(p)).join('\n          '), JSONLD: jsonld(brotkrumen('Blog', '/blog')) } });
 page('dist/ueber.html', {
   path: '/ueber', active: 'ueber', bild: ueber.data.bild || null,
   blocks: {
@@ -255,10 +280,10 @@ page('dist/ueber.html', {
           <figcaption>${esc(ueber.data.bildunterschrift)}</figcaption>` : ''}
         </figure>` : '',
     TEXT: md(ueber.content),
-    JSONLD: jsonld({ '@context': 'https://schema.org', '@type': 'AboutPage', mainEntity: { '@type': 'Person', name: anbieter.inhaber, image: ueber.data.bild ? `${SITE}${ueber.data.bild}` : undefined } }),
+    JSONLD: jsonld([{ '@context': 'https://schema.org', '@type': 'AboutPage', mainEntity: { '@type': 'Person', name: anbieter.inhaber, image: ueber.data.bild ? `${SITE}${ueber.data.bild}` : undefined } }, brotkrumen('Über', '/ueber')]),
   },
 });
-page('dist/kontakt.html', { path: '/kontakt', active: 'kontakt', blocks: { MAIL: mail } });
+page('dist/kontakt.html', { path: '/kontakt', active: 'kontakt', blocks: { MAIL: mail, JSONLD: jsonld(brotkrumen('Kontakt', '/kontakt')) } });
 page('dist/kontakt-gesendet.html', { path: '/kontakt-gesendet', active: 'kontakt' });
 page('dist/kontakt-fehler.html', { path: '/kontakt-fehler', active: 'kontakt', blocks: { MAIL: mail } });
 page('dist/impressum.html', {
