@@ -404,7 +404,7 @@ h2 { font-size: 32px; font-weight: 650; }
 .about { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: start; }
 .about:not(:has(.about-figure)) { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
 .about-figure { margin: 0; position: sticky; top: calc(var(--header-h) + 24px); order: 2; } /* Foto rechts vom Text */
-.about-figure img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: var(--shadow-lg); }
+.about-figure img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; border-radius: 12px; box-shadow: var(--shadow-lg); } /* 20 % niedriger als ein Hochformat-Foto (2:3), Ränder oben und unten werden beschnitten */
 .about-figure figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
 .about .prose > :first-child { margin-top: 0; }
 .about-actions { margin-top: 32px !important; }
