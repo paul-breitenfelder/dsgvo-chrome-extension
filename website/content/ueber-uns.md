@@ -25,7 +25,7 @@ Das Tool ist primär für Website-Betreiber, Datenschutzbeauftragte und Selbstst
 
 Du hast eine Frage, einen Fehler gefunden oder eine Idee um das Tool besser zu machen? Schreib mir gerne. 
 
-Auch generelles Feedback zu lesen freut mich. 
+Auch über generelles Feedback freue ich mich. 
 
 Cheers,
 
