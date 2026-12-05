@@ -48,7 +48,7 @@ cpSync(sv + 'chunks', 'dist/admin/chunks', { recursive: true, filter: (p) => !p.
 
 const LOGO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.5v5.8c0 4.6 3.1 8.8 7.5 10.2 4.4-1.4 7.5-5.6 7.5-10.2V5.5L12 2.5Z" fill="currentColor"/><path d="m8.6 12.2 2.4 2.4 4.6-4.8" fill="none" stroke="var(--on-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-const NAV = [['home', '/', 'Home'], ['blog', '/blog', 'Blog'], ['ueber', '/ueber', 'Über'], ['kontakt', '/kontakt', 'Kontakt']];
+const NAV = [['home', '/', 'Home'], ['doku', '/dokumentation', 'Dokumentation'], ['blog', '/blog', 'Blog'], ['ueber', '/ueber', 'Über'], ['kontakt', '/kontakt', 'Kontakt']];
 
 const header = (active) => `<a class="skip" href="#inhalt">Zum Inhalt springen</a>
   <header class="top">
@@ -283,6 +283,18 @@ page('dist/ueber.html', {
     JSONLD: jsonld([{ '@context': 'https://schema.org', '@type': 'AboutPage', mainEntity: { '@type': 'Person', name: anbieter.inhaber, image: ueber.data.bild ? `${SITE}${ueber.data.bild}` : undefined } }, brotkrumen('Über', '/ueber')]),
   },
 });
+page('dist/dokumentation.html', {
+  path: '/dokumentation', active: 'doku', bild: '/img/doku/popup-uebersicht.webp',
+  blocks: {
+    JSONLD: jsonld([{
+      '@context': 'https://schema.org', '@type': 'TechArticle', headline: 'So arbeitet der DSGVO-Scanner',
+      description: 'Was der DSGVO-Scanner prüft, wie er Befunde bewertet und auf welche Vorschriften aus DSGVO, TDDDG und DDG sich jede Prüfung stützt.',
+      inLanguage: 'de-DE', mainEntityOfPage: `${SITE}/dokumentation`, image: `${SITE}/img/doku/popup-uebersicht.webp`,
+      dateModified: '2026-12-05', author: { '@type': 'Person', name: anbieter.inhaber, url: `${SITE}/ueber` },
+      publisher: { '@id': ORG_ID() }, about: { '@type': 'SoftwareApplication', name: 'DSGVO-Scanner', applicationCategory: 'BrowserApplication', operatingSystem: 'Chrome' },
+    }, brotkrumen('Dokumentation', '/dokumentation')]),
+  },
+});
 page('dist/kontakt.html', { path: '/kontakt', active: 'kontakt', blocks: { MAIL: mail, JSONLD: jsonld(brotkrumen('Kontakt', '/kontakt')) } });
 page('dist/kontakt-gesendet.html', { path: '/kontakt-gesendet', active: 'kontakt' });
 page('dist/kontakt-fehler.html', { path: '/kontakt-fehler', active: 'kontakt', blocks: { MAIL: mail } });
@@ -301,7 +313,7 @@ page('dist/datenschutz.html', {
 page('dist/agb.html', { path: '/agb', blocks: { INHALT: md(agb.content) } });
 
 // Sitemap für Suchmaschinen
-const urls = ['/', '/blog', ...posts.map((p) => `/blog/${p.slug}`), '/ueber', '/kontakt'];
+const urls = ['/', '/dokumentation', '/blog', ...posts.map((p) => `/blog/${p.slug}`), '/ueber', '/kontakt'];
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nDisallow: /admin\nDisallow: /api\n\nSitemap: ${SITE}/sitemap.xml\n`);
 

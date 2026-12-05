@@ -478,7 +478,8 @@ h2 { font-size: 32px; font-weight: 650; }
   .contact { grid-template-columns: 1fr; gap: 32px; }
   .section-head { margin-bottom: 28px; }
 }
-@media (max-width: 720px) {
+/* Ab 900 px Hamburger-Menü: fünf Menüpunkte passen darunter nicht mehr neben Logo und Button */
+@media (max-width: 900px) {
   /* Kopf bleibt oben fixiert: Logo, Button, Hamburger. Die Navigation wird zum Vollbild-Menü. */
   .top .wrap { grid-template-columns: 1fr auto auto; gap: 8px; }
   .nav-burger { display: block; }
@@ -508,6 +509,8 @@ h2 { font-size: 32px; font-weight: 650; }
   .nav-input:checked ~ .main-nav a:nth-child(4), .nav-input:checked ~ .main-nav a:nth-child(4)::after { transition-delay: .36s; }
   .nav-input:checked ~ .main-nav a:nth-child(n+5), .nav-input:checked ~ .main-nav a:nth-child(n+5)::after { transition-delay: .42s; }
   :root:has(#nav-toggle:checked) { overflow: hidden; }
+}
+@media (max-width: 720px) {
   .post-grid { grid-template-columns: 1fr; }
   .post-grid > :nth-child(3):last-child { display: block; }
   .bottom nav { flex-wrap: wrap; gap: 8px 20px; }
@@ -565,4 +568,50 @@ h2 { font-size: 32px; font-weight: 650; }
 /* Mobiles Menü ohne Bewegung, wenn reduzierte Bewegung eingestellt ist */
 @media (prefers-reduced-motion: reduce) {
   .main-nav, .main-nav a, .main-nav a::after, .nav-burger span { transition: none !important; }
+}
+
+/* ---------- Dokumentation ---------- */
+.doc-stand { margin-top: 16px; font-size: 14px; color: var(--muted); }
+.docs { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; align-items: start; }
+.toc { position: sticky; top: calc(var(--header-h) + 24px); font-size: 14px; }
+.toc-title { font-size: 13px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; }
+.toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--border); }
+.toc a { display: block; padding: 6px 0 6px 14px; margin-left: -1px; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; line-height: 1.4; transition: color .15s, border-color .15s; }
+.toc a:hover { color: var(--heading); border-left-color: var(--accent); }
+.doc { max-width: 760px; }
+.doc > :first-child { margin-top: 0; }
+.doc h2, .doc h3, .doc h4 { scroll-margin-top: calc(var(--header-h) + 20px); }
+.doc h2 { padding-top: 8px; }
+.doc h4 { font-size: 17px; font-weight: 600; color: var(--heading); margin-top: 28px; }
+.doc table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.55; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--border-muted); }
+.doc tr:last-child td { border-bottom: 0; }
+.doc th { color: var(--heading); background: var(--surface-subtle); font-weight: 600; }
+.doc td:first-child { color: var(--heading); font-weight: 500; }
+.doc th, .doc td { hyphens: auto; overflow-wrap: anywhere; }
+.doc td code { overflow-wrap: anywhere; }
+/* Kurzzitate aus Gesetzen und Urteilen */
+.zitat { margin: 20px 0 0; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border-muted); border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; }
+.zitat p { font-size: 16px; font-style: italic; color: var(--heading); line-height: 1.6; }
+.zitat cite { display: block; margin-top: 6px; font-size: 13px; font-style: normal; font-weight: 500; color: var(--muted); }
+.zitat + .zitat { margin-top: 12px; }
+/* Screenshots */
+.doc-figure { margin: 32px 0; }
+.doc-figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-lg); background: var(--surface); }
+.doc-figure-popup img { margin: 0 auto; }
+.doc-figure figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); text-align: center; }
+.sources li { font-size: 15px; }
+.cta-inline { padding: 0; }
+.cta-inline .article-cta { margin-top: 0; }
+
+@media (max-width: 960px) {
+  .docs { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .toc { position: static; padding: 16px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  .toc ol { columns: 2; column-gap: 24px; border-left: 0; }
+  .toc a { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 560px) {
+  .toc ol { columns: 1; }
+  .doc table { font-size: 14px; }
+  .doc th, .doc td { padding: 8px 9px; }
 }

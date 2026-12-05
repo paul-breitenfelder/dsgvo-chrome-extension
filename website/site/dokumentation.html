@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dokumentation: Prüfungen und Rechtsgrundlagen | DSGVO-Scanner</title>
+  <meta name="description" content="Was der DSGVO-Scanner prüft, wie er Befunde bewertet und auf welche Vorschriften aus DSGVO, TDDDG und DDG sich jede Prüfung stützt.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Dokumentation | DSGVO-Scanner">
+  <meta property="og:description" content="Was der DSGVO-Scanner prüft, wie er Befunde bewertet und auf welche Vorschriften sich jede Prüfung stützt.">
+  <!--HEAD-->
+  <!--JSONLD-->
+</head>
+<body>
+  <!--HEADER-->
+
+  <main id="inhalt">
+    <section class="page-intro">
+      <div class="wrap">
+        <p class="eyebrow">Dokumentation</p>
+        <h1>So arbeitet der DSGVO-Scanner</h1>
+        <p class="lead">Was die Erweiterung prüft, wie sie Befunde gewichtet und auf welche Vorschriften sie sich dabei stützt. Mit Kurzzitaten aus den Originaltexten.</p>
+        <p class="doc-stand">Stand: Dezember 2026 · Erweiterung Version 1.2.2</p>
+      </div>
+    </section>
+
+    <section class="page-body">
+      <div class="wrap docs">
+        <nav class="toc" aria-label="Inhalt dieser Seite">
+          <p class="toc-title">Inhalt</p>
+          <ol>
+            <li><a href="#ueberblick">Überblick</a></li>
+            <li><a href="#ablauf">Ablauf eines Scans</a></li>
+            <li><a href="#score">Datenschutz-Score</a></li>
+            <li><a href="#einwilligungsstatus">Einwilligungsstatus</a></li>
+            <li><a href="#pruefungen">Die Prüfungen im Detail</a></li>
+            <li><a href="#berechtigungen">Berechtigungen und Datenschutz</a></li>
+            <li><a href="#bericht">Bericht und Export</a></li>
+            <li><a href="#grenzen">Grenzen</a></li>
+            <li><a href="#quellen">Rechtsquellen</a></li>
+          </ol>
+        </nav>
+
+        <div class="prose doc">
+
+          <h2 id="ueberblick">Überblick</h2>
+          <p>Der DSGVO-Scanner ist eine Erweiterung für Chrome. Ein Klick auf das Symbol prüft die gerade geöffnete Seite auf typische Datenschutzrisiken nach DSGVO, TDDDG und DDG. Das Ergebnis erscheint im Popup: ein Datenschutz-Score von 0 bis 100, eine Liste von Befunden und zu jedem Befund eine Empfehlung mit der einschlägigen Rechtsgrundlage.</p>
+          <p>Die Prüfung läuft vollständig in deinem Browser. Es gibt keinen Server, an den Daten gehen, und kein Tracking.</p>
+
+          <figure class="doc-figure doc-figure-popup">
+            <img src="/img/doku/popup-uebersicht.webp" width="420" height="590" alt="Popup des DSGVO-Scanners für deine-website.de: Datenschutz-Score 37 (Kritisch), 3 kritische Befunde, 3 Warnungen, 4 Hinweise, 4 OK, Hinweis „Noch keine Einwilligung vorhanden“" loading="lazy" decoding="async">
+            <figcaption>Das Popup nach einem Scan: Score, Zählung nach Schweregrad, Einwilligungsstatus und die Befunde.</figcaption>
+          </figure>
+
+          <p>Die Erweiterung erkennt derzeit:</p>
+          <ul>
+            <li><strong>72 Dienste</strong> in 12 Kategorien, von Google Analytics über YouTube bis zu Buchungs-Widgets wie Doctolib</li>
+            <li><strong>21 Consent-Tools</strong>, darunter Cookiebot, Usercentrics, Borlabs Cookie, Real Cookie Banner, CCM19 und OneTrust, außerdem die IAB-TCF-Schnittstelle</li>
+            <li><strong>50 Cookie-Regeln</strong>, mit denen Cookies einem Dienst und einem Zweck zugeordnet werden</li>
+          </ul>
+
+          <h2 id="ablauf">Ablauf eines Scans</h2>
+          <ol>
+            <li><strong>Seite auslesen.</strong> Beim Klick auf das Symbol führt die Erweiterung ein Skript in der geöffneten Seite aus. Es sammelt Rohdaten und verändert nichts.</li>
+            <li><strong>Bewerten.</strong> Die Rohdaten werden mit der Signatur-Datenbank abgeglichen. Daraus entstehen Befunde mit Schweregrad, Empfehlung und Rechtsgrundlage.</li>
+            <li><strong>Anzeigen.</strong> Score, Befunde, Drittanbieter-Verbindungen und Cookies erscheinen im Popup. Öffnest du das Popup erneut, ohne dass die Seite neu geladen wurde, zeigt es das letzte Ergebnis sofort.</li>
+          </ol>
+
+          <h3>Welche Rohdaten erfasst werden</h3>
+          <table>
+            <thead><tr><th>Quelle</th><th>Was ausgelesen wird</th></tr></thead>
+            <tbody>
+              <tr><td>Geladene Ressourcen</td><td>Alle Adressen aus der Performance-Schnittstelle des Browsers sowie aus <code>script</code>, <code>iframe</code>, <code>link</code> (Stylesheets, Preconnect, Preload), Bildern und Medien. Jede Adresse wird als eigene oder fremde Domain eingeordnet.</td></tr>
+              <tr><td>Inline-Skripte</td><td>Quelltext ausführbarer Skripte ohne <code>src</code>, etwa ein eingebettetes <code>gtag('config', …)</code>, Google Consent Mode oder Matomo mit deaktivierten Cookies.</td></tr>
+              <tr><td>Consent-Tools</td><td>Skript-Adressen, typische Elemente im Seitenaufbau und globale Variablen der bekannten Tools sowie <code>__tcfapi</code>.</td></tr>
+              <tr><td>Cookie-Banner</td><td>Sichtbare Dialoge mit Cookie- oder Einwilligungsbegriffen und ihre Buttons, auch in offenen Shadow-DOMs.</td></tr>
+              <tr><td>Pflichtangaben</td><td>Sichtbarer Linktext „Impressum“ und „Datenschutz…“.</td></tr>
+              <tr><td>Formulare</td><td>Ziel-Adresse, Feldtypen und ob ein Hinweis auf den Datenschutz im Formular steht.</td></tr>
+              <tr><td>Cookies und Speicher</td><td>Per JavaScript lesbare Cookies sowie die Schlüssel (nicht die Inhalte) von <code>localStorage</code> und <code>sessionStorage</code>. Mit der Erweiterten Analyse zusätzlich HttpOnly- und Drittanbieter-Cookies.</td></tr>
+              <tr><td>HTTP-Header</td><td>Ein erneuter Abruf derselben Seite liefert Referrer-Policy, HSTS und X-Powered-By.</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="score">Datenschutz-Score</h2>
+          <p>Jeder Befund hat einen von vier Schweregraden. Der Score startet bei 100 und sinkt mit jedem kritischen Befund und jeder Warnung.</p>
+          <table>
+            <thead><tr><th>Schweregrad</th><th>Abzug</th><th>Bedeutung</th></tr></thead>
+            <tbody>
+              <tr><td>Kritisch</td><td>−15</td><td>Wahrscheinlicher Verstoß mit Abmahn- oder Bußgeldrisiko, z. B. Tracking vor der Einwilligung</td></tr>
+              <tr><td>Warnung</td><td>−6</td><td>Risiko, das von der Konfiguration abhängt oder rechtlich umstritten ist</td></tr>
+              <tr><td>Hinweis</td><td>0</td><td>Prüfen und dokumentieren, meist kein unmittelbares Risiko</td></tr>
+              <tr><td>OK</td><td>0</td><td>Prüfung bestanden</td></tr>
+            </tbody>
+          </table>
+          <p>Gibt es mindestens einen kritischen Befund, liegt der Score höchstens bei 69. Die Einstufung: ab 85 „Gut“, ab 60 „Verbesserungswürdig“, darunter „Kritisch“. Der Score ist eine Orientierung für die Dringlichkeit, keine rechtliche Bewertung.</p>
+
+          <h2 id="einwilligungsstatus">Einwilligungsstatus</h2>
+          <p>Ob ein Dienst zu früh lädt, hängt davon ab, ob der Besucher schon eingewilligt hat. Der Scanner erkennt deshalb zuerst den Zustand der Seite und passt die Schweregrade daran an.</p>
+          <table>
+            <thead><tr><th>Status</th><th>Woran er erkannt wird</th><th>Auswirkung</th></tr></thead>
+            <tbody>
+              <tr><td>Noch keine Einwilligung vorhanden</td><td>Ein Cookie-Banner ist sichtbar</td><td>Alles, was schon lädt, lädt ohne Einwilligung. Tracking und Marketing sind kritisch.</td></tr>
+              <tr><td>Entscheidung bereits gespeichert</td><td>Consent-Cookie oder Speichereintrag eines bekannten Tools, kein Banner sichtbar</td><td>Befunde zu Diensten werden zu Hinweisen abgestuft, weil sie nach einer Zustimmung laden dürfen.</td></tr>
+              <tr><td>Status unklar</td><td>Consent-Tool eingebunden, aber weder Banner noch gespeicherte Entscheidung</td><td>Befunde werden als Warnung ausgegeben.</td></tr>
+              <tr><td>Kein Consent-Tool erkannt</td><td>Weder Banner noch Tool</td><td>Einwilligungspflichtige Dienste sind kritisch.</td></tr>
+            </tbody>
+          </table>
+
+          <figure class="doc-figure doc-figure-popup">
+            <img src="/img/doku/popup-gespeichert.webp" width="420" height="363" alt="Popup mit Datenschutz-Score 88 (Gut) und dem grünen Hinweis „Entscheidung bereits gespeichert“, gefunden: Cookie „CookieConsent“ (Cookiebot)" loading="lazy" decoding="async">
+            <figcaption>Dieselbe Seite nach einer Zustimmung: Die Befunde sind abgestuft, der Scanner nennt das gefundene Consent-Cookie.</figcaption>
+          </figure>
+
+          <h3>Erstbesuch simulieren</h3>
+          <p>Ein Ergebnis mit gespeicherter Entscheidung sagt wenig darüber, was ein neuer Besucher erlebt. „Erstbesuch simulieren“ löscht deshalb die Cookies der Seite und der erkannten Drittanbieter sowie <code>localStorage</code> und <code>sessionStorage</code>, lädt die Seite ohne Cache neu, wartet 2,5 Sekunden auf nachgeladene Skripte und scannt dann. Weil dabei auch Anmelde-Cookies gelöscht werden können, fragt der Button vorher noch einmal nach.</p>
+          <figure class="doc-figure doc-figure-popup">
+            <img src="/img/doku/popup-erstbesuch.webp" width="420" height="141" alt="Button „Erstbesuch simulieren“ im Bestätigungszustand mit der Frage „Cookies löschen &amp; neu laden?“" loading="lazy" decoding="async">
+            <figcaption>Zweiter Klick nötig: Erst dann werden Cookies gelöscht und die Seite neu geladen.</figcaption>
+          </figure>
+
+          <h2 id="pruefungen">Die Prüfungen im Detail</h2>
+          <p>Zu jedem Prüfbereich steht hier, was geprüft wird, wann welcher Schweregrad vergeben wird und auf welche Vorschrift sich die Prüfung stützt. Die Zitate sind kurze Auszüge aus den amtlichen Texten. Sie ersetzen nicht die Lektüre der vollständigen Norm.</p>
+
+          <h3 id="https">1. HTTPS und Mixed Content</h3>
+          <ul>
+            <li><strong>Keine HTTPS-Verschlüsselung</strong> → kritisch</li>
+            <li><strong>Einzelne Ressourcen per HTTP</strong> trotz HTTPS-Seite (Mixed Content) → Warnung</li>
+          </ul>
+          <blockquote class="zitat">
+            <p>„in einer Weise verarbeitet werden, die eine angemessene Sicherheit der personenbezogenen Daten gewährleistet“</p>
+            <cite>Art. 5 Abs. 1 lit. f DSGVO</cite>
+          </blockquote>
+          <blockquote class="zitat">
+            <p>„die Pseudonymisierung und Verschlüsselung personenbezogener Daten“</p>
+            <cite>Art. 32 Abs. 1 lit. a DSGVO, als Beispiel für geeignete technische Maßnahmen</cite>
+          </blockquote>
+
+          <h3 id="pflichtangaben">2. Impressum und Datenschutzerklärung</h3>
+          <p>Der Scanner sucht einen Link, dessen sichtbarer Text „Impressum“ bzw. „Datenschutz…“ enthält (bei reinen Symbol-Links das <code>aria-label</code>). Die URL allein zählt nicht, denn Besucher müssen den Link als solchen erkennen.</p>
+          <ul>
+            <li><strong>Kein Impressum-Link</strong> → kritisch</li>
+            <li><strong>Kein Datenschutz-Link</strong> → kritisch</li>
+          </ul>
+          <blockquote class="zitat">
+            <p>„folgende Informationen, die leicht erkennbar und unmittelbar erreichbar sein müssen, ständig verfügbar zu halten“</p>
+            <cite>§ 5 Abs. 1 DDG (bis Mai 2024 § 5 TMG)</cite>
+          </blockquote>
+          <blockquote class="zitat">
+            <p>„in präziser, transparenter, verständlicher und leicht zugänglicher Form“</p>
+            <cite>Art. 12 Abs. 1 Satz 1 DSGVO</cite>
+          </blockquote>
+          <p>Ob die Datenschutzerklärung inhaltlich vollständig ist, prüft der Scanner nicht.</p>
+
+          <h3 id="einwilligung">3. Einwilligung und Cookie-Banner</h3>
+          <ul>
+            <li><strong>Consent-Tool erkannt</strong> (per Skript, Seitenelement oder JavaScript-Variable) → OK</li>
+            <li><strong>Banner sichtbar, aber zu keinem bekannten Tool gehörig</strong> → Hinweis: prüfen, ob es wirklich blockiert</li>
+            <li><strong>Kein Banner, aber einwilligungspflichtige Dienste</strong> → kritisch</li>
+            <li><strong>Kein „Ablehnen“ auf der ersten Ebene</strong>: Der Banner bietet nur Zustimmen und Einstellungen → Warnung</li>
+            <li><strong>Vorab blockierte Skripte oder Einbettungen</strong> (etwa <code>type="text/plain"</code> oder Platzhalter) → OK, das spricht für funktionierendes Blocking</li>
+          </ul>
+          <blockquote class="zitat">
+            <p>„nur zulässig, wenn der Endnutzer auf der Grundlage von klaren und umfassenden Informationen eingewilligt hat“</p>
+            <cite>§ 25 Abs. 1 Satz 1 TDDDG, für das Speichern und Auslesen von Informationen auf dem Endgerät</cite>
+          </blockquote>
+          <blockquote class="zitat">
+            <p>„jede freiwillig für den bestimmten Fall, in informierter Weise und unmissverständlich abgegebene Willensbekundung“</p>
+            <cite>Art. 4 Nr. 11 DSGVO, Definition der Einwilligung</cite>
+          </blockquote>
+          <blockquote class="zitat">
+            <p>„Der Widerruf der Einwilligung muss so einfach wie die Erteilung der Einwilligung sein.“</p>
+            <cite>Art. 7 Abs. 3 Satz 4 DSGVO</cite>
+          </blockquote>
+          <p>Für den „Ablehnen“-Button auf der ersten Ebene stützt sich der Scanner auf die Auslegung der deutschen Aufsichtsbehörden:</p>
+          <blockquote class="zitat">
+            <p>„müssen Endnutzer:innen ihre Ablehnung zumindest ohne Mehraufwand an Klicks (gegenüber der Zustimmung) äußern können“</p>
+            <cite>DSK, Orientierungshilfe Digitale Dienste, Version 1.2 (November 2024), Rn. 48</cite>
+          </blockquote>
+
+          <h3 id="drittanbieter">4. Drittanbieter-Dienste</h3>
+          <p>Jede Adresse auf einer fremden Domain wird mit den Mustern der Signatur-Datenbank verglichen. Für einige Dienste (etwa selbst gehostetes Matomo) zählt auch die eigene Domain. Steht nur Tracking-Code im Quelltext, ohne dass eine Anfrage erkannt wurde, gibt es einen Hinweis: Das Consent-Tool blockiert ihn vermutlich.</p>
+          <table>
+            <thead><tr><th>Kategorie</th><th>Beispiele</th><th>Ohne Einwilligung geladen</th></tr></thead>
+            <tbody>
+              <tr><td>Analyse / Tracking</td><td>Google Analytics, Clarity, Hotjar, Matomo, etracker</td><td>kritisch</td></tr>
+              <tr><td>Marketing / Werbung</td><td>Google Ads, Meta Pixel, LinkedIn, TikTok, HubSpot</td><td>kritisch</td></tr>
+              <tr><td>Social Media</td><td>Facebook-Plugins, Instagram, X</td><td>kritisch</td></tr>
+              <tr><td>Tag-Manager</td><td>Google Tag Manager</td><td>Warnung</td></tr>
+              <tr><td>Eingebettete Inhalte</td><td>YouTube, Vimeo, Google Maps, Doctolib, jameda, Calendly</td><td>Warnung</td></tr>
+              <tr><td>Chat, Captcha, Schriften, Monitoring, Sonstige</td><td>Intercom, reCAPTCHA, Adobe Fonts, New Relic, Trustpilot</td><td>Warnung</td></tr>
+              <tr><td>CDN / Bibliotheken</td><td>jsDelivr, cdnjs, unpkg, Font Awesome</td><td>Warnung (umstritten)</td></tr>
+              <tr><td>Zahlungsdienste</td><td>Stripe, PayPal</td><td>Hinweis</td></tr>
+              <tr><td>Datensparsame Analyse</td><td>Plausible, Umami, Fathom, Pirsch, Koko, Burst</td><td>Hinweis</td></tr>
+            </tbody>
+          </table>
+          <p>Ist bereits eine Einwilligung gespeichert, werden diese Befunde zu Hinweisen. Domains, die keinem bekannten Dienst zugeordnet werden können, erscheinen gesammelt als Hinweis mit Anzahl der Anfragen.</p>
+          <blockquote class="zitat">
+            <p>„Die betroffene Person hat ihre Einwilligung zu der Verarbeitung der sie betreffenden personenbezogenen Daten für einen oder mehrere bestimmte Zwecke gegeben“</p>
+            <cite>Art. 6 Abs. 1 lit. a DSGVO</cite>
+          </blockquote>
+          <p>Für CDNs und datensparsame Tools verweist der Scanner auf das berechtigte Interesse. Ob es trägt, hängt vom Einzelfall ab:</p>
+          <blockquote class="zitat">
+            <p>„die Verarbeitung ist zur Wahrung der berechtigten Interessen des Verantwortlichen oder eines Dritten erforderlich“</p>
+            <cite>Art. 6 Abs. 1 lit. f DSGVO (mit Interessenabwägung)</cite>
+          </blockquote>
+          <p>Zahlungsdienste werden der Vertragserfüllung zugeordnet (Art. 6 Abs. 1 lit. b DSGVO).</p>
+
+          <figure class="doc-figure doc-figure-popup">
+            <img src="/img/doku/popup-drittanbieter.webp" width="392" height="341" alt="Liste der Drittanbieter-Verbindungen: fonts.googleapis.com (Google Fonts), consent.cookiebot.com (Consent-Tool), cdn.jsdelivr.net (jsDelivr), www.googletagmanager.com (Google Analytics), www.youtube.com (YouTube), fonts.gstatic.com (Google Fonts)" loading="lazy" decoding="async">
+            <figcaption>Jede fremde Domain mit Anzahl und Art der Anfragen und dem erkannten Dienst.</figcaption>
+          </figure>
+
+          <h4>Drittländer</h4>
+          <p>Sitzt ein Anbieter außerhalb der EU (etwa USA, China, Russland, UK), ergänzt der Scanner einen Drittland-Hinweis.</p>
+          <blockquote class="zitat">
+            <p>„Jedwede Übermittlung personenbezogener Daten, die bereits verarbeitet werden oder nach ihrer Übermittlung an ein Drittland […] verarbeitet werden sollen, ist nur zulässig, wenn […]“</p>
+            <cite>Art. 44 Satz 1 DSGVO</cite>
+          </blockquote>
+          <p>Für die USA gilt seit dem 10. Juli 2023 der Angemessenheitsbeschluss zum EU-US Data Privacy Framework (Art. 45 DSGVO), aber nur für Empfänger, die dort zertifiziert sind. Das Gericht der EU hat den Beschluss am 3. September 2025 bestätigt (T-553/23). Dagegen läuft ein Rechtsmittel beim Europäischen Gerichtshof.</p>
+
+          <h3 id="google-fonts">5. Google Fonts</h3>
+          <p>Google Fonts hat einen eigenen Befund, weil extern geladene Schriften der häufigste Anlass für Abmahnungen waren. Erkannt werden Abrufe von <code>fonts.googleapis.com</code> und <code>fonts.gstatic.com</code>, auch reine Preconnects.</p>
+          <ul>
+            <li><strong>Extern geladen, keine Entscheidung gespeichert</strong> → kritisch</li>
+            <li><strong>Extern geladen, Entscheidung gespeichert</strong> → Warnung</li>
+          </ul>
+          <blockquote class="zitat">
+            <p>„denn Google Fonts kann durch die Beklagte auch genutzt werden, ohne dass beim Aufruf der Webseite eine Verbindung zu einem Google-Server hergestellt wird“</p>
+            <cite>LG München I, Urteil vom 20.01.2022, Az. 3 O 17493/20, Rn. 8</cite>
+          </blockquote>
+          <p>Das Gericht verneinte damit ein berechtigtes Interesse nach Art. 6 Abs. 1 lit. f DSGVO und sprach dem Kläger 100 Euro Schadensersatz zu.</p>
+          <figure class="doc-figure doc-figure-popup">
+            <img src="/img/doku/popup-befund.webp" width="390" height="369" alt="Aufgeklappter Befund „Google Fonts werden extern geladen“ mit Erklärung, Empfehlung „Schriften lokal hosten“, Grundlage „Art. 6 Abs. 1 DSGVO; LG München I, Urt. v. 20.01.2022 – 3 O 17493/20“ und den betroffenen Adressen" loading="lazy" decoding="async">
+            <figcaption>Ein Befund im Popup: Erklärung, Empfehlung, Rechtsgrundlage und die konkreten Adressen.</figcaption>
+          </figure>
+
+          <h3 id="cookielos">6. Cookieloses Tracking</h3>
+          <p>Einige Analyse-Tools lassen sich ohne Cookies betreiben, etwa Matomo, etracker, Microsoft Clarity oder Google Analytics im Consent Mode. Der Scanner prüft, ob der Dienst zwar lädt, aber keine zugehörigen Cookies oder Speichereinträge setzt.</p>
+          <ul>
+            <li><strong>Cookielos, Anbieter in der EU oder auf eigenem Server</strong> → Hinweis, nicht kritisch</li>
+            <li><strong>Cookielos, aber Übermittlung in ein Drittland</strong> → Warnung. Bei Google Analytics mit aktivem Consent Mode nennt der Scanner die cookielosen Pings ausdrücklich.</li>
+          </ul>
+          <p>Ohne Cookies entfällt die Einwilligungspflicht nach § 25 TDDDG nicht automatisch, denn auch Fingerprinting greift auf das Endgerät zu. Die Ausnahme ist eng:</p>
+          <blockquote class="zitat">
+            <p>„unbedingt erforderlich ist, damit der Anbieter eines digitalen Dienstes einen vom Nutzer ausdrücklich gewünschten digitalen Dienst zur Verfügung stellen kann“</p>
+            <cite>§ 25 Abs. 2 Nr. 2 TDDDG</cite>
+          </blockquote>
+          <p>Wer sich auf das berechtigte Interesse stützt, muss eine Widerspruchsmöglichkeit nennen:</p>
+          <blockquote class="zitat">
+            <p>„Die betroffene Person hat das Recht, aus Gründen, die sich aus ihrer besonderen Situation ergeben, jederzeit […] Widerspruch einzulegen“</p>
+            <cite>Art. 21 Abs. 1 Satz 1 DSGVO</cite>
+          </blockquote>
+
+          <h3 id="cookies">7. Cookies und Browser-Speicher</h3>
+          <p>Jedes Cookie wird über Name und Domain einer Kategorie zugeordnet: Analyse, Marketing, funktional, technisch notwendig, Einwilligung (gespeicherte Entscheidung) oder unbekannt.</p>
+          <ul>
+            <li><strong>Tracking- oder Marketing-Cookies gesetzt</strong> → kritisch (bei gespeicherter Entscheidung: Hinweis)</li>
+            <li><strong>Nicht zugeordnete Cookies</strong> → Hinweis: Zweck klären und dokumentieren</li>
+            <li><strong>Ohne Erweiterte Analyse</strong> → Hinweis, dass HttpOnly- und Drittanbieter-Cookies fehlen</li>
+          </ul>
+          <figure class="doc-figure doc-figure-popup">
+            <img src="/img/doku/popup-cookies.webp" width="392" height="451" alt="Liste „Cookies &amp; Speicher“ nach der Erweiterten Analyse: _ga und _ga_ABC123 (Analyse), PHPSESSID (notwendig, HttpOnly), VISITOR_INFO1_LIVE und YSC von youtube.com (Marketing)" loading="lazy" decoding="async">
+            <figcaption>Nach der Erweiterten Analyse: auch HttpOnly- und Drittanbieter-Cookies, jeweils mit Dienst und Kategorie.</figcaption>
+          </figure>
+          <p>Als technisch notwendig gelten etwa Session-Cookies, CSRF-Tokens, Cloudflare-Bot-Schutz und Warenkörbe. Sie fallen unter die Ausnahme in § 25 Abs. 2 Nr. 2 TDDDG (siehe oben). Für alles andere gilt die Einwilligungspflicht aus § 25 Abs. 1 TDDDG.</p>
+
+          <h3 id="formulare">8. Formulare</h3>
+          <ul>
+            <li><strong>Formular sendet per HTTP</strong> → kritisch (Art. 32 DSGVO)</li>
+            <li><strong>Formular sendet an eine fremde Domain</strong> → Warnung: In der Regel braucht es einen Auftragsverarbeitungsvertrag</li>
+            <li><strong>Kontakt- oder Datenformular ohne Hinweis auf den Datenschutz</strong> → Hinweis</li>
+          </ul>
+          <blockquote class="zitat">
+            <p>„so arbeitet dieser nur mit Auftragsverarbeitern, die hinreichend Garantien dafür bieten, dass geeignete technische und organisatorische Maßnahmen […] durchgeführt werden“</p>
+            <cite>Art. 28 Abs. 1 DSGVO</cite>
+          </blockquote>
+          <blockquote class="zitat">
+            <p>„Werden personenbezogene Daten bei der betroffenen Person erhoben, so teilt der Verantwortliche der betroffenen Person zum Zeitpunkt der Erhebung dieser Daten Folgendes mit“</p>
+            <cite>Art. 13 Abs. 1 DSGVO</cite>
+          </blockquote>
+          <p>Für Formulare, über die Gesundheitsdaten laufen (etwa bei Arztpraxen), weist die Empfehlung zusätzlich auf Art. 9 DSGVO hin: Die Verarbeitung von Gesundheitsdaten ist grundsätzlich untersagt, solange keine der dort genannten Ausnahmen greift.</p>
+
+          <h3 id="header">9. Sicherheits-Header</h3>
+          <ul>
+            <li><strong>Schwache Referrer-Policy</strong> (<code>unsafe-url</code> oder <code>no-referrer-when-downgrade</code>): vollständige URLs gehen an Drittanbieter → Warnung</li>
+            <li><strong>Kein HSTS-Header</strong>: der erste Aufruf kann auf HTTP herabgestuft werden → Hinweis</li>
+            <li><strong>X-Powered-By verrät Technik und Version</strong> → Hinweis</li>
+          </ul>
+          <blockquote class="zitat">
+            <p>„dass durch Voreinstellung grundsätzlich nur personenbezogene Daten, deren Verarbeitung für den jeweiligen bestimmten Verarbeitungszweck erforderlich ist, verarbeitet werden“</p>
+            <cite>Art. 25 Abs. 2 Satz 1 DSGVO, Datenschutz durch Voreinstellungen</cite>
+          </blockquote>
+
+          <h2 id="berechtigungen">Berechtigungen und Datenschutz</h2>
+          <table>
+            <thead><tr><th>Berechtigung</th><th>Wofür</th></tr></thead>
+            <tbody>
+              <tr><td><code>activeTab</code></td><td>Zugriff nur auf den Tab, in dem du das Symbol anklickst, und nur in diesem Moment</td></tr>
+              <tr><td><code>scripting</code></td><td>Das Prüfskript in diesem Tab ausführen</td></tr>
+              <tr><td><code>cookies</code></td><td>Cookies auslesen und für „Erstbesuch simulieren“ löschen</td></tr>
+              <tr><td><code>storage</code></td><td>Letztes Ergebnis bis zum Schließen des Browsers zwischenspeichern</td></tr>
+              <tr><td>Optionaler Host-Zugriff</td><td>Wird erst bei „Erweiterte Analyse“ oder „Erstbesuch simulieren“ abgefragt, und nur für die Domain der Seite und ihre Drittanbieter</td></tr>
+            </tbody>
+          </table>
+          <p>Die Erweiterung sendet keine Daten an einen Server und enthält kein Tracking. Das Spendenformular von Ko-fi lädt erst, wenn du auf „Tool unterstützen“ klickst. Der Quellcode ist <a href="https://github.com/paul-breitenfelder/dsgvo-scanner-chrome-extension" rel="noopener">öffentlich auf GitHub</a> (GPL-3.0).</p>
+
+          <h2 id="bericht">Bericht und Export</h2>
+          <p>Das Ergebnis lässt sich auf zwei Wegen weitergeben:</p>
+          <ul>
+            <li><strong>HTML-Bericht</strong>: eine eigenständige Datei mit Score, allen Befunden samt Empfehlung und Grundlage, Drittanbieter-Verbindungen und Cookies. Sie lädt nichts nach und lässt sich direkt an Kunden oder Entwickler schicken.</li>
+            <li><strong>Kopieren</strong>: derselbe Inhalt als Markdown in der Zwischenablage, etwa für ein Ticket.</li>
+          </ul>
+          <figure class="doc-figure">
+            <img src="/img/doku/bericht-html.webp" width="720" height="675" alt="HTML-Bericht für deine-website.de mit Score 37 von 100 und den kritischen Befunden Google Fonts, Analyse/Tracking und Tracking-Cookies, jeweils mit Empfehlung und Grundlage" loading="lazy" decoding="async">
+            <figcaption>Ausschnitt aus dem exportierten HTML-Bericht.</figcaption>
+          </figure>
+
+          <h2 id="grenzen">Grenzen</h2>
+          <ul>
+            <li>Geprüft wird nur die geöffnete Seite. Unterseiten wie Kontakt, Anfahrt mit Karte oder Checkout separat scannen.</li>
+            <li>Die Prüfungen sind heuristisch. Unbekannte Dienste oder ungewöhnlich gebaute Banner können übersehen oder falsch eingeordnet werden.</li>
+            <li>Inhalte in Iframes und geschlossenen Shadow-DOMs werden nur teilweise erfasst.</li>
+            <li>Chrome speichert standardmäßig höchstens 250 Ressourcen-Einträge. Auf sehr großen Seiten können nachgeladene Tracker fehlen. Der Scanner weist darauf hin.</li>
+            <li>Was auf dem Server passiert, ob Auftragsverarbeitungsverträge bestehen und ob die Datenschutzerklärung inhaltlich stimmt, ist von außen nicht sichtbar.</li>
+          </ul>
+          <p class="legal-note"><strong>Keine Rechtsberatung.</strong> Der DSGVO-Scanner zeigt mögliche Datenschutzrisiken auf Basis einer automatisierten Prüfung. Er bestätigt nicht, dass eine Website rechtmäßig ist. Bei kritischen Befunden lohnt sich der Blick einer Datenschutzexpertin oder eines Anwalts.</p>
+
+          <h2 id="quellen">Rechtsquellen</h2>
+          <ul class="sources">
+            <li><a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679" rel="noopener">Verordnung (EU) 2016/679, Datenschutz-Grundverordnung (DSGVO)</a>, EUR-Lex</li>
+            <li><a href="https://www.gesetze-im-internet.de/ttdsg/__25.html" rel="noopener">§ 25 Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz (TDDDG)</a>, gesetze-im-internet.de</li>
+            <li><a href="https://www.gesetze-im-internet.de/ddg/__5.html" rel="noopener">§ 5 Digitale-Dienste-Gesetz (DDG)</a>, gesetze-im-internet.de</li>
+            <li><a href="https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf" rel="noopener">DSK, Orientierungshilfe der Aufsichtsbehörden für Anbieter:innen von digitalen Diensten, Version 1.2</a> (PDF)</li>
+            <li><a href="https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2022-N-612" rel="noopener">LG München I, Endurteil vom 20.01.2022, 3 O 17493/20</a>, gesetze-bayern.de</li>
+            <li>Durchführungsbeschluss (EU) 2023/1795 der Kommission vom 10. Juli 2023 (EU-US Data Privacy Framework); EuG, Urteil vom 3.9.2025, T-553/23</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-inline">
+      <div class="wrap">
+        <div class="article-cta">
+          <div>
+            <h2>Selbst ausprobieren</h2>
+            <p>Kostenlos im Chrome Web Store. Installieren, oben rechts klicken, fertig.</p>
+          </div>
+          <a class="btn" href="{{store_url}}">{{hero.button}}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!--FOOTER-->
+</body>
+</html>
