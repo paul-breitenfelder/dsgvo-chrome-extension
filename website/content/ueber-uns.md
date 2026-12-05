@@ -21,7 +21,8 @@ Das Tool ist primär für Website-Betreiber, Datenschutzbeauftragte und Selbstst
 
 - **Keine Daten, kein Server.** Die Prüfung läuft komplett in deinem Browser. Ich sehe deine Ergebnisse nicht. Deine Daten bleiben bei dir.
 - **Ehrliche Ergebnisse.** Der Scanner sagt klar, was er prüfen kann und was nicht. Er ersetzt keine Rechtsberatung.
-- **Kostenlos.** Das Tool ist kostenlos und quelloffen. Wer es unterstützen möchte, kann gerne über **Ko-Fi** spenden: [https://ko-fi.com/paulcodes961176](https://ko-fi.com/paulcodes961176) 😊
+- **Open Source.** Der Quellcode des Projekts ist öffentlich einsehbar. Hier kommt ihr zum Repo: [https://github.com/paul-breitenfelder/dsgvo-scanner-chrome-extension](https://github.com/paul-breitenfelder/dsgvo-scanner-chrome-extension)
+- **Kostenlos.** Das Tool ist 100% kostenlos. Wer es unterstützen möchte, kann gerne über **Ko-Fi** **spenden**: [https://ko-fi.com/paulcodes961176](https://ko-fi.com/paulcodes961176) 😊
 
 Du hast eine Frage, einen Fehler gefunden oder eine Idee um das Tool besser zu machen? Schreib mir gerne. 
 
