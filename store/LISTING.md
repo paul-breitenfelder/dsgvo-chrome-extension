@@ -67,7 +67,7 @@ https://github.com/paul-breitenfelder/dsgvo-chrome-extension
 
 **Zusätzliche Felder**
 
-- Offizielle URL: keine (nur mit in der Search Console bestätigter Domain möglich)
+- Offizielle URL: `https://dsgvo-scanner.online` (Domain in der Search Console bestätigt)
 - Startseite: `https://dsgvo-scanner.online`
 - Support-URL: `https://github.com/paul-breitenfelder/dsgvo-chrome-extension/issues`
 - Inhalt nur für Erwachsene: Nein
