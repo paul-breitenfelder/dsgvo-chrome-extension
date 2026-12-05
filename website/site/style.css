@@ -401,9 +401,9 @@ h2 { font-size: 32px; font-weight: 650; }
 .prose code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; padding: 1px 5px; border-radius: 4px; background: var(--surface-subtle); border: 1px solid var(--border-muted); }
 
 /* Über */
-.about { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 56px; align-items: start; }
+.about { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: start; }
 .about:not(:has(.about-figure)) { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
-.about-figure { margin: 0; position: sticky; top: calc(var(--header-h) + 24px); }
+.about-figure { margin: 0; position: sticky; top: calc(var(--header-h) + 24px); order: 2; } /* Foto rechts vom Text */
 .about-figure img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: var(--shadow-lg); }
 .about-figure figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
 .about .prose > :first-child { margin-top: 0; }
@@ -452,7 +452,7 @@ h2 { font-size: 32px; font-weight: 650; }
   .prose { font-size: 16px; }
   .article-cta { flex-direction: column; align-items: flex-start; margin-bottom: 64px; }
   .about { grid-template-columns: 1fr; gap: 32px; }
-  .about-figure { position: static; max-width: 320px; }
+  .about-figure { position: static; max-width: 320px; order: 0; } /* mobil: Foto über dem Text */
   .contact { grid-template-columns: 1fr; gap: 32px; }
   .section-head { margin-bottom: 28px; }
 }
